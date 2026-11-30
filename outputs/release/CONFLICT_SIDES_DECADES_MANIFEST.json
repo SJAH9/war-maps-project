@@ -1,35 +1,40 @@
 {
-  "release": "v0.13.1",
+  "release": "v0.13.2",
+  "correction": "Post-1991 Russia display names; no change to casualty counts or selection",
+  "snapshot": {
+    "path": "outputs/web/conflict-sides-data.js",
+    "sha256": "62a47be22ae06047be09dd9b155bcebb5eb8d204e4d4479b99b3ace79b377e1e"
+  },
   "files": [
     {
       "path": "outputs/print/war-maps-conflict-sides-2020s.pdf",
-      "bytes": 24618829,
-      "sha256": "5e5695942ca7212b6df2ec7aca65e2e9ca4aa3669166e0e5e1745d074255e162"
+      "bytes": 24618488,
+      "sha256": "8d100b7d547e26f2531762130dcf0992b45b1467ba825074879e058f56eb194c"
     },
     {
       "path": "outputs/print/war-maps-conflict-sides-2020s.json",
-      "bytes": 161998,
-      "sha256": "aae43428351d53600fd5a2cbe3a062b3a903b36495e06947bced895892f01fcc"
+      "bytes": 161982,
+      "sha256": "e69ca967f1ed93483b73c68ca4f6cd30593a9f27035621f6684bc10a42b08fe3"
     },
     {
       "path": "outputs/print/war-maps-conflict-sides-2010s.pdf",
-      "bytes": 9741971,
-      "sha256": "18765ec592efc0ae169ef7ab877a5103b50d02006f4cc258f13ec7deb7df375a"
+      "bytes": 9742943,
+      "sha256": "4fc98b2cd8093981119345c2742a7839d953125299e8d9054b09e4395614fbfe"
     },
     {
       "path": "outputs/print/war-maps-conflict-sides-2010s.json",
-      "bytes": 157750,
-      "sha256": "1d12f827dc5fc4df54a6430b995e283895548f58abbd7812cdc9f3d955565fd4"
+      "bytes": 157735,
+      "sha256": "176ad7e6fe792fbc4ad3fb4e8874a3e1eef0ccb7b3977a3137cc9c221b4f35c6"
     },
     {
       "path": "outputs/print/war-maps-conflict-sides-2000s.pdf",
-      "bytes": 3150274,
-      "sha256": "20a96b3ffe37339ad889c037a765082520249e7c4c6b34ea9bac714cf8256d39"
+      "bytes": 3149833,
+      "sha256": "9fbda90b3f690e8d0dd7bf9fdaa99a8da708b27123c74add3318929ce97085fd"
     },
     {
       "path": "outputs/print/war-maps-conflict-sides-2000s.json",
-      "bytes": 83510,
-      "sha256": "8d68b4f54dcd750c652a54edce702098997e7699c1906e0fa7a590aa22ca1b43"
+      "bytes": 83480,
+      "sha256": "8268f79d670297f13f1e3935fe45667b4ba7823db41e36bcc83aeb8c856ada86"
     }
   ]
 }

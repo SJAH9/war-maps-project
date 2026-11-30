@@ -20,23 +20,51 @@ def counts(row):
     return result
 
 
+def display_name(name,year):
+    """Display post-Soviet Russia without changing coded source identities."""
+    return name.replace('Russia (Soviet Union)','Russia') if int(year)>=1992 else name
+
+
+def load_snapshot(path):
+    """Explicit frozen generated input for print corrections without a data refresh."""
+    from pathlib import Path
+    raw=Path(path).read_bytes();payload=raw.decode('utf-8').strip()
+    if payload.startswith('window.WAR_MAPS_SIDES='):
+        payload=payload[len('window.WAR_MAPS_SIDES='):].rstrip(';')
+    data=json.loads(payload)
+    if not data.get('sources') or not data.get('coverage_through'):
+        raise ValueError('Snapshot requires source hashes and coverage')
+    seen=set()
+    for m in data['conflicts']:
+        if m['id'] in seen:raise ValueError('Duplicate snapshot conflict')
+        seen.add(m['id']);m['title']=display_name(m['title'],data['year'])
+        for y,b in m['years'].items():
+            if any(not isinstance(v,int) or v<0 for v in b['counts'].values()) or sum(b['counts'].values())!=b['total']:
+                raise ValueError('Snapshot counts do not reconcile')
+            b['labels']={s:sorted({display_name(n,y) for n in names}) for s,names in b['labels'].items()}
+        m['all']['labels']={s:sorted({n for b in m['years'].values() for n in b['labels'].get(s,[])}) for s in 'abcd'}
+        if any(sum(b['counts'][s] for b in m['years'].values())!=m['all']['counts'][s] for s in FIELDS):
+            raise ValueError('Snapshot lifetime counts do not reconcile')
+    if sum(m['years'].get(str(data['year']),{'total':0})['total'] for m in data['conflicts'])!=data['total']:
+        raise ValueError('Snapshot current-year total does not reconcile')
+    data['print_snapshot']={'path':str(path),'sha256':hashlib.sha256(raw).hexdigest(),'label_policy':'Post-1991 Russia is displayed as Russia; earlier source labels are retained.'}
+    return data
+
+
 def compile_rows(rows,year):
     """Testable reducer; input must already be deduplicated by source event ID."""
     models={};seen=set()
     for r in rows:
         if r['id'] in seen:raise ValueError(f"Duplicate event {r['id']}")
         seen.add(r['id']);k=':'.join(key(r));y=str(int(r['year']));values=counts(r)
-        m=models.setdefault(k,dict(id=k,title=r['conflict_name'],years={},active=False))
+        m=models.setdefault(k,dict(id=k,title=display_name(r['conflict_name'],y),years={},active=False))
         m['active'] |= int(y)==year
-        if int(y)==year:m['title']=r['conflict_name']
+        if int(y)==year:m['title']=display_name(r['conflict_name'],y)
         bucket=m['years'].setdefault(y,dict(counts=Counter(),labels={s:set() for s in 'abcd'},events=0,sources=set()))
         bucket['counts'].update(values);bucket['events']+=1;bucket['sources'].add(r['_source'])
         for s in 'abcd':
             if r.get('side_'+s):
-                label = r['side_'+s]
-                if k == '1:13243' and int(y) >= 1992:
-                    label = label.replace('Russia (Soviet Union)', 'Russia')
-                bucket['labels'][s].add(label)
+                bucket['labels'][s].add(display_name(r['side_'+s],y))
     result=[]
     for m in models.values():
         if not m.pop('active'):continue

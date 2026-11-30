@@ -146,16 +146,21 @@ def legend(c, m, x, y, width, size):
                 "Solid: event incidence or coded sides. Dashed: annual-only relations.",x,y-5,width,size,MUTED)
 
 
+def display_label(m,label):
+    from src.conflict_sides import display_name
+    return display_name(label,min(map(int,m['years'])))
+
+
 def narrative(m):
     g=m["graph"]; hub=m["top_degree"][0]; bridge=m["top_bridge"][0]
     deg=g.degree(hub); share=100*deg/max(1,len(g)-1)
     return (
         f"The network places {len(g):,} coded actors and geographic theatres in one relational field. "
-        f"{g.nodes[hub]['label']} reaches {deg:,} distinct neighbours ({share:.1f}% of the other nodes). "
+        f"{display_label(m,g.nodes[hub]['label'])} reaches {deg:,} distinct neighbours ({share:.1f}% of the other nodes). "
         "A chronological ledger repeats these names; the graph makes their shared neighbourhoods visible. "
         f"There are {m['components']} connected component(s) and {len(m['articulations'])} articulation node(s): "
         "removing an articulation and its edges disconnects part of this recorded network, not necessarily the real conflict. "
-        f"The highest unweighted betweenness belongs to {g.nodes[bridge]['label']} "
+        f"The highest unweighted betweenness belongs to {display_label(m,g.nodes[bridge]['label'])} "
         f"({m['centrality'][bridge]:.3f}; {m['centrality_method']}). This measures shortest-path brokerage "
         "in the encoded actor-theatre relationships, not command, responsibility, transport routes or military leverage. "
         f"The record spans {min(m['years'])}-{max(m['years'])}; {m['annual']:,} annual records complement "
@@ -214,7 +219,7 @@ def render_networks(models,out,ranked_only=False):
         text(c,"DEGREE HUBS / KEY",970,yy-30,13,ORANGE,True)
         yy-=55
         for j,n in enumerate(m["top_degree"],1):
-            yy=para(c,f"{j:02d}  {g.nodes[n]['label']}  /  degree {g.degree(n)}",
+            yy=para(c,f"{j:02d}  {display_label(m,g.nodes[n]['label'])}  /  degree {g.degree(n)}",
                     970,yy,265,11)-12
         para(c,f"Reported deaths (best): {m['deaths_best']:,.0f}. "
              f"Unknown estimates: {m['deaths_unknown']:,} events. "
@@ -256,7 +261,7 @@ def render_networks(models,out,ranked_only=False):
         draw_graph(c,m,(32,335,370,300),pos,labels=4)
         yy=legend(c,m,420,620,160,8)
         for j,n in enumerate(m["top_degree"][:4],1):
-            yy=para(c,f"{j}. {m['graph'].nodes[n]['label']} (degree {m['graph'].degree(n)})",
+            yy=para(c,f"{j}. {display_label(m,m['graph'].nodes[n]['label'])} (degree {m['graph'].degree(n)})",
                     420,yy-12,160,8)
         # Concise per-conflict finding, with full definitions in poster/ephemeris.
         para(c,narrative(m),32,310,548,9)

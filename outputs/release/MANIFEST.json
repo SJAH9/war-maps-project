@@ -1,5 +1,5 @@
 {
-  "version": "0.12.0",
+  "version": "0.13.2",
   "status": "User-selected release; Ephemeris and removed network studies withheld",
   "publications": [
     {
@@ -60,7 +60,7 @@
       "file": "war-maps-conflict-networks-top-10-mortality.pdf",
       "source": "outputs/print/war-maps-conflict-networks-top-10-mortality.pdf",
       "pages": 10,
-      "source_sha256": "e3d694ebfcba27903f51bbba6fb62fccbe75c350ade5552f5aea6a53682d499b"
+      "source_sha256": "e295cf4cf614464d96ac8e092c704eafa6fa818c353101f2cc99158993b4214f"
     },
     {
       "file": "war-maps-afterimages-network.pdf",
@@ -123,8 +123,8 @@
     },
     {
       "file": "war-maps-conflict-networks-top-10-mortality.pdf",
-      "bytes": 792303,
-      "sha256": "90173b8e9c7286c735460bc6f900b92fa2dd558a135490f33ffa1b0198726dd4"
+      "bytes": 792284,
+      "sha256": "0cab464f95e1bde2da87b3d78f7b45364896bfe44d63b9b5643d05ed4392341d"
     },
     {
       "file": "war-maps-afterimages-network.pdf",
@@ -138,13 +138,13 @@
     },
     {
       "file": "war_posters.pdf",
-      "bytes": 78074062,
-      "sha256": "54a5cb626e648c132ed630077d417d4c6f2a27177b34c978c7a0c681b8eaed48"
+      "bytes": 78074060,
+      "sha256": "3ea3f27aa5eb732619be3300e48be7eb3dcaffc0ae4fb37bc98bd3a72a109fe2"
     },
     {
       "file": "warmaps.pdf",
-      "bytes": 78074983,
-      "sha256": "c5184b20bf37dd57928b3020b8fdd2f5097e2f3fac3f215f2455b7830f5334d4"
+      "bytes": 78074981,
+      "sha256": "f52aba090cdc487dbbe68cb4e1e1df8d438e648e9d82980c998c874c893dfb75"
     }
   ],
   "frontmatter_sources": {
@@ -155,5 +155,7 @@
   "excluded": [
     "Ephemeris",
     "unselected network studies"
-  ]
+  ],
+  "original_collection_version": "0.12.0",
+  "correction": "Russia naming correction in the existing 2014-2026 network poster and its two compilation books; vector operators and network metrics preserved."
 }

@@ -82,7 +82,7 @@
           "promoted": false,
           "second": true,
           "population": 3002,
-          "pitch": 7.640915828119068,
+          "pitch": 7.640915828119067,
           "title_size": 30
         },
         {
@@ -125,7 +125,7 @@
           "promoted": false,
           "second": true,
           "population": 197,
-          "pitch": 30.508510792387604,
+          "pitch": 30.5085107923876,
           "title_size": 30
         },
         {
@@ -733,7 +733,7 @@
           "promoted": false,
           "second": false,
           "population": 1986,
-          "pitch": 22.619848788144957,
+          "pitch": 22.619848788144953,
           "title_size": 30
         },
         {
@@ -745,7 +745,7 @@
           "promoted": false,
           "second": false,
           "population": 3128,
-          "pitch": 17.989372182506465,
+          "pitch": 17.98937218250646,
           "title_size": 30
         },
         {
@@ -757,7 +757,7 @@
           "promoted": false,
           "second": false,
           "population": 1794,
-          "pitch": 23.797702518547673,
+          "pitch": 23.797702518547677,
           "title_size": 30
         }
       ]
@@ -776,7 +776,7 @@
           "promoted": false,
           "second": true,
           "population": 1480,
-          "pitch": 10.958980590507792,
+          "pitch": 10.95898059050779,
           "title_size": 30
         },
         {
@@ -788,7 +788,7 @@
           "promoted": false,
           "second": true,
           "population": 1491,
-          "pitch": 10.878299881551273,
+          "pitch": 10.878299881551271,
           "title_size": 30
         },
         {
@@ -891,7 +891,7 @@
           "promoted": false,
           "second": true,
           "population": 1002,
-          "pitch": 13.315005718713655,
+          "pitch": 13.315005718713651,
           "title_size": 30
         },
         {
@@ -927,7 +927,7 @@
           "promoted": false,
           "second": false,
           "population": 1855,
-          "pitch": 13.749999999999998,
+          "pitch": 13.75,
           "title_size": 30
         },
         {
@@ -939,7 +939,7 @@
           "promoted": false,
           "second": false,
           "population": 1913,
-          "pitch": 18.333333333333332,
+          "pitch": 18.333333333333336,
           "title_size": 30
         },
         {
@@ -1518,7 +1518,7 @@
           "promoted": false,
           "second": true,
           "population": 2118,
-          "pitch": 9.072647087265548,
+          "pitch": 9.072647087265546,
           "title_size": 30
         },
         {
@@ -1530,7 +1530,7 @@
           "promoted": false,
           "second": false,
           "population": 1526,
-          "pitch": 6.470588235294119,
+          "pitch": 6.470588235294118,
           "title_size": 30
         },
         {
@@ -1736,7 +1736,7 @@
           "promoted": false,
           "second": false,
           "population": 989,
-          "pitch": 32.07705923144653,
+          "pitch": 32.077059231446526,
           "title_size": 30
         },
         {
@@ -1760,7 +1760,7 @@
           "promoted": false,
           "second": false,
           "population": 1221,
-          "pitch": 28.91387045626899,
+          "pitch": 28.913870456268985,
           "title_size": 30
         },
         {
@@ -1772,7 +1772,7 @@
           "promoted": false,
           "second": false,
           "population": 1480,
-          "pitch": 26.401180513496048,
+          "pitch": 26.401180513496044,
           "title_size": 30
         },
         {
@@ -1978,7 +1978,7 @@
           "promoted": false,
           "second": true,
           "population": 195,
-          "pitch": 30.508510792387604,
+          "pitch": 30.5085107923876,
           "title_size": 30
         }
       ]
@@ -2124,7 +2124,7 @@
           "promoted": false,
           "second": true,
           "population": 991,
-          "pitch": 13.315005718713655,
+          "pitch": 13.315005718713651,
           "title_size": 30
         },
         {
@@ -2246,7 +2246,7 @@
           "promoted": false,
           "second": true,
           "population": 1800,
-          "pitch": 9.87829161147262,
+          "pitch": 9.878291611472621,
           "title_size": 30
         },
         {
@@ -2368,7 +2368,7 @@
           "promoted": true,
           "second": false,
           "population": 1991,
-          "pitch": 22.619848788144957,
+          "pitch": 22.619848788144953,
           "title_size": 30
         },
         {
@@ -2514,7 +2514,7 @@
           "promoted": true,
           "second": false,
           "population": 1694,
-          "pitch": 24.47312611659934,
+          "pitch": 24.473126116599335,
           "title_size": 30
         },
         {
@@ -2794,7 +2794,7 @@
     },
     {
       "conflict": "3:453",
-      "title": "Government of Russia (Soviet Union) - Civilians",
+      "title": "Government of Russia - Civilians",
       "first_page": 212,
       "years": [
         {

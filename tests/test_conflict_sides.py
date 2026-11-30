@@ -9,6 +9,36 @@ def row(id,year=2026,conflict='1',a=3,b=2,civilian=1,unknown=1):
 
 
 class ConflictSidesTests(unittest.TestCase):
+    def test_post_soviet_display_names_preserve_source_rows_and_counts(self):
+        from src.conflict_sides import display_name
+        historical=row('h',1991,conflict='453');modern=row('m',2026,conflict='453')
+        for r in [historical,modern]:
+            r['conflict_name']='Government of Russia (Soviet Union) - Civilians'
+            r['side_a']='Government of Russia (Soviet Union)'
+        model=compile_rows([historical,modern],2026)[0]
+        self.assertEqual(model['title'],'Government of Russia - Civilians')
+        self.assertEqual(model['years']['2026']['labels']['a'],['Government of Russia'])
+        self.assertEqual(model['years']['1991']['labels']['a'],['Government of Russia (Soviet Union)'])
+        self.assertEqual(modern['side_a'],'Government of Russia (Soviet Union)')
+        self.assertEqual(model['all']['total'],14)
+        self.assertEqual(display_name('Russia (Soviet Union)',1992),'Russia')
+
+    def test_explicit_print_snapshot_changes_only_display_labels(self):
+        import json,tempfile
+        from pathlib import Path
+        from src.conflict_sides import load_snapshot
+        r=row('m',2026);r['side_b']='Russia (Soviet Union)';r['conflict_name']='Russia (Soviet Union): Government'
+        models=compile_rows([r],2026)
+        # Simulate the old generated snapshot before its presentation correction.
+        models[0]['title']=r['conflict_name'];models[0]['years']['2026']['labels']['b']=[r['side_b']]
+        data=dict(year=2026,total=7,coverage_through='2026-09-30',sources=[dict(path='fixture',sha256='fixture')],conflicts=models)
+        with tempfile.TemporaryDirectory() as temp:
+            p=Path(temp)/'snapshot.json';p.write_text(json.dumps(data));result=load_snapshot(p)
+        self.assertEqual(result['conflicts'][0]['title'],'Russia: Government')
+        self.assertEqual(result['conflicts'][0]['years']['2026']['labels']['b'],['Russia'])
+        self.assertEqual(result['conflicts'][0]['years']['2026']['counts'],models[0]['years']['2026']['counts'])
+        self.assertEqual(result['sources'],data['sources'])
+
     def test_print_scope_and_zero_pages(self):
         self.assertEqual(printable_years({'years':{
             '1999':{'total':8},'2000':{'total':8},'2001':{'total':0},

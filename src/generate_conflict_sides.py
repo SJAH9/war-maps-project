@@ -7,7 +7,7 @@ from functools import lru_cache
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import simpleSplit
-from src.conflict_sides import ROOT, COLORS, build, write, overview_segments
+from src.conflict_sides import ROOT, COLORS, build, write, overview_segments, load_snapshot
 from src.generate_death_circle import circle_points
 from src.generate_network_print import fonts, PAPER, INK, MUTED, GRID, text, para, frame
 from src.publication_brand import brand
@@ -187,8 +187,10 @@ def overview_page(c,data):
     c.showPage()
 
 
-def generate(year=None,web_only=False):
-    data=build(year);write(data)
+def generate(year=None,web_only=False,snapshot=None):
+    data=load_snapshot(snapshot) if snapshot else build(year)
+    if year is not None and data['year']!=year:raise ValueError('Snapshot selection year differs')
+    if not snapshot or web_only:write(data)
     if web_only:return data
     civilian_models=[m for m in data['conflicts'] if civilian_only(m)]
     data=atlas_scope(data)
@@ -229,5 +231,5 @@ def generate(year=None,web_only=False):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--year',type=int);p.add_argument('--web-only',action='store_true');args=p.parse_args()
-    generate(args.year,args.web_only)
+    p=argparse.ArgumentParser();p.add_argument('--year',type=int);p.add_argument('--web-only',action='store_true');p.add_argument('--snapshot',help='Explicit generated JSON/JS snapshot for a print-only correction');args=p.parse_args()
+    generate(args.year,args.web_only,args.snapshot)
