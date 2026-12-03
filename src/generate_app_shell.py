@@ -47,6 +47,8 @@ def generate():
         path.write_text(str(soup).rstrip()+'\n')
     from src.neutrality_footer import generate as neutrality
     neutrality(web)
+    from src.ui_release_shell import install as reader_shell
+    reader_shell(web)
 
 
 if __name__=='__main__':generate()

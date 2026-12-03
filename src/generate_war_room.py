@@ -75,7 +75,7 @@ def adapt_news_transport(player):
 def build():
     source = ROOT / 'war-room'
     dest = ROOT / 'outputs/war-room'
-    files = {name: (source / name).read_bytes() for name in ['index.html', 'room.css', 'room.js', 'native.css', 'native.js', 'shared-map.js', 'news-bridge.js', 'news-pool.js', 'remote.js']}
+    files = {name: (source / name).read_bytes() for name in ['index.html', 'room.css', 'room.js', 'native.css', 'native.js', 'shared-map.js', 'news-bridge.js', 'news-pool.js', 'remote.js', 'reader-settings.js']}
     manifest = {'edition': 'War Room', 'built': datetime.now(timezone.utc).isoformat(), 'native_root': '../web/', 'sources': {}, 'coverage': 'Bab el-Mandeb has native terrain reference only; vessel positions and crossing counts cover Hormuz.'}
     # Search indexes only existing atlas names and recorded coordinates.
     search_inputs = {}
@@ -272,7 +272,7 @@ def build():
     for name, digest in manifest['sources'].items():
         if hashlib.sha256((ROOT / 'outputs/web' / name).read_bytes()).hexdigest() != digest:
             raise RuntimeError('Native source changed during build: ' + name)
-    for name in ['index.html', 'room.css', 'room.js', 'native.css', 'native.js', 'shared-map.js', 'news-bridge.js', 'news-pool.js', 'remote.js']:
+    for name in ['index.html', 'room.css', 'room.js', 'native.css', 'native.js', 'shared-map.js', 'news-bridge.js', 'news-pool.js', 'remote.js', 'reader-settings.js']:
         if (source / name).read_bytes() != files[name]:
             raise RuntimeError('Shell source changed during build: ' + name)
     # Snapshot inputs/destinations before writing; refuse a concurrent overwrite.

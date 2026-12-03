@@ -1,9 +1,9 @@
-const VERSION = 'war-maps-controllers-2026-11-25';
+const VERSION = 'war-maps-ui-0.14.0';
 const SHELL = VERSION + '-shell';
 const RUNTIME = VERSION + '-runtime';
 const BASE = new URL('./', self.location.href);
 const CORE = ['index.html','about.html','sources.html','install.html','publications.html','offline.html',
-  'homepage-carousel.css','homepage-carousel.js','styles.css','brand.css','human-cost-theme.css','human-cost-clock.js','atlas-ui.js','pwa.js','information.js','manifest.webmanifest',
+  'ui-shell.css?v=0.14.0','ui-shell.js?v=0.14.0','homepage-carousel.css','homepage-carousel.js','styles.css','brand.css','human-cost-theme.css','human-cost-clock.js','atlas-ui.js','pwa.js','information.js','manifest.webmanifest',
   'assets/compass-rose.svg','assets/compass-192.png','assets/compass-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(SHELL).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));

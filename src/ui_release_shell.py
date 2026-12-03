@@ -1,0 +1,26 @@
+"""Install the shared visual-first reader shell after native page generation."""
+from pathlib import Path
+import re
+VERSION='0.14.0'
+BOOTSTRAP="""try{var wmMode=localStorage.getItem('war-maps-theme-mode')||localStorage.getItem('war-maps-theme')||'dark';var wmHour=new Date().getHours();document.documentElement.dataset.theme=wmMode==='auto'?(wmHour>=7&&wmHour<19?'light':'dark'):(wmMode==='light'?'light':'dark');}catch(e){document.documentElement.dataset.theme='dark';}"""
+def install(folder):
+    folder=Path(folder)
+    for p in folder.glob('*.html'):
+        old=p.read_text()
+        if 'site-header' not in old or '<main' not in old:continue
+        text=re.sub(r'<script data-war-maps-shell-theme>.*?</script>','',old,flags=re.S)
+        text=re.sub(r'<link[^>]+href="ui-shell\.css[^\"]*"[^>]*>','',text)
+        text=re.sub(r'<script[^>]+src="ui-shell\.js[^\"]*"[^>]*></script>','',text)
+        head=f'<script data-war-maps-shell-theme>{BOOTSTRAP}</script><link rel="stylesheet" href="ui-shell.css?v={VERSION}"><script defer src="ui-shell.js?v={VERSION}"></script>'
+        text=text.replace('</head>',head+'</head>',1)
+        if text!=old:
+            assert p.read_text()==old,'Concurrent HTML edit: '+str(p)
+            p.write_text(text)
+if __name__=='__main__':
+    root=Path(__file__).resolve().parents[1]
+    for folder in ['web','outputs/web']:install(root/folder)
+    for name in ['ui-shell.js','ui-shell.css']:
+        dst=root/'outputs/web'/name;old=dst.read_bytes() if dst.exists() else None;raw=(root/'web'/name).read_bytes()
+        if old!=raw:
+            assert (dst.read_bytes() if dst.exists() else None)==old
+            dst.write_bytes(raw)

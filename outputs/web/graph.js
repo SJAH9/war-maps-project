@@ -7,113 +7,39 @@
   const profileByName=new Map(data.nations.map(profile=>[profile.country,profile]));
   const conflictById=new Map((data.conflicts||[]).map(conflict=>[conflict.id,conflict]));
   const MAX_GRAPH_NODES=72;
-  const state={minYears:1,throughYear:2025,view:'network',relationship:'combined',organizations:[],includeUngrouped:false,topology:'equilibrium',selected:'',nodes:new Map(),links:[],model:null,adjacency:new Map(),opponents:new Map(),bridges:new Map(),svgScene:null,omittedNodes:0};
+  const nativeRelationships=window.WarRelationships.create(data);
+  const pathHistory=[];
+  const state={addedEntities:[],connectionBudget:4,expansions:{},minYears:1,throughYear:nativeRelationships.end,view:'network',relationship:'combined',organizations:[],includeUngrouped:false,topology:'equilibrium',selected:'',nodes:new Map(),links:[],model:null,adjacency:new Map(),opponents:new Map(),bridges:new Map(),svgScene:null,omittedNodes:0};
   const colors={base:'#7b8051',isolated:'#4e5145',selected:'#ffd500',ally:'#8b989b',bridge:'#ff8a1f',opponent:'#8f2f27',dim:'#34372f'};
-  const relationshipLabel=()=>state.relationship==='participation'?'nation–conflict participation':state.relationship==='observed'?'same-side participation':state.relationship==='organization'?'organization membership':'nation, organization, and conflict relationships';
-  const linkDescription=link=>link.kind==='organization'?`${link.organizations?.join(', ')||'Organization'} membership`:link.kind==='conflict'?`${link.years} recorded conflict-year${link.years===1?'':'s'}`:`${link.years} shared years`;
-  const nodePriority=(a,b)=>{const aSelected=a.id===state.selected,bSelected=b.id===state.selected;return Number(bSelected)-Number(aSelected)||b.degree-a.degree||b.weightedDegree-a.weightedDegree||a.label.localeCompare(b.label);};
-
-  function selectedOrganizations(){return (data.organizations||[]).filter(item=>state.organizations.includes(item.id));}
-  function organizationMembers(organization){return organization.member_count?organization.members:(organization.entity_nations||[]);}
-
+  const relationshipLabel=()=>state.relationship==='organization'?'organization membership':state.relationship==='observed'?'same-side participation':state.relationship==='opposing'?'opposing-side participation':'nation ties and organization membership';
+  const linkDescription=link=>link.kind==='organization'?`${link.organizations.join(', ')} · membership snapshot ${link.asOf||'date not supplied'}`:`${link.kind==='opposing'?'Opposing sides':'Same side'} · ${link.years} recorded year${link.years===1?'':'s'} · ${link.firstYear}–${link.lastYear}`;
+  const nodePriority=(a,b)=>Number(b.id===state.selected)-Number(a.id===state.selected)||b.degree-a.degree||a.label.localeCompare(b.label);
+  function selectedOrganizations(){return nativeRelationships.organizations;}
+  function normalizedRelations(profile,key){return (profile?.[key]||[]).filter(item=>profileByName.has(item.country));}
   function updatePageDescription(){
-    const selected=selectedOrganizations(),names=selected.map(item=>item.name).join(', '),wef=selected.some(item=>item.id==='wef'),title=wef&&selected.length===1?'WEF partner home-nation relationships':selected.length?`Membership relationships: ${names}`:state.relationship==='organization'?'Organization membership relationships':'Relationship Browser';
-    const scopeNote=state.includeUngrouped?' Ungrouped nations are included.':' Only nations belonging to a selected organization are included.';
-    const description=wef?'WEF partner companies are resolved to disclosed home nations for graph placement. The organization node connects those nations; this does not infer state membership, conflict participation, or corporate control.':selected.length&&state.relationship==='observed'?`Observed same-side participation is filtered to members of ${names}.${scopeNote} Organization nodes are hidden in this view.`:selected.length?`Each selected organization is a node connected to its sourced member states.${scopeNote} Membership is not treated as alliance, coordination, or causation.`:'Select a nation, organization, or conflict to center it and retain up to two degrees of sourced context. Layouts change the landscape, never the evidence.';
-    $('#graph-page-title').textContent=title;$('#graph-rule-description').textContent=description;$('#global-graph').setAttribute('aria-label',`${title}. ${description}`);
-  }
-
-  function normalizedRelations(profile,key){
-    return (profile?.[key]||[]).filter(item=>profileByName.has(item.country));
-  }
-
-  function organizationLinks(nodes){
-    const selected=selectedOrganizations(),links=new Map(),nodeIds=new Set(nodes.map(node=>node.id));
-    selected.forEach(organization=>{
-      const organizationId=`organization:${organization.id}`;
-      if(!nodeIds.has(organizationId))return;
-      organizationMembers(organization).filter(member=>nodeIds.has(member)).forEach(member=>{
-        const pair=[organizationId,member].sort(),key=pair.join('\u0000'),existing=links.get(key),entityMembers=organization.entity_member_nations?Object.entries(organization.entity_member_nations).filter(([,nation])=>nation===member).map(([entity])=>entity):[];
-        if(existing){existing.organizations.push(organization.name);existing.entityMembers.push(...entityMembers);}else links.set(key,{source:pair[0],target:pair[1],years:0,firstYear:null,lastYear:null,conflictIds:[],kind:'organization',organizations:[organization.name],entityMembers});
-      });
-    });
-    return [...links.values()];
+    const node=state.nodes.get(state.selected),count=state.nodes.size;
+    $('#graph-page-title').textContent='Build a relationship graph';
+    $('#graph-rule-description').textContent='Add nations, organizations and nation groups one at a time. Connections appear only between entities you have added.';
+    $('#graph-path-current').textContent=node?`Inspecting ${node.label}`:`${count} entities added`;$('#graph-back').disabled=!pathHistory.length;
+    $('#graph-reading').textContent=count?`${count} entities · ${state.links.length} of ${state.eligibleCount} eligible ties drawn. ${Number.isFinite(state.connectionBudget)?`Maximum ${state.connectionBudget} lines per node. `:''}Selecting a node inspects it without replacing your graph. Add connections +4 adds up to four sourced neighbors of the selected entity; it does not load the whole network.`:'Your graph is empty. Use the entity selector to add a nation, organization or nation group. No neighbors are added automatically.';
+    $('#graph-expand').disabled=!node;$('#graph-collapse').disabled=!count;$('#graph-browser').disabled=!count;
+    $('#global-graph').setAttribute('aria-label',count?'Relationship graph of the entities you added':'Empty relationship graph');
+    $('#graph-entities').innerHTML=state.addedEntities.map(id=>`<span class="entity-chip"><button type="button" data-focus-entity="${esc(id)}">${esc(state.catalog.byId.get(id).label)}</button><button type="button" data-remove-entity="${esc(id)}" aria-label="Remove ${esc(state.catalog.byId.get(id).label)}">×</button></span>`).join('');
+    $('#graph-entities').querySelectorAll('[data-focus-entity]').forEach(b=>b.onclick=()=>setSelection(b.dataset.focusEntity));
+    $('#graph-entities').querySelectorAll('[data-remove-entity]').forEach(b=>b.onclick=()=>{state.addedEntities=state.addedEntities.filter(id=>id!==b.dataset.removeEntity);pathHistory.splice(0);setSelection(state.selected===b.dataset.removeEntity?'':state.selected,false);});
   }
 
   function seededRandom(seed){let value=0;for(const char of String(seed))value=(value*31+char.charCodeAt(0))>>>0;return ()=>{value=(value*1664525+1013904223)>>>0;return value/4294967296;};}
 
   function buildModel(){
-    const activeYears=relation=>Math.max(0,Math.min(Number(relation.last_year||state.throughYear),state.throughYear)-Number(relation.first_year||state.throughYear)+1);
-    const selected=selectedOrganizations(),selectedMemberNames=selected.length&&!state.includeUngrouped?new Set(selected.flatMap(organizationMembers)):null,includeOrganizationNodes=selected.length&&['organization','combined'].includes(state.relationship);
-    const nationNodes=data.nations.filter(profile=>!selectedMemberNames||selectedMemberNames.has(profile.country)).map(profile=>({
-      id:profile.country,label:profile.country,profile,entityKind:'nation',
-      degree:normalizedRelations(profile,'same_side_partners').filter(item=>Number(item.first_year||0)<=state.throughYear&&activeYears(item)>=state.minYears).length,
-      weightedDegree:normalizedRelations(profile,'same_side_partners').filter(item=>Number(item.first_year||0)<=state.throughYear&&activeYears(item)>=state.minYears).reduce((sum,item)=>sum+activeYears(item),0)
-    }));
-    const organizationNodes=includeOrganizationNodes?selected.map(organization=>({id:`organization:${organization.id}`,label:organization.name,profile:null,degree:0,weightedDegree:0,entityKind:'organization',organizationId:organization.id})):[];
-    const nationIds=new Set(nationNodes.map(node=>node.id));
-    const edges=new Map();
-    data.nations.forEach(profile=>normalizedRelations(profile,'same_side_partners').forEach(relation=>{
-      const lastYear=Math.min(Number(relation.last_year||state.throughYear),state.throughYear);
-      const years=Math.max(0,lastYear-Number(relation.first_year||lastYear)+1);
-      if(!nationIds.has(profile.country)||!nationIds.has(relation.country)||years<state.minYears||Number(relation.first_year||0)>state.throughYear||relation.country===profile.country)return;
-      const pair=[profile.country,relation.country].sort();const key=pair.join('\u0000');
-      const existing=edges.get(key);
-      if(!existing||years>existing.years)edges.set(key,{source:pair[0],target:pair[1],years,firstYear:relation.first_year,lastYear,conflictIds:relation.conflict_ids||[]});
-    }));
-    const participation=new Map();
-    (data.conflict_years||[]).filter(row=>Number(row.year)<=state.throughYear).forEach(row=>{
-      const conflict=conflictById.get(row.conflict_id);if(!conflict)return;
-      const conflictId=`conflict:${row.conflict_id}`;
-      [...new Set([...(row.side_a_states||[]),...(row.side_b_states||[])])].filter(nation=>nationIds.has(nation)).forEach(nation=>{
-        const key=`${nation}\u0000${conflictId}`,existing=participation.get(key),year=Number(row.year);
-        if(existing){existing.yearSet.add(year);existing.firstYear=Math.min(existing.firstYear,year);existing.lastYear=Math.max(existing.lastYear,year);}
-        else participation.set(key,{source:nation,target:conflictId,kind:'conflict',conflictId:row.conflict_id,yearSet:new Set([year]),firstYear:year,lastYear:year});
-      });
-    });
-    const participationLinks=[...participation.values()].map(link=>({...link,years:link.yearSet.size,yearSet:undefined})).filter(link=>link.years>=state.minYears);
-    const linkedConflictIds=new Set(participationLinks.map(link=>link.target));
-    const conflictNodes=[...linkedConflictIds].map(id=>{const conflict=conflictById.get(id.slice(9));return {id,label:conflict?.title||id.slice(9),profile:null,conflict,degree:0,weightedDegree:0,entityKind:'conflict'};});
-    const nodes=[...nationNodes,...organizationNodes,...conflictNodes];
-    const observedLinks=[...edges.values()],membershipLinks=organizationLinks(nodes);
-    const basisLinks=state.relationship==='observed'?observedLinks:state.relationship==='organization'?membershipLinks:state.relationship==='participation'?participationLinks:[...participationLinks,...membershipLinks];
-    const provisionalDegree=new Map(nodes.map(node=>[node.id,0]));basisLinks.forEach(link=>{provisionalDegree.set(link.source,(provisionalDegree.get(link.source)||0)+1);provisionalDegree.set(link.target,(provisionalDegree.get(link.target)||0)+1);});nodes.forEach(node=>{node.degree=provisionalDegree.get(node.id)||0;});
-    let visibleNodes=nodes,visibleBasis=basisLinks;
-    if(state.selected&&nodes.some(node=>node.id===state.selected)){
-      const adjacency=new Map(nodes.map(node=>[node.id,new Set()]));visibleBasis.forEach(link=>{adjacency.get(link.source)?.add(link.target);adjacency.get(link.target)?.add(link.source);});
-      const focus=new Set([state.selected]),queue=[[state.selected,0]];
-      while(queue.length){const [id,depth]=queue.shift();if(depth>=2)continue;(adjacency.get(id)||[]).forEach(next=>{if(focus.has(next))return;focus.add(next);queue.push([next,depth+1]);});}
-      visibleNodes=nodes.filter(node=>focus.has(node.id));
-      visibleBasis=visibleBasis.filter(link=>focus.has(link.source)&&focus.has(link.target));
-    }
-    const rankedNodes=visibleNodes.slice().sort(nodePriority);
-    state.omittedNodes=Math.max(0,rankedNodes.length-MAX_GRAPH_NODES);
-    visibleNodes=rankedNodes.slice(0,MAX_GRAPH_NODES);
-    if(state.selected&&!visibleNodes.some(node=>node.id===state.selected))visibleNodes=[nodes.find(node=>node.id===state.selected),...visibleNodes].filter(Boolean).slice(0,MAX_GRAPH_NODES);
-    const visibleIds=new Set(visibleNodes.map(node=>node.id));
-    visibleBasis=visibleBasis.filter(link=>visibleIds.has(link.source)&&visibleIds.has(link.target));
-    visibleNodes.forEach((node,index)=>{node.renderRank=index;});
-    state.nodes=new Map(visibleNodes.map(node=>[node.id,node]));
-    state.links=visibleBasis;
-    state.nodes.forEach(node=>{node.degree=0;node.weightedDegree=0;});
-    state.links.forEach(link=>{state.nodes.get(link.source).degree++;state.nodes.get(link.target).degree++;state.nodes.get(link.source).weightedDegree+=link.years;state.nodes.get(link.target).weightedDegree+=link.years;});
-    state.adjacency=new Map(visibleNodes.map(node=>[node.id,new Set()]));
-    state.links.forEach(link=>{state.adjacency.get(link.source)?.add(link.target);state.adjacency.get(link.target)?.add(link.source);});
-    state.opponents=new Map(visibleNodes.map(node=>[node.id,new Set(node.profile?normalizedRelations(node.profile,'opposing_states').map(item=>item.country):[])]));
-    state.bridges=new Map();
-    return {nodes:visibleNodes,links:state.links.map(link=>({...link}))};
+    const result=nativeRelationships.workspace(state);state.fullGraph=result.all;state.catalog=result.catalog;state.eligibleCount=result.eligibleCount;state.omittedNodes=result.omitted;
+    state.nodes=new Map(result.nodes.map((n,index)=>[n.id,{...n,renderRank:index}]));state.links=result.links;
+    state.adjacency=new Map(result.nodes.map(n=>[n.id,new Set()]));
+    state.links.forEach(e=>{state.adjacency.get(e.source)?.add(e.target);state.adjacency.get(e.target)?.add(e.source);});
+    state.opponents=new Map(result.nodes.map(n=>[n.id,new Set()]));state.bridges=new Map();
+    return {nodes:[...state.nodes.values()],links:state.links.map(e=>({...e}))};
   }
-
-  function bridgePaths(id){
-    if(state.bridges.has(id))return state.bridges.get(id);
-    const allies=state.adjacency.get(id)||new Set(),opponents=state.opponents.get(id)||new Set(),paths=[];
-    opponents.forEach(opponent=>{
-      const opponentAllies=state.adjacency.get(opponent)||new Set();
-      const mutual=[...allies].filter(ally=>opponentAllies.has(ally));
-      if(mutual.length)paths.push({opponent,mutual:mutual.sort()});
-    });
-    paths.sort((a,b)=>b.mutual.length-a.mutual.length||a.opponent.localeCompare(b.opponent));state.bridges.set(id,paths);return paths;
-  }
+  function bridgePaths(){return [];}
 
   function connectedComponents(){
     const unseen=new Set(state.nodes.keys());let count=0,largest=0;
@@ -127,31 +53,13 @@
   const selectedOpponents=()=>state.selected?state.opponents.get(state.selected)||new Set():new Set();
   const selectedBridges=()=>new Set(state.selected?bridgePaths(state.selected).flatMap(path=>path.mutual):[]);
 
-  function nodeColor(node){
-    if(node.entityKind==='organization')return '#d78b2f';
-    if(node.entityKind==='conflict')return node.id===state.selected?colors.selected:'#9a5a43';
-    if(!state.selected)return node.degree?colors.base:colors.isolated;
-    if(node.id===state.selected)return colors.selected;
-    if(selectedBridges().has(node.id))return colors.bridge;
-    if(selectedAllies().has(node.id))return colors.ally;
-    if(selectedOpponents().has(node.id))return colors.opponent;
-    return colors.dim;
-  }
-
-  function linkColor(link){
-    if(!state.selected)return link.kind==='organization'?'#d78b2f':'#686d55';
-    const source=endpointId(link.source),target=endpointId(link.target);
-    if(source===state.selected||target===state.selected)return colors.ally;
-    const bridges=selectedBridges(),opponents=selectedOpponents();
-    if((bridges.has(source)&&opponents.has(target))||(bridges.has(target)&&opponents.has(source)))return colors.bridge;
-    return '#33362f';
-  }
-
-  function setSelection(id){
-    const organizationId=String(id||'').startsWith('organization:')&&selectedOrganizations().some(item=>`organization:${item.id}`===id);
-    const conflictId=String(id||'').startsWith('conflict:')&&conflictById.has(String(id).slice(9));
-    state.selected=profileByName.has(id)||organizationId||conflictId?id:'';
-    render();
+  function palette(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
+  function nodeColor(node){return node.id===state.selected?palette('--amber'):node.entityKind==='organization'?palette('--orange'):palette('--olive');}
+  function linkColor(link){return palette(link.kind==='organization'?'--orange':link.kind==='opposing'?'--side-b':'--side-a');}
+  function setSelection(id,remember=true){
+    if(!state.addedEntities.includes(id))id='';
+    if(remember&&id!==state.selected)pathHistory.push(state.selected);
+    state.expansions={};state.selected=id;const url=new URL(location.href);if(id)url.searchParams.set('node',id);else url.searchParams.delete('node');url.searchParams.delete('entities');state.addedEntities.forEach(entity=>url.searchParams.append('entities',entity));history.replaceState(null,'',url);render();
   }
 
   function listBlock(title,items,empty){
@@ -159,52 +67,32 @@
   }
 
   function renderInspector(){
-    const metrics=$('#graph-node-metrics'),detail=$('#graph-node-detail');
-    if(!state.selected){
-      const ranked=[...state.nodes.values()].filter(node=>node.degree).sort((a,b)=>b.degree-a.degree||b.weightedDegree-a.weightedDegree||a.label.localeCompare(b.label)).slice(0,12);
-      const organizationScope=selectedOrganizations().length;
-      $('#graph-node-type').textContent='Relationship field';$('#graph-node-title').textContent=organizationScope?'Membership network':'Nations, organizations, and conflicts';
-      metrics.innerHTML=`<div><span>Displayed nodes</span><strong>${state.nodes.size.toLocaleString()}</strong></div><div><span>Displayed ties</span><strong>${state.links.length.toLocaleString()}</strong></div>`;
-      detail.innerHTML=listBlock(`Highest ${relationshipLabel()} reach`,ranked.map(node=>({country:node.id,note:`${node.degree} connections · ${node.weightedDegree} observed partner-years`})),'No relationships meet this threshold.');
+    const node=state.nodes.get(state.selected),metrics=$('#graph-node-metrics'),detail=$('#graph-node-detail');
+    $('#graph-node-type').textContent=node?.entityKind==='nation'?'Nation view':node?'Organization view':'Your graph';$('#graph-node-title').textContent=node?.label||(state.nodes.size?'Your added entities':'Add your first entity');
+    if(!node){
+      metrics.innerHTML=`<div><span>Entities added</span><strong>${state.nodes.size}</strong></div><div><span>Drawn connections</span><strong>${state.links.length}</strong></div>`;
+      detail.innerHTML='<p class="relationship-source">Start with a blank canvas. Add a nation, organization or group in the selector. Select a node to inspect its source records. Adding an organization adds its node only, not all its members.</p>';
     }else{
-      const node=state.nodes.get(state.selected),profile=node.profile;
-      if(!profile){
-        const organizationNode=node.entityKind==='organization',conflictNode=node.entityKind==='conflict';
-        $('#graph-node-type').textContent=organizationNode?'Organization':conflictNode?'Conflict':'State';$('#graph-node-title').textContent=node.label;
-        metrics.innerHTML=`<div><span>Node type</span><strong>${organizationNode?'Organization':conflictNode?'Conflict record':'Resolved nation'}</strong></div><div><span>Displayed degree</span><strong>${node.degree}</strong></div>`;
-        const connected=[...(state.adjacency.get(node.id)||[])].map(id=>state.nodes.get(id)).filter(Boolean).map(item=>({country:item.id,note:item.entityKind||'nation'}));
-        detail.innerHTML=`${conflictNode?`<a class="global-nation-link" href="network.html?conflict=${encodeURIComponent(node.conflict.id)}">Open conflict network</a>`:`<p class="boundary-note">${organizationNode?'This organization node connects its sourced member nations. Membership is not treated as alliance, coordination, or causation.':'This node is resolved from the selected source record.'}</p>`}${listBlock('Direct recorded connections',connected,'No direct connections are displayed.')}`;
-      }else{
-      const displayed=[...(state.adjacency.get(node.id)||[])].map(id=>state.nodes.get(id)).filter(Boolean).map(item=>{const link=state.links.find(edge=>(edge.source===node.id&&edge.target===item.id)||(edge.target===node.id&&edge.source===item.id));return {country:item.id,note:linkDescription(link)};});
-      const opponents=normalizedRelations(profile,'opposing_states').map(item=>({country:item.country,note:`${item.duration_years} opposing year${item.duration_years===1?'':'s'} · not drawn as an edge`}));
-      const paths=bridgePaths(node.id).map(path=>({country:path.opponent,note:`via ${path.mutual.slice(0,3).join(', ')}${path.mutual.length>3?` +${path.mutual.length-3}`:''}`}));
-      $('#graph-node-type').textContent='Selected state';$('#graph-node-title').textContent=node.label;
-      metrics.innerHTML=`<div><span>Displayed degree</span><strong>${node.degree}</strong></div><div><span>Observed partner-years</span><strong>${node.weightedDegree}</strong></div><div><span>Conflicts</span><strong>${profile.conflict_count||0}</strong></div><div><span>Bridged opponents</span><strong>${paths.length}</strong></div>`;
-      detail.innerHTML=`<a class="global-nation-link" href="nation.html?country=${encodeURIComponent(node.id)}">Open nation record</a>${listBlock('Direct recorded connections',displayed,'No displayed connection meets this threshold.')}${listBlock('Historic opponents connected through mutual allies',paths,'No two-step mutual-ally path is present at this threshold.')}${listBlock('Historic opponents',opponents,'No opposing state participation is recorded.')}`;
-      }
+      const adjacent=[...(state.catalog.adjacency.get(node.id)||[])],orgs=adjacent.filter(id=>id.startsWith('organization:'));
+      metrics.innerHTML=`<div><span>Corpus nation ties</span><strong>${adjacent.length-orgs.length}</strong></div><div><span>Organizations</span><strong>${orgs.length}</strong></div>`;
+      const links=state.fullGraph.links.filter(e=>e.source===node.id||e.target===node.id),same=links.filter(e=>e.kind==='observed').length,opposing=links.filter(e=>e.kind==='opposing').length;
+      detail.innerHTML=node.entityKind==='organization'?`<p class="relationship-source">${esc(node.organization.note||'Sourced international organization membership.')}<br>Snapshot: ${esc(node.organization.as_of||'date unspecified')}<br>Source: ${esc(node.organization.source_id)}. ${node.organization.unloaded_members?.length||0} roster entries are outside the loaded nation index.</p><a class="global-nation-link" href="sources.html">Inspect source register</a>`:`<a class="global-nation-link" href="nation.html?country=${encodeURIComponent(node.id)}">Open nation record ↗</a><p class="relationship-source">${same} same-side ties · ${opposing} opposing-side ties. A pair can have both in different records. Counts below are unique neighboring nations, not a sum of edge categories.</p>${listBlock('Organization memberships',orgs.map(id=>({country:id,note:state.catalog.byId.get(id).label})),'No organization membership is recorded for this nation in the selected evidence.')}<p class="relationship-source">Add an organization to compare its memberships with the nations on your canvas. A missing tie means no record in this corpus, not proof of no real-world connection.</p><a class="global-nation-link" href="sources.html">Sources and coverage ↗</a>`;
     }
-    detail.querySelectorAll('[data-graph-nation]').forEach(button=>button.addEventListener('click',()=>focusNation(button.dataset.graphNation)));
+    detail.querySelectorAll('[data-graph-nation]').forEach(b=>{if(b.dataset.graphNation.startsWith('organization:'))b.querySelector('span')?.replaceChildren(document.createTextNode(state.catalog.byId.get(b.dataset.graphNation)?.label||b.textContent));b.onclick=()=>addEntity(b.dataset.graphNation);});
   }
-
-  function focusNation(id){
-    if(!profileByName.has(id)&&!String(id).startsWith('organization:')&&!String(id).startsWith('conflict:'))return;
-    setSelection(id);state.svgScene?.focus(id);
-  }
-
+  function focusNation(id){setSelection(id);}
+  function addEntity(id){if(!state.catalog.byId.has(id))return;const present=state.addedEntities.includes(id);if(!present)state.addedEntities.push(id);setSelection(id);$('#graph-add-status').textContent=present?'Already in your graph.':`Added ${state.catalog.byId.get(id).label}.`;}
+  function expandNode(id){if(!state.addedEntities.includes(id))return;const incident=state.fullGraph.links.filter(e=>e.source===id||e.target===id).sort((a,b)=>Number(b.kind==='organization')-Number(a.kind==='organization')||b.years-a.years||a.source.localeCompare(b.source)||a.target.localeCompare(b.target));let count=0;for(const e of incident){const next=e.source===id?e.target:e.source;if(state.addedEntities.includes(next))continue;state.addedEntities.push(next);if(++count===4)break;}setSelection(id,false);$('#graph-add-status').textContent=count?`Added ${count} connected entities.`:'All recorded neighbors are already added under these filters.';}
   function renderSummary(){
-    const components=connectedComponents(),active=[...state.nodes.values()].filter(node=>node.degree>0),possible=state.nodes.size*(state.nodes.size-1)/2,density=possible?state.links.length/possible:0;
-    const organizationScope=selectedOrganizations().length,scope='nodes',rule=state.relationship==='observed'?'Nation co-participation':state.relationship==='organization'?'Organization membership':state.relationship==='participation'?'Nation-to-conflict participation':'Conflict participation plus selected organization membership',layoutNames={equilibrium:'Balanced field',coalitions:'Connection groups',barabasi:'Hub emphasis','erdos-renyi':'Random comparison','watts-strogatz':'Ring comparison',radial:'Degree rings',lattice:'Comparison grid',prisoner:'Opposing fields','third-party':'Bridge emphasis',pirates:'Influence tiers',temporal:'First-observed time'},model=`${layoutNames[state.topology]||state.topology} · persistent arrangement`;
-    $('#global-graph-summary').innerHTML=`<div><span>Displayed ${scope}</span><strong>${state.nodes.size.toLocaleString()}</strong></div><div><span>${scope[0].toUpperCase()+scope.slice(1)} with ties</span><strong>${active.length.toLocaleString()}</strong></div><div><span>Displayed ties</span><strong>${state.links.length.toLocaleString()}</strong></div><div><span>Graph density</span><strong>${(density*100).toFixed(2)}%</strong></div><div><span>Largest component</span><strong>${components.largest.toLocaleString()} ${scope}</strong></div><div><span>Node cutoff</span><strong>${MAX_GRAPH_NODES} · hubs first${state.omittedNodes?` · ${state.omittedNodes} omitted`:''}</strong></div><div><span>Connection rule</span><strong>${esc(rule)}</strong></div><div><span>Topology</span><strong>${esc(model)}</strong></div>`;
+    $('#global-graph-summary').innerHTML=`<div><span>Visible nodes</span><strong>${state.nodes.size}</strong></div><div><span>Drawn ties</span><strong>${state.links.length}</strong></div><div><span>Conflict evidence</span><strong>1946–${state.throughYear}</strong></div><div><span>Membership dates</span><strong>Source-specific snapshots</strong></div>`;
   }
-
   function renderRegister(){
-    const selected=state.nodes.get(state.selected),neighbors=selected?[...(state.adjacency.get(selected.id)||[])].map(id=>state.nodes.get(id)).filter(Boolean):[...state.nodes.values()].filter(node=>node.degree).sort(nodePriority).slice(0,30);
-    $('#relationship-register-title').textContent=selected?`${selected.label} · ${neighbors.length} direct`:'Highest-reach nodes';
-    $('#relationship-register-list').innerHTML=neighbors.map(node=>{
-      const link=selected&&state.links.find(edge=>(edge.source===selected.id&&edge.target===node.id)||(edge.target===selected.id&&edge.source===node.id));
-      return `<button type="button" data-register-node="${esc(node.id)}" aria-current="${node.id===state.selected}"><time>${esc(node.entityKind||'nation')}</time><strong>${esc(node.label)}</strong><span>${link?esc(linkDescription(link)):`${node.degree} displayed connections`}</span></button>`;
-    }).join('')||'<p class="boundary-note">No sourced connections meet the current filters.</p>';
-    $('#relationship-register-list').querySelectorAll('[data-register-node]').forEach(button=>button.addEventListener('click',()=>focusNation(button.dataset.registerNode)));
+    const selected=state.nodes.get(state.selected),ids=selected?[...(state.fullGraph.adjacency.get(selected.id)||[])]:state.addedEntities;
+    const nodes=ids.map(id=>state.catalog.byId.get(id)).filter(Boolean).sort((a,b)=>a.entityKind.localeCompare(b.entityKind)||a.label.localeCompare(b.label));
+    $('#relationship-register-title').textContent=selected?`${selected.label} · ${nodes.length} direct connections`:`${nodes.length} entities in your graph`;
+    $('#relationship-register-list').innerHTML=nodes.map(n=>{const links=selected?state.fullGraph.links.filter(e=>(e.source===selected.id&&e.target===n.id)||(e.target===selected.id&&e.source===n.id)):[];const drawn=state.links.some(e=>(e.source===selected?.id&&e.target===n.id)||(e.target===selected?.id&&e.source===n.id));return `<div class="relationship-entry"><button type="button" data-register-node="${esc(n.id)}"><small>${esc(n.entityKind)}${state.addedEntities.includes(n.id)?(drawn?' · connected on canvas':' · added'):' · not added'}</small><strong>${esc(n.label)}</strong><span>${links.length?links.map(linkDescription).map(esc).join('<br>'):`${n.degree} unique recorded connections across the full selected corpus`}</span></button><button type="button" class="relationship-expand" data-expand-node="${esc(n.id)}" aria-label="Expand connections at ${esc(n.label)}">${state.addedEntities.includes(n.id)?'Inspect entity':'Add to graph'}</button></div>`;}).join('')||'<p class="boundary-note">No recorded ties under these filters. Try all recorded ties and memberships.</p>';
+    $('#relationship-register-list').querySelectorAll('[data-expand-node]').forEach(b=>b.onclick=()=>addEntity(b.dataset.expandNode));
+    $('#relationship-register-list').querySelectorAll('[data-register-node]').forEach(b=>b.onclick=()=>addEntity(b.dataset.registerNode));
   }
 
   function forceLayout(model,spread=1){
@@ -243,26 +131,26 @@
 
   function renderSVG(model){
     const container=$('#global-graph'),ns='http://www.w3.org/2000/svg',byId=forceLayout(model);container.innerHTML='';
-    const svg=document.createElementNS(ns,'svg');svg.classList.add('global-graph-svg');svg.setAttribute('viewBox','0 0 1200 780');svg.setAttribute('aria-label',`Interactive force-directed ${relationshipLabel()} graph`);
+    const svg=document.createElementNS(ns,'svg');svg.classList.add('global-graph-svg');svg.setAttribute('viewBox','0 0 1200 780');svg.setAttribute('role','group');svg.setAttribute('aria-describedby','graph-reading');svg.setAttribute('aria-label',`Interactive force-directed ${relationshipLabel()} graph`);
     const viewport=document.createElementNS(ns,'g'),edgeLayer=document.createElementNS(ns,'g'),nodeLayer=document.createElementNS(ns,'g');viewport.append(edgeLayer,nodeLayer);svg.append(viewport);container.append(svg);
     const incident=new Map(model.nodes.map(node=>[node.id,[]]));
-    const edgeElements=model.links.map(link=>{const line=document.createElementNS(ns,'line'),source=byId.get(link.source),target=byId.get(link.target);line.setAttribute('x1',source.x);line.setAttribute('y1',source.y);line.setAttribute('x2',target.x);line.setAttribute('y2',target.y);line.setAttribute('stroke-width',link.kind==='organization'?2.2:link.kind==='conflict'?1.7:.85+Math.log2(1+link.years)*.3);edgeLayer.append(line);const item={link,line};incident.get(link.source).push(item);incident.get(link.target).push(item);return item;});
+    const edgeElements=model.links.map(link=>{const line=document.createElementNS(ns,'line'),source=byId.get(link.source),target=byId.get(link.target);line.setAttribute('x1',source.x);line.setAttribute('y1',source.y);line.setAttribute('x2',target.x);line.setAttribute('y2',target.y);line.setAttribute('stroke-width',link.kind==='organization'?2.2:link.kind==='conflict'?1.7:.85+Math.log2(1+link.years)*.3);const title=document.createElementNS(ns,'title');title.textContent=`${state.nodes.get(link.source).label} ↔ ${state.nodes.get(link.target).label}: ${linkDescription(link)}`;line.append(title);edgeLayer.append(line);const item={link,line};incident.get(link.source).push(item);incident.get(link.target).push(item);return item;});
     const nodeElements=new Map();
-    model.nodes.forEach(node=>{const group=document.createElementNS(ns,'g'),title=document.createElementNS(ns,'title'),label=document.createElementNS(ns,'text'),radius=nodeRadius(node),ellipse=document.createElementNS(ns,'ellipse');group.classList.add('global-graph-node');group.dataset.nodeId=node.id;group.dataset.nodeKind=node.entityKind||'nation';group.setAttribute('transform',`translate(${node.x} ${node.y})`);title.textContent=`${node.label} · ${node.entityKind||'nation'} · ${node.degree} displayed connections`;ellipse.setAttribute('rx',node.entityKind==='conflict'?radius:radius*1.25);ellipse.setAttribute('ry',node.entityKind==='conflict'?radius:radius*.78);if(node.entityKind==='organization')ellipse.setAttribute('stroke-dasharray','3 2');group.append(ellipse);const shapes=[ellipse];group.append(title);label.textContent=node.label;label.setAttribute('y',-(radius+5));label.hidden=!node.topLabel;group.append(label);nodeLayer.append(group);nodeElements.set(node.id,{group,shapes,label,node});});
+    model.nodes.forEach(node=>{const group=document.createElementNS(ns,'g'),title=document.createElementNS(ns,'title'),label=document.createElementNS(ns,'text'),radius=nodeRadius(node),ellipse=document.createElementNS(ns,'ellipse');group.classList.add('global-graph-node');group.setAttribute('tabindex','0');group.setAttribute('role','button');group.setAttribute('aria-label',`Explore ${node.label}`);group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();focusNation(node.id);}});group.dataset.nodeId=node.id;group.dataset.nodeKind=node.entityKind||'nation';group.setAttribute('transform',`translate(${node.x} ${node.y})`);title.textContent=`${node.label} · ${node.entityKind||'nation'} · ${node.degree} displayed connections`;ellipse.setAttribute('rx',node.entityKind==='conflict'?radius:radius*1.25);ellipse.setAttribute('ry',node.entityKind==='conflict'?radius:radius*.78);if(node.entityKind==='organization')ellipse.setAttribute('stroke-dasharray','3 2');group.append(ellipse);const shapes=[ellipse];group.append(title);label.textContent=node.label;label.setAttribute('y',-(radius+5));label.hidden=!node.topLabel;group.append(label);nodeLayer.append(group);nodeElements.set(node.id,{group,shapes,label,node});});
     const scene={svg,viewport,byId,edgeElements,nodeElements,zoom:.92,panX:0,panY:0,yaw:-.18,pitch:.1,drag:null,moved:false,suppressClick:false,animation:null,momentumFrame:null};
     scene.transform=()=>viewport.setAttribute('transform',`translate(${scene.panX} ${scene.panY}) scale(${scene.zoom})`);
     scene.project=node=>{const x=node.x-600,y=node.y-390,z=node.z||0,cy=Math.cos(scene.yaw),sy=Math.sin(scene.yaw),cp=Math.cos(scene.pitch),sp=Math.sin(scene.pitch),x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cp-z1*sp,z2=y*sp+z1*cp,perspective=900/(900+z2);return {x:600+x1*perspective,y:390+y1*perspective,z:z2,scale:Math.max(.62,Math.min(1.45,perspective))};};
     scene.draw=()=>{const projected=new Map(model.nodes.map(node=>[node.id,scene.project(node)]));edgeElements.forEach(({link,line})=>{const source=projected.get(link.source),target=projected.get(link.target);line.setAttribute('x1',source.x);line.setAttribute('y1',source.y);line.setAttribute('x2',target.x);line.setAttribute('y2',target.y);});[...model.nodes].sort((a,b)=>a.renderRank-b.renderRank||projected.get(a.id).z-projected.get(b.id).z).forEach(node=>{const point=projected.get(node.id),parts=nodeElements.get(node.id);parts.group.setAttribute('transform',`translate(${point.x} ${point.y}) scale(${point.scale})`);nodeLayer.append(parts.group);});};
-    scene.update=()=>{scene.draw();const allies=selectedAllies(),opponents=selectedOpponents(),bridges=selectedBridges();edgeElements.forEach(({link,line})=>{const color=linkColor(link);line.setAttribute('stroke',color);line.setAttribute('opacity',state.selected?(color==='#33362f'?'.06':'.88'):'.34');});nodeElements.forEach(({group,shapes,label,node},id)=>{const color=nodeColor(node),active=!state.selected||id===state.selected||allies.has(id)||opponents.has(id)||bridges.has(id);shapes.forEach((shape,index)=>{shape.setAttribute('fill',index===0?color:(node.entityKind==='organization'?color:index===1?'#555b3d':'#a49a55'));shape.setAttribute('stroke',id===state.selected?'#fff0a8':'#171a14');shape.setAttribute('stroke-width',id===state.selected?'2.5':'.8');});group.setAttribute('opacity',active?'1':'.14');label.hidden=!(node.topLabel||id===state.selected);});};
+    scene.update=()=>{scene.draw();const allies=selectedAllies(),opponents=selectedOpponents(),bridges=selectedBridges();edgeElements.forEach(({link,line})=>{const color=linkColor(link);line.setAttribute('stroke',color);line.setAttribute('opacity',state.selected?'.7':'.3');line.setAttribute('stroke-dasharray',link.kind==='opposing'?'7 4':link.kind==='organization'?'2 3':'none');});nodeElements.forEach(({group,shapes,label,node},id)=>{const color=nodeColor(node),active=true;shapes.forEach((shape,index)=>{shape.setAttribute('fill',index===0?color:(node.entityKind==='organization'?color:index===1?'#555b3d':'#a49a55'));shape.setAttribute('stroke',palette('--ink'));shape.setAttribute('stroke-width',id===state.selected?'2.5':'.8');});group.setAttribute('opacity',active?'1':'.14');label.style.display=model.nodes.length<=40||node.topLabel||node.entityKind==='organization'?'':'none';});};
     scene.focus=id=>{const node=byId.get(id);if(!node)return;const projected=scene.project(node);scene.zoom=1.35;scene.panX=600-projected.x*scene.zoom;scene.panY=390-projected.y*scene.zoom;scene.transform();};
-    scene.fit=()=>{scene.zoom=.92;scene.panX=0;scene.panY=0;scene.yaw=-.18;scene.pitch=.1;scene.transform();scene.draw();};
-    scene.optimize=()=>{cancelAnimationFrame(scene.animation);const starts=new Map(model.nodes.map(node=>[node.id,{x:node.x,y:node.y,z:node.z}]));const targetModel={nodes:model.nodes.map(node=>({...node})),links:model.links};const targetById=forceLayout(targetModel,1.25),started=performance.now();scene.zoom=.86;scene.panX=0;scene.panY=0;const tick=timestamp=>{const progress=Math.min(1,(timestamp-started)/1000),eased=1-Math.pow(1-progress,3);model.nodes.forEach(node=>{const from=starts.get(node.id),to=targetById.get(node.id);node.x=from.x+(to.x-from.x)*eased;node.y=from.y+(to.y-from.y)*eased;node.z=from.z+(to.z-from.z)*eased;});scene.transform();scene.draw();if(progress<1)scene.animation=requestAnimationFrame(tick);else scene.update();};scene.animation=requestAnimationFrame(tick);};
+    scene.fit=()=>{scene.zoom=.92;scene.panX=0;scene.panY=0;scene.yaw=0;scene.pitch=0;scene.transform();scene.draw();};
+    scene.optimize=()=>{cancelAnimationFrame(scene.animation);const starts=new Map(model.nodes.map(node=>[node.id,{x:node.x,y:node.y,z:node.z}]));const targetModel={nodes:model.nodes.map(node=>({...node})),links:model.links};const targetById=forceLayout(targetModel,1.25),started=performance.now();scene.zoom=.86;scene.panX=0;scene.panY=0;const tick=timestamp=>{const progress=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(timestamp-started)/1000),eased=1-Math.pow(1-progress,3);model.nodes.forEach(node=>{const from=starts.get(node.id),to=targetById.get(node.id);node.x=from.x+(to.x-from.x)*eased;node.y=from.y+(to.y-from.y)*eased;node.z=from.z+(to.z-from.z)*eased;});scene.transform();scene.draw();if(progress<1)scene.animation=requestAnimationFrame(tick);else scene.update();};scene.animation=requestAnimationFrame(tick);};
     scene.startMomentum=(node,vx,vy)=>{cancelAnimationFrame(scene.momentumFrame);let speed=Math.hypot(vx,vy);const depths=connectionDepths(node.id);const tick=()=>{if(speed<.15)return;node.x+=vx;node.y+=vy;depths.forEach((depth,id)=>{const other=byId.get(id),factor=[0,.22,.07,.018][depth]||0;if(other){other.x+=vx*factor;other.y+=vy*factor;}});vx*=.9;vy*=.9;speed=Math.hypot(vx,vy);scene.draw();scene.momentumFrame=requestAnimationFrame(tick);};scene.momentumFrame=requestAnimationFrame(tick);};
     const point=event=>{const value=svg.createSVGPoint();value.x=event.clientX;value.y=event.clientY;return value.matrixTransform(viewport.getScreenCTM().inverse());};
     svg.addEventListener('pointerdown',event=>{cancelAnimationFrame(scene.animation);const group=event.target.closest?.('[data-node-id]'),node=group?byId.get(group.dataset.nodeId):null;scene.drag={node,x:event.clientX,y:event.clientY,vx:0,vy:0,mode:!node?'rotate':'node'};scene.moved=false;svg.setPointerCapture(event.pointerId);});
     svg.addEventListener('pointermove',event=>{if(!scene.drag)return;const dx=event.clientX-scene.drag.x,dy=event.clientY-scene.drag.y;if(Math.abs(dx)+Math.abs(dy)>2)scene.moved=true;if(scene.drag.mode==='node'){const mx=dx/scene.zoom,my=dy/scene.zoom;scene.drag.node.x+=mx;scene.drag.node.y+=my;connectionDepths(scene.drag.node.id).forEach((depth,id)=>{const other=byId.get(id),factor=[0,.34,.12,.035][depth]||0;if(other){other.x+=mx*factor;other.y+=my*factor;}});scene.drag.vx=mx;scene.drag.vy=my;}else{scene.yaw+=dx*.007;scene.pitch=Math.max(-1.15,Math.min(1.15,scene.pitch+dy*.006));}scene.drag.x=event.clientX;scene.drag.y=event.clientY;scene.draw();});
-    svg.addEventListener('pointerup',event=>{if(!scene.drag)return;const drag=scene.drag,id=drag.node?.id,moved=scene.moved;scene.drag=null;scene.suppressClick=moved;svg.releasePointerCapture(event.pointerId);if(drag.node&&moved)scene.startMomentum(drag.node,drag.vx,drag.vy);if(!moved){if(id)focusNation(id);else setSelection('');}});
-    svg.addEventListener('click',event=>{if(scene.suppressClick){scene.suppressClick=false;return;}if(event.target===svg)setSelection('');});
+    svg.addEventListener('pointerup',event=>{if(!scene.drag)return;const drag=scene.drag,id=drag.node?.id,moved=scene.moved;scene.drag=null;scene.suppressClick=moved;svg.releasePointerCapture(event.pointerId);if(drag.node&&moved&&!matchMedia('(prefers-reduced-motion: reduce)').matches)scene.startMomentum(drag.node,drag.vx,drag.vy);if(!moved){if(id)focusNation(id);}});
+    svg.addEventListener('click',event=>{if(scene.suppressClick){scene.suppressClick=false;return;}});
     svg.addEventListener('wheel',event=>{event.preventDefault();scene.zoom=Math.max(.55,Math.min(3,scene.zoom*Math.exp(-event.deltaY*.001)));scene.transform();},{passive:false});
     state.svgScene=scene;scene.update();scene.fit();
   }
@@ -276,17 +164,17 @@
   function renderTimeline(model){
     const container=$('#global-graph'),links=[...model.links].filter(link=>Number.isFinite(link.firstYear)).sort((a,b)=>b.years-a.years||a.firstYear-b.firstYear).slice(0,70),left=250,right=30,top=30,row=24,width=1150,height=top+links.length*row+45,x=year=>left+(year-1946)/(2025-1946)*(width-left-right);
     if(!links.length){container.innerHTML='<p class="boundary-note">This relationship selection has no historical interval. Choose the Network or Adjacency matrix view.</p>';return;}
-    container.innerHTML=`<div class="global-graph-timeline"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Timeline of shared-side state relationships"><line class="axis" x1="${left}" x2="${width-right}" y1="${top-10}" y2="${top-10}"></line><text x="${left}" y="${top-17}">1946</text><text x="${width-right-30}" y="${top-17}">2025</text>${links.map((link,index)=>{const selected=state.selected&&(link.source===state.selected||link.target===state.selected);return `<g data-source="${esc(link.source)}" data-target="${esc(link.target)}"><text x="${left-10}" y="${top+index*row+9}" text-anchor="end">${esc(link.source)} · ${esc(link.target)}</text><rect class="bar ${selected?'selected':''}" x="${x(link.firstYear)}" y="${top+index*row}" width="${Math.max(3,x(link.lastYear)-x(link.firstYear))}" height="14" rx="3"><title>${esc(link.source)} · ${esc(link.target)} · ${esc(linkDescription(link))}</title></rect></g>`;}).join('')}</svg></div>`;
+    container.innerHTML=`<div class="global-graph-timeline"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Timeline of recorded nation ties"><line class="axis" x1="${left}" x2="${width-right}" y1="${top-10}" y2="${top-10}"></line><text x="${left}" y="${top-17}">1946</text><text x="${width-right-30}" y="${top-17}">2025</text>${links.map((link,index)=>{const selected=state.selected&&(link.source===state.selected||link.target===state.selected);return `<g data-source="${esc(link.source)}" data-target="${esc(link.target)}"><text x="${left-10}" y="${top+index*row+9}" text-anchor="end">${esc(link.source)} · ${esc(link.target)}</text><rect class="bar ${selected?'selected':''}" x="${x(link.firstYear)}" y="${top+index*row}" width="${Math.max(3,x(link.lastYear)-x(link.firstYear))}" height="14" rx="3"><title>${esc(link.source)} · ${esc(link.target)} · ${esc(linkDescription(link))}</title></rect></g>`;}).join('')}</svg></div>`;
     container.querySelectorAll('[data-source]').forEach(item=>item.addEventListener('click',()=>focusNation(item.dataset.source)));
   }
 
   function renderCurrentView(model){
     state.svgScene=null;
-    if(state.view==='matrix')renderMatrix(model);else if(state.view==='timeline')renderTimeline(model);else renderSVG(model);
+    if(!model.nodes.length){$('#global-graph').innerHTML='<div class="relationship-empty"><h2>Your graph starts here</h2><p>Add an entity above. Then add another to reveal any sourced connections between them.</p></div>';return;}if(state.view==='matrix')renderMatrix(model);else if(state.view==='timeline')renderTimeline(model);else renderSVG(model);
   }
 
   function render(){
-    updatePageDescription();const model=buildModel();state.model=model;renderCurrentView(model);renderInspector();renderRegister();renderSummary();
+    const model=buildModel();state.model=model;updatePageDescription();renderCurrentView(model);renderInspector();renderRegister();renderSummary();
   }
 
   function graphDataGraphML(){
@@ -304,24 +192,32 @@
     viewer.document.write(`<title>Global network data</title><style>body{margin:0;background:#0b0e0c;color:#e7dfbd;font:14px monospace}header{padding:14px;border-bottom:1px solid #555}pre{padding:18px;white-space:pre-wrap}a{color:#ff8a1f}</style><header><strong>${filename}</strong> · <a id="download">Download GraphML</a></header><pre id="graphml"></pre>`);viewer.document.close();viewer.document.getElementById('download').href=url;viewer.document.getElementById('download').download=filename;viewer.document.getElementById('graphml').textContent=text;viewer.opener=null;
   }
 
-  $('#graph-search').addEventListener('input',event=>{const needle=event.target.value.trim().toLowerCase();if(!needle)return;const match=[...state.nodes.values()].find(node=>node.label.toLowerCase().includes(needle));if(match)focusNation(match.id);});
-  $('#graph-min-years').addEventListener('change',event=>{state.minYears=Number(event.target.value);state.selected='';render();});
+  function entityKind(n){if(n.entityKind==='nation')return 'nation';return ['intergovernmental_forum','supranational_union'].includes(n.organization.entity_kind)?'group':'organization';}
+  function searchMatches(){const needle=$('#graph-search').value.trim().toLowerCase(),type=$('#graph-entity-type').value,aliases={usa:'United States of America',us:'United States of America',uk:'United Kingdom',un:'organization:un',nato:'organization:nato',eu:'organization:eu',brics:'organization:brics',asean:'organization:asean'};return [...state.catalog.byId.values()].filter(n=>(type==='all'||entityKind(n)===type)&&(n.label.toLowerCase().includes(needle)||n.id===aliases[needle]||n.id.toLowerCase()===needle)).sort((a,b)=>Number(b.id===aliases[needle])-Number(a.id===aliases[needle])||a.label.localeCompare(b.label));}
+  function clearSearch(){$('#graph-search-results').innerHTML='';}
+  function showMatches(){const matches=searchMatches();$('#graph-search-results').innerHTML=matches.slice(0,8).map(n=>`<button type="button" data-search-entity="${esc(n.id)}">${state.addedEntities.includes(n.id)?'✓ Added':'＋ Add'} ${esc(n.label)} <small>· ${entityKind(n)}</small></button>`).join('')+(matches.length>8?'<small>Keep typing to narrow the results.</small>':matches.length?'':'<p>No matching entity in this source corpus.</p>');$('#graph-search-results').querySelectorAll('[data-search-entity]').forEach(b=>b.onclick=()=>{addEntity(b.dataset.searchEntity);showMatches();});}
+  $('#graph-search').addEventListener('input',showMatches);$('#graph-entity-type').onchange=showMatches;
+  $('#graph-search-form').onsubmit=event=>{event.preventDefault();const matches=searchMatches(),needle=$('#graph-search').value.trim().toLowerCase(),exact=matches.find(n=>n.label.toLowerCase()===needle||n.id.split(':').pop().toLowerCase()===needle);if(exact||matches.length===1){addEntity((exact||matches[0]).id);showMatches();}else showMatches();};
+  $('#graph-budget').onchange=e=>{state.connectionBudget=e.target.value==='all'?Infinity:Number(e.target.value);state.expansions={};render();};
+  $('#graph-expand').onclick=()=>expandNode(state.selected);
+  $('#graph-collapse').onclick=()=>{state.addedEntities=state.selected?[state.selected]:[];pathHistory.splice(0);setSelection(state.selected,false);};
+  $('#graph-back').onclick=()=>{if(pathHistory.length)setSelection(pathHistory.pop(),false);clearSearch();};
+  $('#graph-min-years').addEventListener('change',event=>{state.minYears=Number(event.target.value);render();});
   $('#graph-view').addEventListener('change',event=>{state.view=event.target.value;render();});
-  $('#graph-relationship').addEventListener('change',event=>{state.relationship=event.target.value;state.selected='';render();});
-  document.querySelectorAll('[data-organization]').forEach(input=>input.addEventListener('change',()=>{state.organizations=[...document.querySelectorAll('[data-organization]:checked')].map(item=>item.dataset.organization);state.relationship='combined';$('#graph-relationship').value='combined';state.selected=state.organizations.includes(input.dataset.organization)?`organization:${input.dataset.organization}`:'';render();state.svgScene?.focus(state.selected);}));
-  $('#graph-include-ungrouped').addEventListener('change',event=>{state.includeUngrouped=event.target.checked;state.selected='';render();});
+  $('#graph-relationship').addEventListener('change',event=>{state.relationship=event.target.value;if(state.selected.startsWith('organization:')&&!['combined','organization'].includes(state.relationship))setSelection('');else render();});
   $('#graph-topology').addEventListener('change',event=>{state.topology=event.target.value;const selected=state.selected;render();if(selected)state.svgScene?.focus(selected);});
-  $('#graph-through-year').addEventListener('input',event=>{$('#graph-year-value').textContent=event.target.value;state.throughYear=Number(event.target.value);state.selected='';render();});
-  $('#graph-reset').addEventListener('click',()=>{setSelection('');$('#graph-search').value='';state.svgScene?.fit();});
+  $('#graph-through-year').addEventListener('input',event=>{$('#graph-year-value').textContent=event.target.value;state.throughYear=Number(event.target.value);render();});
+  $('#graph-reset').addEventListener('click',()=>{state.relationship='combined';$('#graph-relationship').value='combined';state.view='network';$('#graph-view').value='network';state.addedEntities=[];pathHistory.splice(0);setSelection('',false);$('#graph-add-status').textContent='Graph cleared.';$('#graph-search').value='';clearSearch();state.svgScene?.fit();});
   $('#graph-optimize').addEventListener('click',()=>state.svgScene?.optimize());
   $('#graph-browser').addEventListener('click',()=>{const url=new URL('network-3d.html',location.href),hub=[...state.nodes.values()].sort(nodePriority)[0]?.id||'',selected=state.selected||hub,node=selected.startsWith('organization:')||selected.startsWith('conflict:')?selected:`nation:${selected}`;url.searchParams.set('source','graph');url.searchParams.set('node',node);url.searchParams.set('topology',state.topology);url.searchParams.set('through',String(state.throughYear));url.searchParams.set('minYears',String(state.minYears));url.searchParams.set('relationship',state.relationship);if(state.organizations.length)url.searchParams.set('organizations',state.organizations.join(','));if(state.includeUngrouped)url.searchParams.set('includeUngrouped','1');location.href=url;});
   $('#graph-data').addEventListener('click',viewGraphData);
   $('#graph-help').addEventListener('click',()=>$('#graph-help-dialog').showModal());
   $('#graph-fit').addEventListener('click',()=>state.svgScene?.fit());
   document.addEventListener('keydown',event=>{if(event.key.toLowerCase()!=='o'||event.metaKey||event.ctrlKey||event.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)||event.target.isContentEditable)return;event.preventDefault();state.svgScene?.optimize();});
-  $('#theme-toggle').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('war-maps-theme',theme);}catch(error){}setSelection(state.selected);});
-  const initialNode=new URLSearchParams(location.search).get('node')||'',initialNation=initialNode.startsWith('nation:')?initialNode.slice(7):initialNode;
-  if(profileByName.has(initialNation))state.selected=initialNation;
-  else if(initialNode.startsWith('conflict:')&&conflictById.has(initialNode.slice(9)))state.selected=initialNode;
+  $('#theme-toggle').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('war-maps-theme',theme);}catch(error){}render();});
+  const params=new URLSearchParams(location.search),initialNode=params.get('node')||'',initialNation=initialNode.startsWith('nation:')?initialNode.slice(7):initialNode;
+  const known=nativeRelationships.graph().byId;state.addedEntities=[...new Set(params.getAll('entities').filter(id=>known.has(id)))];
+  if(known.has(initialNation)){if(!state.addedEntities.includes(initialNation))state.addedEntities.push(initialNation);state.selected=initialNation;}
+  $('#graph-through-year').max=nativeRelationships.end;$('#graph-through-year').value=state.throughYear;$('#graph-year-value').textContent=state.throughYear;
   render();
 })();

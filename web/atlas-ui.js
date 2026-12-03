@@ -64,9 +64,9 @@
       sources: [['UCDP data', 'https://ucdp.uu.se/downloads/'], ['Posture method', 'method.html#posture-method'], ['Coverage', 'coverage.html']]
     },
     'graph.html': {
-      question: 'Which states and organizations are connected by recorded participation?',
-      read: 'Begin with a country or organization. Each observed line means same-side participation in at least one conflict-year; organization lines mean sourced co-membership. Change the layout to inspect structure without changing the evidence.',
-      status: 'Observed links unless a comparison topology is selected',
+      question: 'What connections does a nation have?',
+      read: 'Start with a blank graph. Add nations, organizations and nation groups one at a time to compare their recorded ties. Solid lines show same-side participation, dashed lines opposing-side participation, and dotted lines membership.',
+      status: 'Sourced ties; layouts change positions only',
       sources: [['UCDP data', 'https://ucdp.uu.se/downloads/'], ['Relationship rules', 'method.html#relationship-method'], ['View as data', 'sources.html']]
     },
     'map.html': {

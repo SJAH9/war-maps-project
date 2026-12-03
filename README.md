@@ -1,5 +1,34 @@
 # The War Maps Project
 
+
+## Visual-first UI release · 0.14.0
+
+The public atlas now opens its maps and visuals above the fold in a persistent
+header/footer bezel. Every primary tool has a short starting guide, a
+**Skip configuration** action and native controls in an accessible floating
+**Configure** panel. Existing renderers, source boundaries and calculations
+remain native. The saved Relationships entity builder is now included: add
+nations, organizations or sourced groups explicitly, or start with the guided
+Russia/Ukraine/US/NATO example. Conflict Sides starts selected conflicts in a
+single recent year; **All years** remains an explicit option and deep links
+retain their requested period.
+
+The smaller homepage carousel, fluid content viewport and mobile Explore menu
+keep the visual prominent. **Setup** on the persistent bottom navigation offers
+Night, Day and Auto themes, the casualty countdown visibility setting, and
+project support. New browsers default to Night. Auto follows the local browser
+clock (Day 07:00–19:00); preferences persist locally. **Fullscreen** expands the
+outer reader with its navigation and controls. War Room retains its native
+three-screen enclosure, perspective, remote docking and individual NewsBoob
+controls, with Setup & help and persistent fullscreen access added to its fascia.
+
+Source: `web/ui-shell.js`, `web/ui-shell.css` and `src/ui_release_shell.py`.
+The app-shell generator installs the presentation layer after page generation;
+`python3 -m src.ui_release_shell` refreshes only this layer without rebuilding
+data. The installable offline shell includes the new assets. The corrected
+v0.13.2 print books retain their original data and hashes. See
+[UI release notes](docs/RELEASE_0_14_0_UI.md).
+
 The War Maps Project is an open, reproducible interface to publicly available evidence about organized armed conflict from 1946 to the present source boundary. It is designed for people trying to understand a conflict they have encountered in the news or in their own lives. Observations, claims, and source accounts remain attached to source, actor, time, place, coding method, unresolved questions, and their enclosing causal structure instead of being collapsed into a single authorized narrative or suppressed because they conflict.
 
 War Maps does not collect conflict observations, conduct surveillance, advise combatants, or argue for any party. It combines records maintained by named public and institutional sources so relationships hidden by isolated datasets and daily reporting can be inspected in context. Its hope is that clearer public understanding can make avoidable conflict harder to sustain and its human cost harder to disregard.

@@ -273,7 +273,7 @@
     finally{exportCircleElements=false;button.textContent='Download SVG';updateDownload();}
   };
   function reveal(){ $('zoom').value='1';resize();$('stage').scrollTop=0;$('stage').scrollLeft=0;$('view-title').setAttribute('tabindex','-1');$('view-title').focus({preventScroll:true});(mode==='detail'?$('stage'):$('view-title')).scrollIntoView({block:'start',behavior:'instant'}); }
-  function open(id){if(!models.has(id))return;active=id;mode='detail';$('conflict').value=id;$('year').disabled=false;$('year').replaceChildren(new Option('All years','all'));for(const y of Object.keys(models.get(id).years).sort((a,b)=>b-a))$('year').add(new Option(y,y));detail();reveal();}
+  function open(id,preferredYear=String(d.year)){if(!models.has(id))return;active=id;mode='detail';$('conflict').value=id;$('year').disabled=false;$('year').replaceChildren(new Option('All years','all'));const years=Object.keys(models.get(id).years).sort((a,b)=>b-a);for(const y of years)$('year').add(new Option(y,y));$('year').value=preferredYear==='all'||Object.hasOwn(models.get(id).years,preferredYear)?preferredYear:years[0];detail();reveal();}
   function pick(e){if(mode!=='overview')return null;const r=$('dots').getBoundingClientRect(),x=(e.clientX-r.left)*2400/r.width,y=(e.clientY-r.top)*viewHeight/r.height,cx=Math.floor(x/8),cy=Math.floor(y/8);let best=-1,dist=Math.max(scale*.6,6)**2;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const i of hit.get(`${cx+a},${cy+b}`)||[]){const p=points[i],q=(p[0]-x)**2+(p[1]-y)**2;if(q<dist){dist=q;best=i;}}return best<0?null:segmentAt(d.segments,best);}
   $('dots').onclick=e=>{const s=pick(e);if(s)open(s.conflict);};
   $('dots').onpointermove=e=>{const s=pick(e);if(s){const m=models.get(s.conflict);$('hover').textContent=`${m.title} / ${names[s.side]} / ${fmt(s.end-s.start)} deaths in ${d.year}`;}};
@@ -283,7 +283,7 @@
   new MutationObserver(()=>{if(mode==='detail')detail();else overview();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   const initialParams=new URLSearchParams(location.search),initialConflict=initialParams.get('conflict'),initialYear=initialParams.get('year');
   if(models.has(initialConflict)){
-    open(initialConflict);
-    if(initialYear==='all'||Object.hasOwn(models.get(initialConflict).years,initialYear)){$('year').value=initialYear;detail();}
+    open(initialConflict,initialYear||String(d.year));
   }else overview();
+  window.WarMapsSides=Object.freeze({open});
 })();

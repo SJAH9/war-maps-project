@@ -1,7 +1,7 @@
 'use strict';
 // Use the native region controls, so camera and terrain stay owned by Hormuz's renderer.
 addEventListener('DOMContentLoaded',()=>{
- document.documentElement.dataset.theme='dark';
+ try{const mode=localStorage.getItem('war-maps-theme-mode')||localStorage.getItem('war-maps-theme')||'dark',hour=new Date().getHours();document.documentElement.dataset.theme=mode==='auto'?(hour>=7&&hour<19?'light':'dark'):mode;}catch{document.documentElement.dataset.theme='dark';}
  if(document.body.dataset.roomView==='map'){
   const stage=document.querySelector('.map-stage'),summary=document.querySelector('.human-cost-map-summary');
   const bottom=document.createElement('section');bottom.className='room-map-bottom';bottom.setAttribute('aria-label','World map place search and violence summary');

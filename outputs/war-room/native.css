@@ -81,3 +81,4 @@ body[data-room-view="map"] .room-map-bottom .human-cost-map-summary strong{font-
 body[data-room-view="map"] .room-map-bottom .human-cost-map-summary[hidden]{display:none!important}
 
 body[data-room-view="map"] .room-map-bottom:has(.room-source-controls){display:none!important}
+html[data-theme="light"]{color-scheme:light}html[data-theme="light"] body{background:var(--paper)!important;color:var(--ink)!important}
