@@ -11,6 +11,7 @@ def install(folder):
         text=re.sub(r'<script data-war-maps-shell-theme>.*?</script>','',old,flags=re.S)
         text=re.sub(r'<link[^>]+href="ui-shell\.css[^\"]*"[^>]*>','',text)
         text=re.sub(r'<script[^>]+src="ui-shell\.js[^\"]*"[^>]*></script>','',text)
+        text=re.sub(r'src="(atlas-ui|conflict-sides)\.js(?:\?[^"]*)?"',lambda m:f'src="{m.group(1)}.js?v={VERSION}"',text)
         head=f'<script data-war-maps-shell-theme>{BOOTSTRAP}</script><link rel="stylesheet" href="ui-shell.css?v={VERSION}"><script defer src="ui-shell.js?v={VERSION}"></script>'
         text=text.replace('</head>',head+'</head>',1)
         if text!=old:
