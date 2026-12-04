@@ -15,3 +15,5 @@
 .wm-shell .orbit-main>p:not(#orbit-status){display:none}.wm-shell .site-header .nav-toggle{display:block;flex-shrink:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 9px;font:inherit;font-size:13px}.wm-shell .site-header .primary-nav[data-open="true"]{display:flex;position:fixed;top:54px;left:6px;right:6px;flex-wrap:wrap;white-space:normal;background:var(--paper);border:1px solid var(--line);padding:14px;max-height:70vh;overflow:auto}.wm-shell .primary-nav[data-open="true"] a{padding:7px 10px;font-size:15px}
 
 .wm-shell .sides-share-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.wm-shell .sides-share-actions button{padding:8px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}.wm-shell .sides-share-actions button:hover,.wm-shell .sides-share-actions button:focus-visible{border-color:var(--orange)}
+
+.wm-shell .orbit-main>.orbit-controls{padding:6px 0 12px}

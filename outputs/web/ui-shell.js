@@ -38,6 +38,11 @@ if(page==='conflict-sides.html'&&!main.querySelector('#share-circle')){
  share.onclick=()=>{document.querySelector('#share-view')?.click();};actions.append(share);
  main.querySelector('#stage')?.before(actions);
 }
+// Keep native historical playback in the first viewport, above the globe.
+if(page==='satellites.html'){
+ const playback=main.querySelector('.orbit-controls'),globe=main.querySelector('.orbit-layout');
+ if(playback&&globe)globe.before(playback);
+}
 let configured=false;config.addEventListener('change',()=>{configured=true;});config.querySelector('[data-wm-close]').onclick=()=>config.close();
 config.addEventListener('close',()=>{resize();});
 const guide=document.createElement('section');guide.id='wm-guide';guide.setAttribute('aria-label','Start this view');guide.innerHTML='<div><strong>'+spec[0]+'</strong><p>'+spec[1]+'</p></div><div class="wm-guide-actions"><button type="button" id="wm-start">Skip configuration</button><button type="button" id="wm-config-open">Configure</button></div>';document.body.append(guide);
