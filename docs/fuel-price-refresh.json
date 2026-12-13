@@ -49,13 +49,21 @@
     "eia.html": "13a63eb2708b27bd5e7d7d08c8e621b1ac8568e23b88e9fdae1c9da40ebabf8b",
     "cbc.html": "c7afc2b4f7c4e8155a6e9f536f93adceee799ebdc7057902ed32e912fc923b3c",
     "eu-without.xlsx": "265405fece404836ddd413c84f2b3633fc80e26051cc5503d5d3a32d4526d5f0",
-    "aaa.html": "2cebca1ca1781c185b694e9d14fc2f32dce6341fd11fa586b4ab7f527433ed14",
+    "aaa.html": "0af173f1d67f821f123a61402e9137504e670059c04bd7fc59e77c075094c25d",
     "eu-with.xlsx": "8d48ab28011bee8ca5a85a4e0d6725bcdfba62af1ee8a1ca9a5ff48eb03eccdb",
-    "capture-audit.json": "44371e97e85f69e046cfb75ec2b0ec0005a5853c1a7fbfd90c61da5198c42381",
+    "capture-audit.json": "187c1e33eba9383020da4deb3e58ac6d4dc61afca142c3dc243c9abffd58977f",
     "source-notes.json": "84004f899cfa229f2c975631b489a44cc3bb312022361669fa37e6b74594d13c",
     "india.html": "0f54c66213dd294e76a17456533f96015efc5581fe57048d4dd104af6c3403fd",
     "japan.html": "d9b0b936cbf1e04ea01cf98d3a8a6c2d2d57d0833e55f066f71a6cf236ee4920",
     "taiwan.html": "65fcf709724a617a98ac2bccfca75866c4f0c77e8ca94722d3b56dffc719bcbd",
     "accc-web-extract.txt": "f807a83dd99f0a323807bef23ba272a3cfd5fa19f7d436bcb6d6270ef751efdb"
+  },
+  "capture_sanitization": {
+    "date": "2026-12-12",
+    "original_capture_hashes": {
+      "aaa.html": "2cebca1ca1781c185b694e9d14fc2f32dce6341fd11fa586b4ab7f527433ed14",
+      "capture-audit.json": "44371e97e85f69e046cfb75ec2b0ec0005a5853c1a7fbfd90c61da5198c42381"
+    },
+    "note": "Original source capture hashes retained here; captures now hashes the sanitized archive. Pump-price observations unchanged."
   }
 }

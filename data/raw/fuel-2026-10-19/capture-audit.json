@@ -5,8 +5,15 @@
       "file": "aaa.html",
       "url": "https://gasprices.aaa.com/state-gas-price-averages/",
       "status": "captured",
-      "sha256": "901ac9cd524a0671e75881b9536d737b582ec164af9a20bfa294bc08242003e8",
-      "bytes": 95817
+      "sha256": "cd3c5f1e67ef92fd03e417e0d3df56f8603182dd1166aae60f12209805105a05",
+      "bytes": 95813,
+      "original_sha256": "901ac9cd524a0671e75881b9536d737b582ec164af9a20bfa294bc08242003e8",
+      "original_bytes": 95817,
+      "sanitization": {
+        "date": "2026-12-12",
+        "reason": "Removed third-party Google API key from publisher JavaScript; observed fuel tables unchanged",
+        "redacted_occurrences": 1
+      }
     },
     {
       "file": "eia.html",

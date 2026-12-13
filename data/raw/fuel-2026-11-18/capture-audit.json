@@ -5,8 +5,15 @@
     "checked_at": "2026-11-18T11:21:16.845392+00:00",
     "transport": "urllib",
     "status": "captured",
-    "sha256": "2cebca1ca1781c185b694e9d14fc2f32dce6341fd11fa586b4ab7f527433ed14",
-    "bytes": 96144
+    "sha256": "0af173f1d67f821f123a61402e9137504e670059c04bd7fc59e77c075094c25d",
+    "bytes": 96140,
+    "original_sha256": "2cebca1ca1781c185b694e9d14fc2f32dce6341fd11fa586b4ab7f527433ed14",
+    "original_bytes": 96144,
+    "sanitization": {
+      "date": "2026-12-12",
+      "reason": "Removed third-party Google API key from publisher JavaScript; observed fuel tables unchanged",
+      "redacted_occurrences": 1
+    }
   },
   {
     "file": "eia.html",
