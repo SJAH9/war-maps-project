@@ -1,5 +1,18 @@
 # The War Maps Project
 
+## Industrial Traces, Fire Map and Explore · v0.14.2
+
+**Explore** now holds primary navigation at every screen size. **Industrial Traces**
+embeds native Nullschool PM1, PM2.5, PM10, carbon monoxide and CO₂ maps; **Fire Map**
+embeds the native satellite fire detections. Source menus, attribution, scales
+and model times remain with the provider, with reference/latest views and direct
+links. These are contextual maps, not project-generated emission estimates.
+
+This release also retains the restored Conflict Sides Share and satellite playback
+controls, and redacts third-party credentials from archived AAA fuel pages with a
+new CI prevention check. See [release notes](docs/RELEASE_0_14_2.md) for provenance,
+rebuild instructions and the credential revocation limitation.
+
 
 ## Visual-first UI release · 0.14.0
 

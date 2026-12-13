@@ -8,11 +8,12 @@ def install(folder):
     for p in folder.glob('*.html'):
         old=p.read_text()
         if 'site-header' not in old or '<main' not in old:continue
-        text=re.sub(r'<script data-war-maps-shell-theme>.*?</script>','',old,flags=re.S)
+        text=re.sub(r'<script data-war-maps-shell-theme(?:="")?>.*?</script>','',old,flags=re.S)
         text=re.sub(r'<link[^>]+href="ui-shell\.css[^\"]*"[^>]*>','',text)
         text=re.sub(r'<script[^>]+src="ui-shell\.js[^\"]*"[^>]*></script>','',text)
-        text=re.sub(r'src="(atlas-ui|conflict-sides)\.js(?:\?[^"]*)?"',lambda m:f'src="{m.group(1)}.js?v={VERSION}"',text)
-        asset_version=VERSION+({'conflict-sides.html':'-share1','satellites.html':'-play1'}.get(p.name,''))
+        text=re.sub(r'src="(atlas-ui|conflict-sides)\.js(?:\?[^"]*)?"',lambda m:f'src="{m.group(1)}.js?v={"0.14.2-explore" if m.group(1)=="atlas-ui" else VERSION}"',text)
+        text=re.sub(r'href="styles\.css(?:\?[^"]*)?"', 'href="styles.css?v=0.14.2"', text)
+        asset_version='0.14.2'+({'conflict-sides.html':'-share1','satellites.html':'-play1','industrial-traces.html':'-env1','fire-map.html':'-env1'}.get(p.name,''))
         head=f'<script data-war-maps-shell-theme>{BOOTSTRAP}</script><link rel="stylesheet" href="ui-shell.css?v={asset_version}"><script defer src="ui-shell.js?v={asset_version}"></script>'
         text=text.replace('</head>',head+'</head>',1)
         if text!=old:

@@ -11,6 +11,8 @@
     ['life-death.html', 'Living conditions'],
     ['hormuz.html', 'Hormuz shipping'],
     ['gas-map.html', 'Fuel prices'],
+    ['industrial-traces.html', 'Industrial Traces'],
+    ['fire-map.html', 'Fire Map'],
     ['newsmedia.html', 'NewsMedia'],
     ['information.html', 'Evidence guide'],
     ['publications.html', 'Print editions'],
@@ -39,10 +41,23 @@
       nav.insertAdjacentHTML('beforebegin', '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Explore</button>');
       nav.id = 'primary-navigation';
       const toggle = header.querySelector('.nav-toggle');
-      toggle.addEventListener('click', () => {
-        const open = toggle.getAttribute('aria-expanded') !== 'true';
+      const setOpen = (open) => {
         toggle.setAttribute('aria-expanded', String(open));
         nav.dataset.open = String(open);
+      };
+      setOpen(false);
+      toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('click', (event) => {
+        if (!nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+      nav.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setOpen(false);
       });
     }
   }

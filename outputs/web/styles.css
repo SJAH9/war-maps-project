@@ -149,3 +149,6 @@ body.landing-page{background:var(--paper)}body.landing-page:before{display:none}
 
 /* Keep the frozen satellite time and source inside the map toolbar. */
 .satellite-toolbar{flex-wrap:wrap}.satellite-toolbar>span{white-space:normal;overflow-wrap:anywhere}.satellite-toolbar>a{font-size:.7rem}.satellite-toolbar #satellite-note{flex-basis:100%}
+
+/* Explore owns primary navigation at every viewport width. */
+.site-header .primary-nav{display:none}.site-header .nav-toggle{display:block;margin-left:auto}.site-header .primary-nav[data-open="true"]{display:flex;position:absolute;top:100%;left:0;right:0;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);padding:14px;max-height:70vh;overflow:auto;z-index:85}

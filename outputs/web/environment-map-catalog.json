@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "verified_date": "2026-12-12",
+  "provider": {
+    "name": "Nullschool earth",
+    "creator": "Cameron Beccario / Nullschool Technologies Inc.",
+    "url": "https://earth.nullschool.net/",
+    "about_url": "https://earth.nullschool.net/about.html"
+  },
+  "supplied_url": "https://earth.nullschool.net/#2026/12/12/0825Z/particulates/isobaric/1000hPa/overlay=pm2.5/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+  "reference_time": "2026-12-12T08:25:00Z",
+  "view": "orthographic=58.01,23.02,1504/loc=63.458,26.361",
+  "sources": {
+    "cams": {
+      "label": "CAMS / Copernicus / European Commission + ECMWF",
+      "url": "https://atmosphere.copernicus.eu/"
+    },
+    "geos": {
+      "label": "GEOS-5 / GMAO / NASA",
+      "url": "https://gmao.gsfc.nasa.gov/"
+    },
+    "gfs": {
+      "label": "GFS / NCEP / US National Weather Service",
+      "url": "https://www.emc.ncep.noaa.gov/"
+    },
+    "firms": {
+      "label": "NASA FIRMS / EOSDIS",
+      "url": "https://www.earthdata.nasa.gov/data/tools/firms"
+    }
+  },
+  "layers": [
+    {
+      "id": "pm1",
+      "label": "PM1",
+      "group": "industrial",
+      "path": "particulates/isobaric/1000hPa/overlay=pm1/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "reference_url": "https://earth.nullschool.net/#2026/12/12/0825Z/particulates/isobaric/1000hPa/overlay=pm1/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "current_url": "https://earth.nullschool.net/#current/particulates/isobaric/1000hPa/overlay=pm1/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "description": "Surface particulate mass: particles smaller than 1 micrometre.",
+      "sources": [
+        "cams",
+        "gfs"
+      ]
+    },
+    {
+      "id": "pm2.5",
+      "label": "PM2.5",
+      "group": "industrial",
+      "path": "particulates/isobaric/1000hPa/overlay=pm2.5/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "reference_url": "https://earth.nullschool.net/#2026/12/12/0825Z/particulates/isobaric/1000hPa/overlay=pm2.5/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "current_url": "https://earth.nullschool.net/#current/particulates/isobaric/1000hPa/overlay=pm2.5/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "description": "Surface particulate mass: particles smaller than 2.5 micrometres.",
+      "sources": [
+        "cams",
+        "gfs"
+      ]
+    },
+    {
+      "id": "pm10",
+      "label": "PM10",
+      "group": "industrial",
+      "path": "particulates/isobaric/1000hPa/overlay=pm10/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "reference_url": "https://earth.nullschool.net/#2026/12/12/0825Z/particulates/isobaric/1000hPa/overlay=pm10/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "current_url": "https://earth.nullschool.net/#current/particulates/isobaric/1000hPa/overlay=pm10/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "description": "Surface particulate mass: particles smaller than 10 micrometres.",
+      "sources": [
+        "cams",
+        "gfs"
+      ]
+    },
+    {
+      "id": "co",
+      "label": "Carbon monoxide",
+      "group": "industrial",
+      "path": "chem/surface/level/overlay=cosc/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "reference_url": "https://earth.nullschool.net/#2026/12/12/0825Z/chem/surface/level/overlay=cosc/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "current_url": "https://earth.nullschool.net/#current/chem/surface/level/overlay=cosc/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "description": "Carbon monoxide surface concentration.",
+      "sources": [
+        "geos",
+        "gfs"
+      ]
+    },
+    {
+      "id": "co2",
+      "label": "CO₂",
+      "group": "industrial",
+      "path": "chem/surface/level/overlay=co2sc/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "reference_url": "https://earth.nullschool.net/#2026/12/12/0825Z/chem/surface/level/overlay=co2sc/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "current_url": "https://earth.nullschool.net/#current/chem/surface/level/overlay=co2sc/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "description": "Carbon dioxide surface concentration.",
+      "sources": [
+        "geos",
+        "gfs"
+      ]
+    },
+    {
+      "id": "fires",
+      "label": "Active fires",
+      "group": "fire",
+      "path": "wind/surface/level/overlay=off/annot=fires/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "reference_url": "https://earth.nullschool.net/#2026/12/12/0825Z/wind/surface/level/overlay=off/annot=fires/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "current_url": "https://earth.nullschool.net/#current/wind/surface/level/overlay=off/annot=fires/orthographic=58.01,23.02,1504/loc=63.458,26.361",
+      "description": "Satellite fire detections shown by the native FIRMS annotation layer.",
+      "sources": [
+        "firms",
+        "gfs"
+      ]
+    }
+  ],
+  "boundary": "Native third-party visualizations and source menus are embedded unchanged. Requested time may be snapped to the provider model time. No War Maps emission estimates or fire detections are generated."
+}
