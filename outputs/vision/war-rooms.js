@@ -5,6 +5,7 @@
   const menu = document.querySelector('#room-menu');
   const stage = document.querySelector('#room-stage');
   const back = document.querySelector('#room-back');
+  const offline = document.querySelector('#room-offline');
   const links = new Map([...document.querySelectorAll('.room-facet')].map(link => [link.dataset.room, link]));
   const assignments = new Map([...links].map(([id, link]) => [link.dataset.facet, id]));
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -135,7 +136,7 @@
   }
 
   function choose(room) {
-    if (room === active) return;
+    if (room === active || (room && offline && !navigator.onLine)) return;
     const url = new URL(location.href);
     if (room) url.searchParams.set('room', room);
     else url.searchParams.delete('room');
@@ -146,7 +147,7 @@
   }
   function restore() {
     const room = new URLSearchParams(location.search).get('room');
-    show(links.has(room) ? room : null, false);
+    show(links.has(room) && (!offline || navigator.onLine) ? room : null, false);
   }
   for (const [room, link] of links) link.addEventListener('click', event => {
     if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -155,5 +156,11 @@
   });
   back.addEventListener('click', () => choose(null));
   addEventListener('popstate', restore);
+  if (offline) {
+    const update = () => { offline.hidden = navigator.onLine; };
+    addEventListener('online', update);
+    addEventListener('offline', update);
+    update();
+  }
   restore();
 })();

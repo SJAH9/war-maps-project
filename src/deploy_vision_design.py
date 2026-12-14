@@ -38,10 +38,35 @@ def generate():
     payload['study.js']=js.encode()
     rooms=payload['war-rooms.html'].decode().replace('<link rel="stylesheet" href="study.css">','<link rel="stylesheet" href="study.css"><link rel="stylesheet" href="theme.css"><script src="theme.js"></script>')
     rooms=rooms.replace('href="./" target="_top"','href="../web/" target="_top"')
-    payload['war-rooms.html']=rooms.encode()
+    install_slot='<!-- War Rooms install action -->'
+    payload['war-rooms.html']=rooms.replace(install_slot,
+        '<a id="room-app-link" href="../war-rooms/" target="_blank" rel="noopener">Install app</a>').encode()
+
+    app_source=src/'war-rooms-app'
+    app_dest=ROOT/'outputs/war-rooms'
+    app_assets=['manifest.webmanifest','install.js','sw.js','ivm-180.png','ivm-192.png','ivm-512.png']
+    app_files={name:(app_source/name).read_bytes() for name in app_assets}
+    inputs.update({app_source/name:data for name,data in app_files.items()})
+    app_page=rooms
+    for name in ['study.css','theme.css','theme.js','war-rooms.css','war-rooms.js']:
+        app_page=app_page.replace('="'+name+'"','="../vision/'+name+'"')
+    app_page=app_page.replace('<link rel="icon" href="../web/assets/compass-rose.svg">',
+        '<link rel="icon" type="image/png" href="ivm-192.png">\n  <link rel="apple-touch-icon" href="ivm-180.png">')
+    app_page=app_page.replace('</head>',
+        '  <meta name="theme-color" content="#101822">\n  <link rel="manifest" href="manifest.webmanifest">\n'
+        '  <script defer src="install.js"></script>\n</head>')
+    app_page=app_page.replace(install_slot,'<button type="button" id="room-install" hidden>Install app</button>')
+    app_page=app_page.replace('  </main>','    <p id="room-offline" role="status" hidden>Connect to the internet to open a War Room.</p>\n  </main>')
+    app_page=app_page.replace('</body>',
+        '  <dialog id="room-install-help" aria-labelledby="room-install-title">\n'
+        '    <h2 id="room-install-title">Install War Rooms</h2>\n'
+        '    <p>Chrome or Edge: use the install icon in the address bar or the browser’s app menu.</p>\n'
+        '    <p>Safari on Mac: choose File → Add to Dock. On iPhone or iPad, use Share → Add to Home Screen.</p>\n'
+        '    <form method="dialog"><button type="submit">Done</button></form>\n  </dialog>\n</body>')
+    app_files['index.html']=app_page.encode()
     payload['provenance.json']=(json.dumps({'edition':'War Maps Vision design','date':'2026-12-14','source_hashes':{n:hashlib.sha256(b).hexdigest() for n,b in payload.items()},'boundary':'Presentation adapts native reader nodes. Dataset bytes, calculations, SVG geometry and external provider attribution are retained. Classic and Ambient retain their own playback interfaces.'},indent=2)+'\n').encode()
     before={}
-    updates={}
+    updates={app_dest/name:data for name,data in app_files.items()}
     for name,data in payload.items():updates[dest/name]=data
     for folder in ['web','outputs/web']:
         for page in (ROOT/folder).glob('*.html'):

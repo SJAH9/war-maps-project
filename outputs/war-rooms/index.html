@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>War Rooms · War Maps</title>
+  <link rel="icon" type="image/png" href="ivm-192.png">
+  <link rel="apple-touch-icon" href="ivm-180.png">
+  <link rel="stylesheet" href="../vision/study.css"><link rel="stylesheet" href="../vision/theme.css"><script src="../vision/theme.js"></script>
+  <link rel="stylesheet" href="../vision/war-rooms.css">
+  <script defer src="../vision/war-rooms.js"></script>
+  <meta name="theme-color" content="#101822">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script defer src="install.js"></script>
+</head>
+<body class="rooms">
+  <main id="room-menu">
+    <header class="room-heading">
+      <a id="atlas-back" href="../web/" target="_top">War Maps</a>
+      <button type="button" id="room-install" hidden>Install app</button>
+      <h1>War Rooms</h1>
+      <p>Choose a room.</p>
+    </header>
+    <div class="room-geometry">
+      <svg id="ivm" viewBox="0 0 760 440" aria-hidden="true"></svg>
+      <a class="room-facet classic" data-room="classic" data-facet="0,0,1" href="../war-room/">
+        <strong>Classic</strong>
+        <span>NewsBoob and the original map table</span>
+      </a>
+      <a class="room-facet ambient" data-room="ambient" data-facet="1,0,0" href="../ambient-war-room/">
+        <strong>Ambient</strong>
+        <span>Three screens or five feeds with three auto maps</span>
+      </a>
+    </div>
+    <p id="room-offline" role="status" hidden>Connect to the internet to open a War Room.</p>
+  </main>
+  <section id="room-stage" aria-label="Selected War Room" hidden>
+    <button type="button" id="room-back">← War Rooms</button>
+  </section>
+  <dialog id="room-install-help" aria-labelledby="room-install-title">
+    <h2 id="room-install-title">Install War Rooms</h2>
+    <p>Chrome or Edge: use the install icon in the address bar or the browser’s app menu.</p>
+    <p>Safari on Mac: choose File → Add to Dock. On iPhone or iPad, use Share → Add to Home Screen.</p>
+    <form method="dialog"><button type="submit">Done</button></form>
+  </dialog>
+</body>
+</html>

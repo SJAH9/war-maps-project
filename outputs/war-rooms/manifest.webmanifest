@@ -1,0 +1,15 @@
+{
+  "id": "/war-maps-project/outputs/war-rooms/",
+  "name": "War Rooms",
+  "short_name": "War Rooms",
+  "description": "Open the Classic or Ambient War Room from the War Maps project's IVM selector.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#101822",
+  "background_color": "#080c11",
+  "icons": [
+    { "src": "ivm-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "ivm-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
