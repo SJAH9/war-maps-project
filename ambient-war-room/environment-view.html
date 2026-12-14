@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Native environmental context</title>
+<style>html,body{margin:0;height:100%;background:#081628;color:#eee}body{display:flex;flex-direction:column}iframe{width:100%;border:0;min-height:0;flex:1}p{margin:0;padding:3px 5px;font:11px/1.3 system-ui}a{color:inherit}</style>
+</head><body><iframe allow="fullscreen" title="Native Nullschool map"></iframe>
+<p><a href="https://earth.nullschool.net/about.html" target="_blank" rel="noopener">Nullschool earth · sources</a> · Latest model time available. Particulate layers provide regional context for the caption.</p>
+<script>
+const frame=document.querySelector('iframe');
+fetch('../../web/environment-map-catalog.json').then(response=>{
+ if(!response.ok)throw Error('Source registry unavailable');
+ return response.json();
+}).then(catalog=>{
+ const params=new URLSearchParams(location.search),layer=catalog.layers.find(item=>item.id===params.get('layer'));
+ if(!layer)throw Error('Layer unavailable');
+ let url=layer.current_url;
+ const lon=Number(params.get('lon')),lat=Number(params.get('lat')),regional=params.get('scope')==='regional';
+ if(params.has('lon')&&params.has('lat')&&Number.isFinite(lon)&&Number.isFinite(lat)&&Math.abs(lon)<=180&&Math.abs(lat)<=90){
+  url=url.replace(/orthographic=[^/]+/,`orthographic=${lon},${lat},${regional?420:700}`);
+  url=regional?url.replace(/\/loc=[^/]+/,''):url.replace(/loc=[^/]+/,`loc=${lon},${lat}`);
+ }
+ frame.src=url;
+}).catch(error=>{document.querySelector('p').textContent=error.message;});
+</script></body></html>

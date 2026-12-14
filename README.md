@@ -2,7 +2,7 @@
 
 The approved Vision design is now the public homepage and presentation across all atlas destinations. Explore retains the native maps, records, sharing, playback, data downloads and source attribution. Setup defaults to **Auto** (Day 07:00–19:00 by browser time; Night otherwise); explicit choices remain saved in the browser. Configure uses a small cog and the starting action reads **Load Defaults**.
 
-The presentation templates live in `design-studies/vision/`; `python3 -m src.deploy_vision_design` updates `outputs/vision/` and the direct readers without rebuilding data. The normal web generator reapplies this presentation after generation. This publication keeps the existing public War Room implementation; the Ambient room and caption-driven automatic switching remain local. Dated data snapshots and print editions retain their existing public versions.
+The presentation templates live in `design-studies/vision/`; `python3 -m src.deploy_vision_design` updates `outputs/vision/` and the direct readers without rebuilding data. The normal web generator reapplies this presentation after generation. War Rooms offers the original NewsBoob console and an Ambient room with selectable channels, a five-feed media table and three world maps. The Ambient maps use recorded atlas event points and highlight the full country boundary when a country is in focus. Broadcaster captions supply regional context. Dated data snapshots and print editions retain their existing public versions.
 
 
 ## Industrial Traces, Fire Map and Explore · v0.14.2

@@ -2,7 +2,7 @@
   "edition": "War Maps Vision design",
   "date": "2026-12-14",
   "source_hashes": {
-    "index.html": "bca22b4c8e69b23e89dbb06af3a6983be06018756ddc87ae52ca659c5279b966",
+    "index.html": "e1640268e174c3244f4ea62cec55069faae910d9bfbac95cef3fd11fb277c077",
     "study.css": "c5ffe7f001fec43f0693a9fa1669de120055bab6210a725bc8017b5c38296fa9",
     "study.js": "fb783da554319f75c7bcdf42a595710c9471d690392c00c4b59bb1f08b23773a",
     "reader.css": "6968e76d833932890dee4e88315c1717d4951bcdeaaef75c5a58a5458868a744",
@@ -10,7 +10,7 @@
     "display-refinements.css": "9329974bd4e6b0b2797e6b830e6f9dbb421285034dd7bc652de1b8f754910a29",
     "destination-refinements.js": "7e51b6456b02f54a323e502c9f20e200d47fcfed00b31925903da52297314dd1",
     "destination-refinements.css": "01cbf5ad9b2117a908dda889bdf5565cd4c6e256c7ff528f552b6acc47da82da",
-    "war-rooms.html": "989060ec73a1b6e78541802df1bd91374cddd29de5c9bb645974a59f12d49aa7",
+    "war-rooms.html": "ca12d10f4ec5d682cfffb906e54b2a6b22eacdef47aa9ce5d2c1d3003b4504f8",
     "war-rooms.css": "fbff88db9d7907958edfe4e87588fba5aa4d9c841565f60e60bbf80bd71fcb29",
     "war-rooms.js": "f94e940de0d351b6be43a20cca028a07a40b2c523ec973e3eb7919c1cc7076ec",
     "theme.js": "b740e2e48dda89b1db2b7806d0db004901ae5fbcb50411b2e7f49fe5e0431ccd",
@@ -18,5 +18,5 @@
     "site-reader.js": "c5cef226ea30eeb18a6a32c787e06cb6adcd4d601566e0d3a4e8883a0630e213",
     "routes.json": "46a4b855fa84444976455eeaf02126c74f5df7735f14aad35ca29d0936201e47"
   },
-  "boundary": "Presentation adapts native reader nodes. Dataset bytes, calculations, SVG geometry and external provider attribution are retained. Caption-driven War Room Auto is not part of this publication."
+  "boundary": "Presentation adapts native reader nodes. Dataset bytes, calculations, SVG geometry and external provider attribution are retained. Classic and Ambient retain their own playback interfaces."
 }

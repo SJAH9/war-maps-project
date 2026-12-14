@@ -4,7 +4,8 @@ Run against a clean release checkout. Source templates are design-studies/vision
 native readers, calculations and provider implementations remain in place.
 """
 from pathlib import Path
-import hashlib,json,re
+import hashlib,json
+from src.generate_ambient_war_room import build as build_ambient
 from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -27,8 +28,6 @@ def generate():
     html=html.replace('src="study.js?v=8"','src="../vision/study.js?v=1"')
     html=html.replace('Local design edition. Saved visual previews are illustrative; open a tool for its loaded dates, source records and controls.','Saved visual previews are illustrative; open a tool for its loaded dates, source records and controls.')
     html=html.replace('<a href="../web/">Original local edition ↗</a>','<button type="button" id="vision-setup">Setup</button>')
-    html=html.replace('Revisit the original NewsBoob console or leave the ambient room running with live feeds and maps that follow broadcaster captions.','Follow the atlas and live coverage with the native NewsBoob console and map table.')
-    html=html.replace('Two rooms for following the atlas and live coverage.','A room for following the atlas and live coverage.')
     # Both entry URLs render the same homepage; no duplicated manuscript/data tree.
     payload['index.html']=html.encode()
     js=payload['study.js'].decode()
@@ -38,10 +37,9 @@ def generate():
     # Theme is initialized before native scripts in each reader, including iframe readers.
     payload['study.js']=js.encode()
     rooms=payload['war-rooms.html'].decode().replace('<link rel="stylesheet" href="study.css">','<link rel="stylesheet" href="study.css"><link rel="stylesheet" href="theme.css"><script src="theme.js"></script>')
-    rooms=rooms.replace('href="./" target="_top"','href="../web/" target="_top"').replace('href="../war-room/classic/"','href="../war-room/"')
-    rooms=re.sub(r'      <a class="room-facet ambient".*?</a>','',rooms,flags=re.S)
+    rooms=rooms.replace('href="./" target="_top"','href="../web/" target="_top"')
     payload['war-rooms.html']=rooms.encode()
-    payload['provenance.json']=(json.dumps({'edition':'War Maps Vision design','date':'2026-12-14','source_hashes':{n:hashlib.sha256(b).hexdigest() for n,b in payload.items()},'boundary':'Presentation adapts native reader nodes. Dataset bytes, calculations, SVG geometry and external provider attribution are retained. Caption-driven War Room Auto is not part of this publication.'},indent=2)+'\n').encode()
+    payload['provenance.json']=(json.dumps({'edition':'War Maps Vision design','date':'2026-12-14','source_hashes':{n:hashlib.sha256(b).hexdigest() for n,b in payload.items()},'boundary':'Presentation adapts native reader nodes. Dataset bytes, calculations, SVG geometry and external provider attribution are retained. Classic and Ambient retain their own playback interfaces.'},indent=2)+'\n').encode()
     before={}
     updates={}
     for name,data in payload.items():updates[dest/name]=data
@@ -85,5 +83,6 @@ def generate():
     for p in changed:
         assert (p.read_bytes() if p.exists() else None)==before[p],'Concurrent reader edit: '+str(p)
         p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(updates[p])
+    build_ambient()
     print('Updated',len(changed),'presentation files; backup',backup)
 if __name__=='__main__':generate()
