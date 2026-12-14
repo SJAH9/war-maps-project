@@ -58,6 +58,8 @@ def generate() -> Path:
         '<title>The War Maps Project</title><a href="outputs/web/">Open the atlas</a>\n',
         encoding="utf-8",
     )
+    from src.deploy_vision_design import generate as vision_design
+    vision_design()
     return OUTPUT / "index.html"
 
 

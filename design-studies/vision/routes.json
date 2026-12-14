@@ -1,0 +1,214 @@
+{
+  "routes": [
+    {
+      "id": "map",
+      "label": "World map",
+      "path": "map.html",
+      "group": "The atlas",
+      "profile": "tool"
+    },
+    {
+      "id": "sides",
+      "label": "Death Spot Infographic",
+      "path": "conflict-sides.html?conflict=1%3A13243&year=2026",
+      "group": "The atlas",
+      "profile": "tool"
+    },
+    {
+      "id": "relationships",
+      "label": "Relationships",
+      "path": "graph.html",
+      "group": "The atlas",
+      "profile": "tool"
+    },
+    {
+      "id": "network",
+      "label": "Conflict network",
+      "path": "network.html",
+      "group": "The atlas",
+      "profile": "tool"
+    },
+    {
+      "id": "human",
+      "label": "Human cost",
+      "path": "civilian-casualties.html",
+      "group": "The atlas",
+      "profile": "tool"
+    },
+    {
+      "id": "living",
+      "label": "Living conditions",
+      "path": "life-death.html",
+      "group": "The atlas",
+      "profile": "tool"
+    },
+    {
+      "id": "industrial",
+      "label": "Industrial Traces",
+      "path": "industrial-traces.html",
+      "group": "The wider world",
+      "profile": "tool"
+    },
+    {
+      "id": "fires",
+      "label": "Fire Map",
+      "path": "fire-map.html",
+      "group": "The wider world",
+      "profile": "tool"
+    },
+    {
+      "id": "fuel",
+      "label": "Fuel prices",
+      "path": "gas-map.html",
+      "group": "The wider world",
+      "profile": "tool"
+    },
+    {
+      "id": "shipping",
+      "label": "Hormuz shipping",
+      "path": "hormuz.html",
+      "group": "The wider world",
+      "profile": "tool"
+    },
+    {
+      "id": "satellites",
+      "label": "Satellite distance",
+      "path": "satellites.html",
+      "group": "The wider world",
+      "profile": "tool"
+    },
+    {
+      "id": "news",
+      "label": "NewsMedia",
+      "path": "newsmedia.html",
+      "group": "The wider world",
+      "profile": "tool"
+    },
+    {
+      "id": "room",
+      "label": "War Rooms",
+      "path": "../vision-study/war-rooms.html",
+      "group": "The wider world",
+      "profile": "room"
+    },
+    {
+      "id": "guide",
+      "label": "Evidence guide",
+      "path": "information.html",
+      "group": "The evidence",
+      "profile": "article"
+    },
+    {
+      "id": "sources",
+      "label": "Sources",
+      "path": "sources.html",
+      "group": "The evidence",
+      "profile": "article"
+    },
+    {
+      "id": "method",
+      "label": "Methods",
+      "path": "method.html",
+      "group": "The evidence",
+      "profile": "article"
+    },
+    {
+      "id": "publications",
+      "label": "Print editions",
+      "path": "publications.html",
+      "group": "The evidence",
+      "profile": "article"
+    },
+    {
+      "id": "coverage",
+      "label": "Coverage",
+      "path": "coverage.html",
+      "group": "The evidence",
+      "profile": "article"
+    },
+    {
+      "id": "about",
+      "label": "About the project",
+      "path": "about.html",
+      "group": "The evidence",
+      "profile": "article"
+    },
+    {
+      "id": "support",
+      "label": "Support the project",
+      "path": "donate.html",
+      "group": "The evidence",
+      "profile": "tool"
+    },
+    {
+      "id": "nation",
+      "label": "Nation records",
+      "path": "nation.html",
+      "group": "Records and reference",
+      "profile": "tool"
+    },
+    {
+      "id": "network-3d",
+      "label": "3D network browser",
+      "path": "network-3d.html",
+      "group": "Records and reference",
+      "profile": "immersive"
+    },
+    {
+      "id": "conflict-sides-demo",
+      "label": "Circle colour study",
+      "path": "conflict-sides-demo.html",
+      "group": "Records and reference",
+      "profile": "demo"
+    },
+    {
+      "id": "color-legend",
+      "label": "Colour legend",
+      "path": "color-legend.html",
+      "group": "Records and reference",
+      "profile": "article"
+    },
+    {
+      "id": "data-conflict",
+      "label": "Conflict data",
+      "path": "data-conflict.html",
+      "group": "Records and reference",
+      "profile": "article"
+    },
+    {
+      "id": "data-governance",
+      "label": "Governance data",
+      "path": "data-governance.html",
+      "group": "Records and reference",
+      "profile": "article"
+    },
+    {
+      "id": "data-health",
+      "label": "Population health data",
+      "path": "data-health.html",
+      "group": "Records and reference",
+      "profile": "article"
+    },
+    {
+      "id": "data-maps",
+      "label": "Map datasets",
+      "path": "data-maps.html",
+      "group": "Records and reference",
+      "profile": "article"
+    },
+    {
+      "id": "install",
+      "label": "Install and offline use",
+      "path": "install.html",
+      "group": "Records and reference",
+      "profile": "article"
+    },
+    {
+      "id": "offline",
+      "label": "Offline reader",
+      "path": "offline.html",
+      "group": "Records and reference",
+      "profile": "article"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-const VERSION = 'war-maps-ui-0.14.0';
+const VERSION = 'war-maps-vision-2026-12-14';
 const SHELL = VERSION + '-shell';
 const RUNTIME = VERSION + '-runtime';
 const BASE = new URL('./', self.location.href);

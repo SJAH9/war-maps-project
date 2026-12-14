@@ -1,0 +1,94 @@
+/* Vision presentation only. Native semantic/data colours, geometry and handlers remain owned by each tool. */
+html[data-vision-profile],html[data-vision-profile][data-theme="dark"]{--paper:#101012;--surface:#1c1c1e;--line:#ffffff26;--ink:#f5f5f7;--muted:#a1a1a6;--strong:#f5f5f7;color-scheme:dark;--vision-font:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+html[data-vision-profile][data-theme="light"]{--paper:#f5f5f7;--surface:#fff;--line:#00000020;--ink:#1d1d1f;--muted:#6e6e73;--strong:#1d1d1f;color-scheme:light}
+body.vision-reader{font-family:var(--vision-font);-webkit-font-smoothing:antialiased;background:var(--paper);color:var(--ink)}
+body.vision-reader h1,body.vision-reader h2,body.vision-reader h3,body.vision-reader p,body.vision-reader label,body.vision-reader summary,body.vision-reader button,body.vision-reader select,body.vision-reader input,body.vision-reader textarea,body.vision-reader th,body.vision-reader td{font-family:var(--vision-font)}
+body.vision-reader :is(button,select,input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea){font-size:13px;font-weight:500;border-radius:12px;border-color:var(--line);background:var(--surface);color:var(--ink);min-height:34px}
+body.vision-reader button{padding:8px 15px;letter-spacing:-.2px;transition:background .16s,border-color .16s}
+body.vision-reader button:hover{border-color:var(--muted)}
+body.vision-reader button:disabled{opacity:.45}
+body.vision-reader select,body.vision-reader input:not([type="checkbox"]):not([type="radio"]):not([type="range"]){padding:7px 11px}
+body.vision-reader input[type="checkbox"],body.vision-reader input[type="radio"],body.vision-reader input[type="range"]{accent-color:#0071e3}
+body.vision-reader :is(button,a,input,select,summary):focus-visible{outline:3px solid #2997ff;outline-offset:3px}
+body.vision-reader.wm-shell::before{border-radius:18px;border-color:var(--line)}
+body.vision-reader.wm-shell .site-header{border-radius:17px 17px 0 0;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);background:color-mix(in srgb,var(--paper) 88%,transparent);padding-inline:18px}
+body.vision-reader.wm-shell .site-header .identity{font:600 17px var(--vision-font);letter-spacing:-.65px;color:var(--ink)}
+body.vision-reader.wm-shell .site-header .nav-toggle{font-size:13px;border-radius:100px;padding:6px 17px;min-height:32px;margin-left:auto}
+body.vision-reader.wm-shell #wm-guide{font-family:var(--vision-font);background:color-mix(in srgb,var(--paper) 94%,transparent);padding:11px 18px;border-bottom-color:var(--line)}
+body.vision-reader.wm-shell #wm-guide strong{font:600 16px var(--vision-font);letter-spacing:-.45px}
+body.vision-reader.wm-shell #wm-guide p{font-size:12px;line-height:1.45;color:var(--muted)}
+body.vision-reader.wm-shell #wm-guide button{border-radius:100px;min-height:32px;padding:7px 16px;font:500 12px var(--vision-font)}
+body.vision-reader.wm-shell #wm-guide button:first-child{background:var(--ink);color:var(--paper);border-color:transparent}
+body.vision-reader.wm-shell .primary-nav[data-vision-menu][data-open="true"]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:30px;align-items:start;max-height:75dvh;border-radius:0 0 22px 22px;background:var(--paper);backdrop-filter:blur(24px);box-shadow:0 22px 60px #0004}
+body.vision-reader .primary-nav[data-vision-menu] section{min-width:0}
+body.vision-reader .primary-nav[data-vision-menu] h3{font-size:12px;font-weight:500;letter-spacing:0;color:var(--muted);margin:0 0 16px}
+body.vision-reader.wm-shell .primary-nav[data-vision-menu] a{display:block;padding:7px 0;border:0;min-height:0;white-space:normal;font:550 17px/1.25 var(--vision-font);letter-spacing:-.45px;color:var(--ink)}
+body.vision-reader.wm-shell .primary-nav[data-vision-menu] a:hover{color:#2997ff}
+body.vision-reader.wm-shell .primary-nav[data-vision-menu] a[aria-current]{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:5px}
+body.vision-reader #wm-footer{background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(22px);border-radius:0 0 17px 17px;padding:8px 15px;border-top-color:var(--line);font-family:var(--vision-font)}
+body.vision-reader #wm-footer :is(a,button){font:500 12px var(--vision-font);letter-spacing:-.15px}
+body.vision-reader #wm-footer button{border-radius:100px;min-height:30px}
+body.vision-reader .wm-panel{border:1px solid var(--line);border-radius:24px;background:var(--paper);padding:24px;box-shadow:0 24px 100px #0006}
+body.vision-reader .wm-panel-head{padding-bottom:18px;align-items:center}
+body.vision-reader .wm-panel-head h2{font:600 clamp(21px,2.2vw,30px)/1.1 var(--vision-font);letter-spacing:-.01em}
+body.vision-reader .wm-panel-head button{border-radius:100px}
+body.vision-reader .wm-panel-body{font-size:14px;line-height:1.5}
+body.vision-reader .wm-panel-body :is(.controls,.network-controls,.gas-controls,.mortality-controls){background:transparent;gap:14px;border:0}
+body.vision-reader .wm-panel-body label{font-size:13px;color:var(--muted)}
+body.vision-reader :is(.network-inspector,.global-graph-inspector,.mortality-inspector,.gas-inspector,.results,.orbit-readout,.navigator-inspector){border-radius:18px;background:var(--surface);padding:20px;border:1px solid var(--line)}
+body.vision-reader :is(.network-inspector,.global-graph-inspector,.mortality-inspector,.gas-inspector,.orbit-readout,.navigator-inspector) h2{font-size:22px;font-weight:600;letter-spacing:-.01em}
+body.vision-reader .eyebrow{font:550 12px/1.3 var(--vision-font);letter-spacing:.01em;color:var(--muted)}
+body.vision-reader .information-main{width:min(1120px,calc(100% - 80px));padding:64px 0 100px;margin-inline:auto}
+body.vision-reader .information-title{max-width:100%;padding-bottom:50px;border-bottom:1px solid var(--line)}
+body.vision-reader .information-title h1{font:650 clamp(40px,5.1vw,76px)/1.04 var(--vision-font);letter-spacing:-.01em;max-width:960px;margin:16px 0 25px}
+body.vision-reader .information-title>p:not(.eyebrow){font:500 clamp(19px,2vw,25px)/1.4 var(--vision-font);color:var(--muted);max-width:820px;letter-spacing:-.5px}
+body.vision-reader .information-content{font:400 17px/1.65 var(--vision-font);padding-top:32px}
+body.vision-reader .information-content h2{font:600 clamp(25px,3vw,40px)/1.15 var(--vision-font);letter-spacing:-.01em;margin:48px 0 20px}
+body.vision-reader .information-content h3{font:600 23px/1.2 var(--vision-font);letter-spacing:-.01em;margin:30px 0 15px}
+body.vision-reader .information-content p{max-width:850px}
+body.vision-reader .information-content a{color:#2997ff;font-weight:500;text-underline-offset:4px}
+body.vision-reader .information-nav{position:static;background:transparent;border:0;gap:8px;padding:16px 0;flex-wrap:wrap}
+body.vision-reader .information-nav a{border-radius:100px;border:1px solid var(--line);padding:8px 15px;font:500 12px var(--vision-font)}
+body.vision-reader .information-nav a[aria-current]{background:var(--ink);color:var(--paper);border-color:transparent}
+body.vision-reader .info-card-grid{gap:20px;background:transparent;border:0;margin:35px 0}
+body.vision-reader .info-card{border-radius:24px;padding:28px;background:var(--surface);border:1px solid var(--line);min-width:0}
+body.vision-reader .info-card h2,body.vision-reader .info-card h3{font-size:25px;margin-top:0;letter-spacing:-.01em}
+body.vision-reader .info-card p{font-size:16px;color:var(--muted)}
+body.vision-reader .source-citations article{padding:34px 0;border-color:var(--line)}
+body.vision-reader .source-citations h2{margin-top:0}
+body.vision-reader .information-content table,body.vision-reader .raw-panel table{display:block;overflow:auto;max-width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:15px;font-size:13px}
+body.vision-reader :is(.information-content,.raw-panel) :is(th,td){padding:14px 16px;border:0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+body.vision-reader :is(.information-content,.raw-panel) th{background:var(--surface);color:var(--ink);font-weight:600}
+body.vision-reader .print-feature{border-radius:24px;background:var(--surface);padding:28px!important;margin:24px 0!important;border:1px solid var(--line)}
+body.vision-reader .print-feature h2{margin-top:0}
+body.vision-reader .swatch-grid,body.vision-reader .regime-key{border-radius:20px;overflow:hidden}
+body.vision-reader .tab-bar{gap:7px;border-color:var(--line);padding:12px 0}
+body.vision-reader .tab-bar button{border-radius:100px;font-size:13px}
+body.vision-reader .nation-title h1{font:600 clamp(32px,4.3vw,58px)/1.1 var(--vision-font);letter-spacing:-.01em}
+body.vision-reader .environment-controls{padding:12px 0;gap:10px}
+body.vision-reader .environment-layers button{border-radius:100px}
+body.vision-reader .environment-layers button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:transparent}
+body.vision-reader .environment-credit{font:400 12px/1.6 var(--vision-font);color:var(--muted)}
+body.vision-reader .environment-provenance{border-radius:16px;padding:18px;background:var(--surface);margin-block:20px}
+body.vision-reader .sides-share-actions{padding-block:12px}
+body.vision-reader .sides-share-actions button{border-radius:100px;padding:9px 20px}
+body.vision-reader .navigator-card,body.vision-reader .navigator-controls{font-family:var(--vision-font);background:color-mix(in srgb,var(--paper) 90%,transparent);border-radius:20px;border-color:var(--line);backdrop-filter:blur(22px);color:var(--ink)}
+body.vision-reader .navigator-card h1{font:600 23px/1.15 var(--vision-font);letter-spacing:-.01em;color:var(--ink)}
+body.vision-reader .navigator-card p{color:var(--muted)}
+body.vision-reader .navigator-actions button{border-radius:100px}
+html[data-vision-profile="demo"] body.vision-reader{font-family:var(--vision-font);padding:30px}
+html[data-vision-profile="demo"] body.vision-reader h1{font:600 clamp(32px,4vw,58px)/1.1 var(--vision-font);letter-spacing:-.01em}
+/* Room geometry, transforms, players, remote positions and scores are untouched. */
+html[data-vision-profile="room"] body.vision-reader .fascia{border-radius:18px 18px 0 0;backdrop-filter:blur(22px)}
+html[data-vision-profile="room"] body.vision-reader .fascia :is(button,select,input){font-family:var(--vision-font);font-size:12px;min-height:0;padding:6px 10px;border-radius:100px}
+html[data-vision-profile="room"] body.vision-reader .fascia h1{font-family:var(--vision-font);letter-spacing:-.01em}
+@media(max-width:760px){body.vision-reader .information-main{width:calc(100% - 40px);padding:36px 0 65px}body.vision-reader .information-title{padding-bottom:28px}body.vision-reader .information-title h1{font-size:42px;overflow-wrap:anywhere}body.vision-reader .information-content{font-size:16px}body.vision-reader .information-content h2{font-size:29px}body.vision-reader .info-card-grid{grid-template-columns:1fr}body.vision-reader .info-card{padding:22px}body.vision-reader.wm-shell .primary-nav[data-vision-menu][data-open="true"]{grid-template-columns:1fr 1fr;gap:24px 18px;padding:22px;max-height:72dvh}body.vision-reader.wm-shell .primary-nav[data-vision-menu] a{font-size:15px;padding:8px 0}body.vision-reader.wm-shell .site-header{padding-inline:12px}body.vision-reader.wm-shell .site-header .identity{font-size:13px}body.vision-reader.wm-shell #wm-guide{padding:8px 12px}body.vision-reader.wm-shell #wm-guide strong{font-size:14px}body.vision-reader.wm-shell #wm-guide button{padding:6px 10px}body.vision-reader #wm-footer{padding:7px 10px}body.vision-reader .wm-panel{padding:20px;border-radius:20px;max-width:calc(100vw - 20px)}body.vision-reader .wm-panel-head h2{font-size:23px}body.vision-reader .print-feature{padding:22px!important}html[data-vision-profile="demo"] body.vision-reader{padding:20px}}
+@media(prefers-reduced-motion:reduce){body.vision-reader *,body.vision-reader *::before,body.vision-reader *::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Reference destinations live in Explore, keeping article content near the top. */
+body.vision-reader:has(.primary-nav[data-vision-menu]) .information-nav{display:none}
+
+/* Compact configuration action, with its native accessible name and handler. */
+body.vision-reader.wm-shell #wm-config-open{width:34px;min-width:34px;height:34px;padding:7px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+body.vision-reader.wm-shell #wm-config-open[hidden]{display:none}
+body.vision-reader.wm-shell #wm-config-open svg{display:block;flex:none}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>War Rooms · War Maps</title>
+  <link rel="icon" href="../web/assets/compass-rose.svg">
+  <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="war-rooms.css">
+  <script defer src="war-rooms.js"></script>
+</head>
+<body class="rooms">
+  <main id="room-menu">
+    <header class="room-heading">
+      <a id="atlas-back" href="./" target="_top">War Maps</a>
+      <h1>War Rooms</h1>
+      <p>Choose a room.</p>
+    </header>
+    <div class="room-geometry">
+      <svg id="ivm" viewBox="0 0 760 440" aria-hidden="true"></svg>
+      <a class="room-facet classic" data-room="classic" data-facet="0,0,1" href="../war-room/classic/">
+        <strong>Classic</strong>
+        <span>NewsBoob and the original map table</span>
+      </a>
+      <a class="room-facet ambient" data-room="ambient" data-facet="1,0,0" href="../war-room/">
+        <strong>Ambient</strong>
+        <span>Three screens or five feeds with three auto maps</span>
+      </a>
+    </div>
+  </main>
+  <section id="room-stage" aria-label="Selected War Room" hidden>
+    <button type="button" id="room-back">← War Rooms</button>
+  </section>
+</body>
+</html>

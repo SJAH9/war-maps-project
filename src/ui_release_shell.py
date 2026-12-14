@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 VERSION='0.14.0'
-BOOTSTRAP="""try{var wmMode=localStorage.getItem('war-maps-theme-mode')||localStorage.getItem('war-maps-theme')||'dark';var wmHour=new Date().getHours();document.documentElement.dataset.theme=wmMode==='auto'?(wmHour>=7&&wmHour<19?'light':'dark'):(wmMode==='light'?'light':'dark');}catch(e){document.documentElement.dataset.theme='dark';}"""
+BOOTSTRAP="""try{var wmMode=localStorage.getItem('war-maps-theme-mode')||'auto';var wmHour=new Date().getHours();document.documentElement.dataset.theme=wmMode==='auto'?(wmHour>=7&&wmHour<19?'light':'dark'):(wmMode==='light'?'light':'dark');}catch(e){document.documentElement.dataset.theme=new Date().getHours()>=7&&new Date().getHours()<19?'light':'dark';}"""
 def install(folder):
     folder=Path(folder)
     for p in folder.glob('*.html'):

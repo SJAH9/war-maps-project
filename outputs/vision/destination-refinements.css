@@ -1,0 +1,73 @@
+/* Scoped destination layouts; no selectors alter SVG marks, canvas pixels or data colour variables. */
+body.vision-reader[data-vision-destination] .vision-route-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:12px 0 16px}
+body.vision-reader[data-vision-destination] .vision-route-actions>button{border-radius:100px;padding:9px 18px;font:500 13px var(--vision-font);background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+body.vision-reader[data-vision-destination] .vision-route-actions>button:last-child{margin-left:auto}
+body.vision-reader[data-vision-destination] .vision-route-workspace{gap:16px;background:transparent;border:0}
+body.vision-reader[data-vision-destination] .vision-route-stage{border:1px solid var(--line);border-radius:24px;overflow:hidden}
+body.vision-reader[data-vision-destination] .vision-route-workspace>aside{border:1px solid var(--line);border-radius:24px;background:var(--surface);padding:22px;min-width:0;overflow:auto}
+body.vision-reader[data-vision-destination] .vision-route-workspace>aside :is(h2,h3){font-family:var(--vision-font);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+body.vision-reader[data-vision-destination] .vision-route-workspace>aside h2{font-size:25px}
+body.vision-reader[data-vision-destination] .vision-focus-display{grid-template-columns:minmax(0,1fr)!important}
+body.vision-reader[data-vision-destination] .vision-focus-display>aside{display:none!important}
+body.vision-reader[data-vision-destination] .vision-route-evidence{border:1px solid var(--line);border-radius:22px;background:var(--surface);padding:25px;margin:24px 0;font:400 15px/1.6 var(--vision-font)}
+body.vision-reader[data-vision-destination] .vision-route-evidence h2{font:600 29px/1.1 var(--vision-font);letter-spacing:-.01em}
+body.vision-reader[data-vision-destination="map"] #explore{padding:12px 18px 22px}
+body.vision-reader[data-vision-destination="map"] .map-workspace{grid-template-columns:minmax(0,1fr) 310px}
+body.vision-reader[data-vision-destination="map"] .results h2{font-size:24px;letter-spacing:-.01em}
+body.vision-reader[data-vision-destination="map"] .detail-section,body.vision-reader[data-vision-destination="map"] .states-section{margin:25px 18px;border-radius:24px;padding:25px;background:var(--surface);border:1px solid var(--line)}
+body.vision-reader[data-vision-destination="relationships"] .vision-entity-builder{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--surface);max-width:100%;padding:11px 16px;flex:1}
+body.vision-reader[data-vision-destination="relationships"] .vision-entity-builder>summary{font:500 14px/1.4 var(--vision-font);cursor:pointer;letter-spacing:-.25px}
+body.vision-reader[data-vision-destination="relationships"] .vision-entity-builder[open]{flex-basis:100%}
+body.vision-reader[data-vision-destination="relationships"] .relationship-find{border:0;background:transparent;padding:18px 0 0;min-width:0}
+body.vision-reader[data-vision-destination="relationships"] .relationship-find input{font-size:16px;border-radius:14px}
+body.vision-reader[data-vision-destination="relationships"] .relationship-workspace{grid-template-columns:270px minmax(0,1fr) 250px;padding:0}
+body.vision-reader[data-vision-destination="relationships"] #graph-entities{padding:10px 0;gap:8px}
+body.vision-reader[data-vision-destination="relationships"] .entity-chip{border-radius:100px;font:500 12px var(--vision-font)}
+body.vision-reader[data-vision-destination="relationships"] .global-graph-summary{margin-top:25px;padding:25px;border:1px solid var(--line);border-radius:22px}
+body.vision-reader[data-vision-destination="human"] main,body.vision-reader[data-vision-destination="fuel"] main,body.vision-reader[data-vision-destination="living"] .mortality-section{padding-inline:18px}
+body.vision-reader[data-vision-destination="human"] .gas-workspace,body.vision-reader[data-vision-destination="fuel"] .gas-workspace,body.vision-reader[data-vision-destination="living"] .mortality-workspace{grid-template-columns:minmax(0,1fr) 310px}
+body.vision-reader[data-vision-destination="human"] .gas-aside,body.vision-reader[data-vision-destination="fuel"] .gas-aside{font:400 14px/1.6 var(--vision-font)}
+body.vision-reader[data-vision-destination="human"] .gas-aside :is(section,article),body.vision-reader[data-vision-destination="fuel"] .gas-aside :is(section,article){padding-block:15px;border-color:var(--line)}
+body.vision-reader[data-vision-destination="shipping"] .hormuz-main{padding-inline:18px}
+body.vision-reader[data-vision-destination="shipping"] .hormuz-workspace{grid-template-columns:minmax(0,1fr) 310px}
+body.vision-reader[data-vision-destination="shipping"] .hormuz-workspace>aside{font:400 14px/1.55 var(--vision-font)}
+body.vision-reader[data-vision-destination="satellites"] .orbit-main{padding-inline:18px}
+body.vision-reader[data-vision-destination="satellites"] .orbit-layout{grid-template-columns:minmax(0,1fr) 310px}
+body.vision-reader[data-vision-destination="satellites"] .orbit-controls{border-radius:18px;padding:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px;gap:12px}
+body.vision-reader[data-vision-destination="satellites"] .orbit-controls button{border-radius:100px}
+body.vision-reader[data-vision-destination="satellites"] .orbit-timeline{padding:25px;margin-top:24px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
+body.vision-reader[data-vision-destination="industrial"] .environment-main,body.vision-reader[data-vision-destination="fires"] .environment-main{padding-inline:18px}
+body.vision-reader[data-vision-destination] .vision-environment-frame{display:block;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+body.vision-reader[data-vision-destination] .vision-environment-toolbar{border-radius:20px;padding:14px 16px;margin:10px 0 18px;background:var(--surface);border:1px solid var(--line)}
+body.vision-reader[data-vision-destination] .vision-environment-toolbar button,body.vision-reader[data-vision-destination] .vision-environment-toolbar select{border-radius:100px}
+body.vision-reader[data-vision-destination="news"] .newsmedia-heading{display:block!important;width:min(100% - 60px,1000px);margin:40px auto;padding:0;border:0}
+body.vision-reader[data-vision-destination="news"] .newsmedia-heading h1{font:600 clamp(40px,5vw,70px)/1.03 var(--vision-font);letter-spacing:-.01em}
+body.vision-reader[data-vision-destination="news"] .newsmedia-heading p{max-width:800px;font:400 19px/1.5 var(--vision-font);color:var(--muted)}
+body.vision-reader[data-vision-destination] .vision-media-surface{width:calc(100% - 36px);margin:0 auto;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:#080f18}
+body.vision-reader[data-vision-destination] .vision-media-evidence{width:min(100% - 60px,1000px);margin:35px auto;padding:25px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font:400 16px/1.6 var(--vision-font)}
+body.vision-reader[data-vision-destination="nation"] main{padding:24px;max-width:1440px;margin-inline:auto}
+body.vision-reader[data-vision-destination="nation"] .nation-title{border:0;padding:12px 0 25px}
+body.vision-reader[data-vision-destination] .vision-record-tabs{display:flex;border:1px solid var(--line);border-radius:100px;background:var(--surface);padding:6px;width:max-content;max-width:100%;margin:12px 0 25px;overflow:auto}
+body.vision-reader[data-vision-destination] .vision-record-tabs button{border:0;border-radius:100px;padding:9px 18px}
+body.vision-reader[data-vision-destination] .vision-record-tabs [aria-selected="true"]{background:var(--ink);color:var(--paper)}
+body.vision-reader[data-vision-destination] .vision-record-panel section{border-radius:22px;border:1px solid var(--line);padding:24px;background:var(--surface);margin-bottom:18px}
+body.vision-reader[data-vision-destination] .vision-page-contents{margin:22px 0;border-radius:20px;border:1px solid var(--line);padding:15px 20px;background:var(--surface);font:400 14px/1.5 var(--vision-font)}
+body.vision-reader[data-vision-destination] .vision-page-contents summary{font-weight:550;cursor:pointer}
+body.vision-reader[data-vision-destination] .vision-page-contents nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;padding-top:20px}
+body.vision-reader[data-vision-destination] .vision-page-contents a{color:var(--ink);text-decoration:none;line-height:1.4}
+body.vision-reader[data-vision-destination] .vision-page-contents a:hover{color:#2997ff}
+body.vision-reader[data-vision-destination] .information-content :is(h2,h3){scroll-margin-top:18px}
+body.vision-reader[data-vision-destination="publications"] .print-feature{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+body.vision-reader[data-vision-destination="publications"] .print-feature h2,body.vision-reader[data-vision-destination="publications"] .print-feature p{grid-column:1/-1}
+body.vision-reader[data-vision-destination="support"] main{width:min(1100px,calc(100% - 48px));margin:auto;padding:45px 0}
+body.vision-reader[data-vision-destination="support"] main h1{font:600 clamp(40px,5vw,72px)/1.05 var(--vision-font);letter-spacing:-.01em}
+body.vision-reader[data-vision-destination="support"] main>section{padding:28px;margin:22px 0;border:1px solid var(--line);border-radius:24px;background:var(--surface)}
+body.vision-reader[data-vision-destination="install"] .information-content li,body.vision-reader[data-vision-destination="coverage"] .information-content li{padding:8px 0}
+body.vision-reader[data-vision-destination="offline"] main{width:min(760px,calc(100% - 48px));margin:60px auto;padding:35px;border:1px solid var(--line);border-radius:26px;background:var(--surface)}
+body.vision-reader[data-vision-destination="network-3d"] .navigator-controls{padding:16px;gap:12px}
+body.vision-reader[data-vision-destination="network-3d"] .navigator-inspector{border-radius:22px;background:var(--surface);font-family:var(--vision-font)}
+body.vision-reader[data-vision-destination="conflict-sides-demo"] main{width:min(1360px,100%);margin:auto}
+body.vision-reader[data-vision-destination="conflict-sides-demo"] :is(article,.card){border-radius:22px;border-color:var(--line);overflow:hidden;background:var(--surface)}
+body.vision-reader[data-vision-destination="conflict-sides-demo"] :is(article,.card) h2{font:600 22px var(--vision-font);letter-spacing:-.01em}
+@media(max-width:1000px){body.vision-reader[data-vision-destination="relationships"] .relationship-workspace{grid-template-columns:240px minmax(0,1fr)}body.vision-reader[data-vision-destination="relationships"] .relationship-register{grid-column:1/-1}}
+@media(max-width:760px){body.vision-reader[data-vision-destination] .vision-route-actions{gap:8px}body.vision-reader[data-vision-destination] .vision-route-actions>button{font-size:12px;padding:8px 12px}body.vision-reader[data-vision-destination] .vision-route-workspace{display:flex;flex-direction:column;height:auto;min-height:0;gap:14px}body.vision-reader[data-vision-destination] .vision-route-stage{width:100%;height:64dvh;min-height:380px;flex:none;order:0;border-radius:20px}body.vision-reader[data-vision-destination] .vision-route-workspace>aside{width:100%;max-height:450px;order:1;flex:none;border-radius:20px;padding:19px}body.vision-reader[data-vision-destination] .vision-route-actions>button:last-child{margin-left:0}body.vision-reader[data-vision-destination] .vision-page-contents nav{grid-template-columns:1fr}body.vision-reader[data-vision-destination] .vision-route-evidence{padding:20px}body.vision-reader[data-vision-destination="map"] #explore,body.vision-reader[data-vision-destination="human"] main,body.vision-reader[data-vision-destination="fuel"] main,body.vision-reader[data-vision-destination="living"] .mortality-section,body.vision-reader[data-vision-destination="shipping"] .hormuz-main,body.vision-reader[data-vision-destination="satellites"] .orbit-main,body.vision-reader[data-vision-destination="industrial"] .environment-main,body.vision-reader[data-vision-destination="fires"] .environment-main{padding-inline:10px}body.vision-reader[data-vision-destination="nation"] main{padding:15px}body.vision-reader[data-vision-destination] .vision-environment-frame{border-radius:18px}body.vision-reader[data-vision-destination] .vision-media-surface{width:calc(100% - 20px);border-radius:18px}body.vision-reader[data-vision-destination="publications"] .print-feature{grid-template-columns:1fr}body.vision-reader[data-vision-destination="news"] .newsmedia-heading,body.vision-reader[data-vision-destination] .vision-media-evidence{width:calc(100% - 32px)}body.vision-reader[data-vision-destination] .vision-record-panel section{padding:18px}}

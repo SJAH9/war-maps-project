@@ -1,5 +1,10 @@
 # The War Maps Project
 
+The approved Vision design is now the public homepage and presentation across all atlas destinations. Explore retains the native maps, records, sharing, playback, data downloads and source attribution. Setup defaults to **Auto** (Day 07:00–19:00 by browser time; Night otherwise); explicit choices remain saved in the browser. Configure uses a small cog and the starting action reads **Load Defaults**.
+
+The presentation templates live in `design-studies/vision/`; `python3 -m src.deploy_vision_design` updates `outputs/vision/` and the direct readers without rebuilding data. The normal web generator reapplies this presentation after generation. This publication keeps the existing public War Room implementation; the Ambient room and caption-driven automatic switching remain local. Dated data snapshots and print editions retain their existing public versions.
+
+
 ## Industrial Traces, Fire Map and Explore · v0.14.2
 
 **Explore** now holds primary navigation at every screen size. **Industrial Traces**
