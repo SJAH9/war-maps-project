@@ -1,5 +1,11 @@
 # The War Maps Project
 
+An independent, open-source atlas for following questions about organized conflict beyond a single report. Explore recorded deaths, places, participation and wider conditions with named sources and their limits in view. The project began as the principal investigator’s own tool for inquiry and is shared for others to use; it asks for no allegiance, account or subscription. Readers form their own conclusions.
+
+Published research, provisional event records, broadcaster accounts and project inferences carry different evidentiary weight. War Maps keeps those distinctions visible rather than treating every source as peer reviewed or every display as a complete explanation. Learning where lives ended can be a form of remembrance; recorded totals alone cannot determine responsibility or current aid needs.
+
+Download or clone this repository to serve the included outputs locally with `python3 -m http.server 8765 --bind 127.0.0.1`, then open `http://127.0.0.1:8765/outputs/web/`. External streams, map tiles and libraries still require a connection unless separately available. See the [installation and offline guide](outputs/web/install.html) and [purpose and privacy boundaries](outputs/web/about.html).
+
 The approved Vision design is now the public homepage and presentation across all atlas destinations. Explore retains the native maps, records, sharing, playback, data downloads and source attribution. Setup defaults to **Auto** (Day 07:00–19:00 by browser time; Night otherwise); explicit choices remain saved in the browser. Configure uses a small cog and the starting action reads **Load Defaults**.
 
 The presentation templates live in `design-studies/vision/`; `python3 -m src.deploy_vision_design` updates `outputs/vision/` and the direct readers without rebuilding data. The normal web generator reapplies this presentation after generation. War Rooms offers the original NewsBoob console and an Ambient room with selectable channels, a five-feed media table and three world maps. The Ambient maps use recorded atlas event points and highlight the full country boundary when a country is in focus. Broadcaster captions supply regional context. The [War Rooms selector](https://sjah9.github.io/war-maps-project/outputs/war-rooms/) can be installed as its own web app. Dated data snapshots and print editions retain their existing public versions.
@@ -49,7 +55,7 @@ v0.13.2 print books retain their original data and hashes. See
 
 The War Maps Project is an open, reproducible interface to publicly available evidence about organized armed conflict from 1946 to the present source boundary. It is designed for people trying to understand a conflict they have encountered in the news or in their own lives. Observations, claims, and source accounts remain attached to source, actor, time, place, coding method, unresolved questions, and their enclosing causal structure instead of being collapsed into a single authorized narrative or suppressed because they conflict.
 
-War Maps does not collect conflict observations, conduct surveillance, advise combatants, or argue for any party. It combines records maintained by named public and institutional sources so relationships hidden by isolated datasets and daily reporting can be inspected in context. Its hope is that clearer public understanding can make avoidable conflict harder to sustain and its human cost harder to disregard.
+War Maps does not collect conflict observations, conduct surveillance, advise combatants, or argue for any party. It combines records maintained by named public and institutional sources so relationships hidden by isolated datasets and daily reporting can be inspected in context. Its purpose is to make records and relationships available for independent examination, with the human cost and source limitations in view.
 
 The atlas begins with every state-based armed conflict in the UCDP/PRIO Armed Conflict Dataset 26.1 (1946-2025), adds the latest available current-event layer from the UCDP Candidate Events Dataset through September 2026, and nests those conflict-years inside the state conditions observed in V-Dem. The official candidate files were refreshed on 18 November 2026. The first current focal centre is the Iran-Israel-United States conflict recorded by UCDP as conflict `16905` in its candidate data.
 
@@ -122,18 +128,18 @@ Four statuses remain distinct throughout the interface:
 - **Inference** — an explicitly labelled analytical interpretation that does not become a sourced fact or legal conclusion.
 - **Unknown or missing** — a gap that remains a gap; the project does not silently interpolate absent years, infer motives, or treat no record as no event.
 
-Interactive graphics retain a text inspector, register, list, table, or downloadable data path wherever the representation allows it. Semantic color is paired with labels, position, or shape; keyboard focus is visible; controls reflow for narrow screens; and reduced-motion preferences are honored by the shared interface layer. War Maps uses no analytics, tracking, or cookies. Local storage is used only to remember the reader's light/dark theme choice.
+Interactive graphics retain a text inspector, register, list, table, or downloadable data path wherever the representation allows it. Semantic color is paired with labels, position, or shape; keyboard focus is visible; controls reflow for narrow screens; and reduced-motion preferences are honored by the shared interface layer. War Maps adds no advertising, reader analytics, user accounts or tracking cookies. Browser storage retains interface preferences, saved views and offline resources. Hosting services, broadcasters, external libraries and map providers receive requests when their resources are loaded and have their own policies; streams may contain advertising. A local copy does not automatically eliminate those external connections.
 
 The complete interface rules and publication checklist are documented in [Public-understanding interface](docs/PUBLIC_UNDERSTANDING_DESIGN.md).
 
 The latest source-by-source audit is [Data refresh · 18 November 2026](docs/DATA_REFRESH_2026-11-18.md). It records updated, unchanged, and retained sources separately. UCDP candidate events, fuel observations, exchange rates, the oPt Health Dashboard, the ICEYE orbit snapshot, and the World Bank population response were refreshed.
 
-Sid J.A. Hubbard is the Principal Investigator of the War Maps Project. At this stage, the entirety of the atlas is written, directed, and engineered by its Principal Investigator with the assistance of AI and data-science tools. Decisions about scope, interpretation, publication, and corrections remain with the Principal Investigator.
+The atlas is written, directed, and engineered by the principal investigator with the assistance of AI and data-science tools. Decisions about scope, interpretation, publication, and corrections remain with the Principal Investigator.
 
 - [Causality and Attraction research record](https://doi.org/10.5281/zenodo.19468550)
 - [Nested Causal Modelling on Amazon](https://www.amazon.com/dp/B0H8K4C3S6)
 - [Nested Causal Modelling on ElevenReader](https://elevenreader.io/audiobooks/nested-causal-modelling-audiobook/8Mj5lsaUYs3WwjKAn1Xu)
-- [Sid J.A. Hubbard](https://sidhubbard.com/)
+- [The principal investigator](https://sidhubbard.com/)
 - [Research and interventions](https://sidhubbard.com/#interventions)
 - [LinkedIn](https://www.linkedin.com/in/sid-hubbard/)
 
@@ -141,7 +147,7 @@ War Maps software and original project documentation are published under the MIT
 
 Suggested citation:
 
-> War Maps Project. (2026). *War Maps: An Atlas of Organized Armed Conflict* [Data set, software, and interactive atlas]. Sid J.A. Hubbard, Principal Investigator. https://github.com/SJAH9/war-maps-project
+> War Maps Project. (2026). *War Maps: An Atlas of Organized Armed Conflict* [Data set, software, and interactive atlas]. https://github.com/SJAH9/war-maps-project
 
 ## Ternary enclosure
 
@@ -252,7 +258,7 @@ A separately sourced context layer records selected U.S. overseas-base and acces
 
 Project code and original documentation are MIT licensed. UCDP data is CC BY 4.0 and must retain its own attribution; every other upstream dataset retains its stated license and citation requirements. Books and linked authored publications are not relicensed by this repository. See `docs/SOURCES.md` and `data/SOURCES.json`.
 
-The project is written, directed, and engineered by Sid J.A. Hubbard, Principal Investigator, with AI and data-science tools used in research and engineering. Decisions about scope, interpretation, publication, and corrections remain with the Principal Investigator. The project takes the side of accurately enclosed evidence and human life; it does not participate in prosecution of war for any belligerent.
+The project is written, directed, and engineered by the principal investigator, with AI and data-science tools used in research and engineering. Decisions about scope, interpretation, publication, and corrections remain with the Principal Investigator. The project takes the side of accurately enclosed evidence and human life; it does not participate in prosecution of war for any belligerent.
 
 ## Print-only conflict networks and War Ephemeris
 
