@@ -31,6 +31,11 @@ export function enhanceDestination(doc,route){
    if(headings.length>1){const contents=el('details','vision-page-contents'),summary=el('summary'),nav=el('nav');summary.textContent='On this page';nav.setAttribute('aria-label','Sections on this page');headings.forEach((h,index)=>{if(!h.id)h.id='vision-section-'+index;const a=el('a');a.href='#'+h.id;a.textContent=h.textContent;a.onclick=e=>{e.preventDefault();h.scrollIntoView({behavior:doc.defaultView.matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});h.tabIndex=-1;h.focus({preventScroll:true});};nav.append(a);});contents.append(summary,nav);content.before(contents);}
   }
  }
+ if(route.id==='network-3d'){
+  const controls=$('.navigator-controls'),hud=$('.navigator-hud');
+  if(controls&&hud){const config=el('details','vision-navigator-config'),summary=el('summary');summary.setAttribute('aria-label','Configure 3D browser');summary.title='Configure 3D browser';summary.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 3-.5 2-2 1.2-2-.2L3 8.6l1.4 1.5v2.4L3 14l1.5 2.6 2-.2 2 1.2.5 2h3l.5-2 2-1.2 2 .2L18 14l-1.4-1.5v-2.4L18 8.6 16.5 6l-2 .2-2-1.2L12 3Z" transform="translate(1.5 1)"/><circle cx="12" cy="12" r="3"/></svg>';config.append(summary,controls);doc.body.append(config);}
+  for(const node of doc.body.children)if(node.tagName==='DIV'&&node.hasAttribute('style')&&node.querySelector('a[href="donate.html"]'))node.classList.add('vision-navigator-support');
+ }
  if(route.id==='nation'){
   const tabs=$('.tab-bar');if(tabs)tabs.classList.add('vision-record-tabs');
   for(const panel of doc.querySelectorAll('.nation-tab'))panel.classList.add('vision-record-panel');
@@ -50,6 +55,6 @@ export function enhanceDestination(doc,route){
   doc.body.dataset.visionDestination='room';return;
  }
  if(main){for(const selector of ['.gas-method','.hormuz-history','.orbit-method','.mortality-method','.sources-section','.method-section'])for(const section of main.querySelectorAll(selector))section.classList.add('vision-route-evidence');}
- const css=el('link');css.rel='stylesheet';css.href=new URL('destination-refinements.css?v=1',import.meta.url).href;css.dataset.visionDestination='';css.onload=()=>doc.defaultView?.dispatchEvent(new doc.defaultView.Event('resize'));doc.head.append(css);doc.body.dataset.visionDestination=route.id;
+ const css=el('link');css.rel='stylesheet';css.href=new URL('destination-refinements.css?v=3d2',import.meta.url).href;css.dataset.visionDestination='';css.onload=()=>doc.defaultView?.dispatchEvent(new doc.defaultView.Event('resize'));doc.head.append(css);doc.body.dataset.visionDestination=route.id;
  const url=new URL(doc.location.href);if(url.hash){let target;try{target=doc.getElementById(decodeURIComponent(url.hash.slice(1)));}catch{}if(target)doc.defaultView.requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}
 }

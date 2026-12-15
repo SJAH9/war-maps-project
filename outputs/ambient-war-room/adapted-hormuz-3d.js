@@ -50,14 +50,14 @@ window.createHormuz3D=(fallback,onSelect)=>{
   const resize=()=>{const w=fallback.parentElement.clientWidth,h=innerWidth<750?440:650;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(fallback.parentElement);resize();
   let last=0;function frame(t){requestAnimationFrame(frame);if(document.hidden||t-last<1000/30)return;last=t;const current=dark()?'dark':'light';if(current!==theme){theme=current;scene.background.set(dark()?'#06131a':'#9db0ad');sea.material.color.set(dark()?'#181d16':'#858a6b').multiply(new T.Color(.85,.97,1.25));coast.children.forEach(o=>{if(o.isMesh)o.material.color.set(dark()?'#6d7442':'#b9ad7d');});}controls.update();renderer.render(scene,camera);}requestAnimationFrame(frame);
   const orbitLabel=document.createElement('label'),orbitToggle=document.createElement('input');
-  orbitToggle.type='checkbox';orbitToggle.id='room-orbit';orbitLabel.append(orbitToggle,document.createTextNode(' Orbit'));
+  orbitToggle.type='checkbox';orbitToggle.id='room-orbit';orbitToggle.checked=!matchMedia('(prefers-reduced-motion: reduce)').matches;orbitLabel.append(orbitToggle,document.createTextNode(' Orbit'));
   orbitToggle.addEventListener('change',()=>{
     controls.autoRotate=orbitToggle.checked;controls.autoRotateSpeed=.6;
     const azimuth=controls.getAzimuthalAngle();
     controls.minAzimuthAngle=orbitToggle.checked?-Infinity:azimuth-Math.PI/2;
     controls.maxAzimuthAngle=orbitToggle.checked?Infinity:azimuth+Math.PI/2;
   });
-  document.querySelector('.hormuz-controls').append(orbitLabel);
+  document.querySelector('.hormuz-controls').append(orbitLabel);orbitToggle.dispatchEvent(new Event('change'));
   const reset=document.createElement('button');reset.type='button';reset.textContent='Reset 3D view';reset.onclick=()=>{camera.position.set(440,460,680);controls.target.set(0,Y,0);controls.update();};document.querySelector('.hormuz-controls').append(reset);
   for(const [name,lon,lat] of [['Focus Hormuz',56.5,26],['Focus Yemen / Bab el-Mandeb',44.5,13.5]]){const button=document.createElement('button');button.type='button';button.textContent=name;button.onclick=()=>{const target=position(lon,lat,Y);controls.target.copy(target);camera.position.copy(target).add(new T.Vector3(110,135,190));controls.update();};document.querySelector('.hormuz-controls').append(button);}
   return {update};

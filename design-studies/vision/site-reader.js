@@ -1,6 +1,6 @@
 /* Apply the approved presentation to direct, bookmarkable native readers. */
 import {enhanceDisplay} from './display-refinements.js';
-import {enhanceDestination} from './destination-refinements.js';
+import {enhanceDestination} from './destination-refinements.js?v=3d2';
 if(window.parent===window){
  if(location.pathname.includes('/war-room/')){document.documentElement.dataset.visionProfile='room';document.body.classList.add('vision-reader');}
  const registry=await fetch(new URL('routes.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Reader routes unavailable');return r.json();});

@@ -44,7 +44,7 @@ async function adapt(doc){
  if(room||route.profile!=='room')addSkin(doc,room?'room':route.profile);fullMenu(doc);routeLinks(doc);
  if(route&&route.id!=='room'){const nativeOpen=doc.defaultView.open;doc.defaultView.open=function(value,...args){let target=value;try{if(value){const u=new URL(value,doc.baseURI),r=trustedRoute(u);if(u.origin===location.origin&&r?.id==='network-3d')target=editionURL(r.id,u.href).href;}}catch{}return nativeOpen.call(this,target,...args);};}
  if(route&&['network','sides'].includes(route.id)){const display=await import('./display-refinements.js?v=2');if(doc.defaultView)display.enhanceDisplay(doc,route.id);}
- if(route){const destination=await import('./destination-refinements.js?v=1');if(doc.defaultView)destination.enhanceDestination(doc,route);}
+ if(route){const destination=await import('./destination-refinements.js?v=3d2');if(doc.defaultView)destination.enhanceDestination(doc,route);}
  const configure=doc.querySelector('#wm-config-open');
  if(configure){configure.setAttribute('aria-label','Configure');configure.title='Configure';configure.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 3-.5 2a8 8 0 0 0-2 1.2L4.5 6 3 8.6l1.4 1.5a8 8 0 0 0 0 2.4L3 14l1.5 2.6 2-.2a8 8 0 0 0 2 1.2l.5 2h3l.5-2a8 8 0 0 0 2-1.2l2 .2L18 14l-1.4-1.5a8 8 0 0 0 0-2.4L18 8.6 16.5 6l-2 .2a8 8 0 0 0-2-1.2L12 3Z" transform="translate(1.5 1)"/><circle cx="12" cy="12" r="3"/></svg>';}
  const defaults=doc.querySelector('#wm-start');if(defaults&&defaults.textContent.trim()==='Skip configuration')defaults.textContent='Load Defaults';

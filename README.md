@@ -315,3 +315,5 @@ Run `python -m src.generate_conflict_sides_decades` for the three books, or
 `python -m src.generate_print_atlas --conflict-sides` for the combined atlas
 and decade books. Each PDF has a JSON page index with counts and sources.
 See [release notes](docs/RELEASE_0_13_1.md).
+
+The 3D browser now completes the Vision panel styling and starts in native orbit mode, with a Pause/Start control and reduced-motion support. Geographic 3D maps also open in orbit without advancing their data timelines. Ambient has independent fullscreen/exit controls for each of its three news screens and its map; each retains its original live surface.

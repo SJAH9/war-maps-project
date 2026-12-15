@@ -6,7 +6,7 @@ window.createHormuz3D=(fallback,onSelect)=>{
   const scene=new T.Scene();scene.background=new T.Color('#06131a');
   const camera=new T.PerspectiveCamera(34,1,.1,1800);camera.position.set(440,460,680);
   const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputEncoding=T.sRGBEncoding;
-  const controls=new T.OrbitControls(camera,renderer.domElement);controls.target.set(0,Y,0);controls.enableDamping=true;controls.dampingFactor=.06;controls.enablePan=true;controls.minDistance=80;controls.maxDistance=1500;controls.minPolarAngle=.52;controls.maxPolarAngle=1.22;controls.update();const az=controls.getAzimuthalAngle();controls.minAzimuthAngle=az-Math.PI/2;controls.maxAzimuthAngle=az+Math.PI/2;
+  const controls=new T.OrbitControls(camera,renderer.domElement);controls.target.set(0,Y,0);controls.enableDamping=true;controls.dampingFactor=.06;controls.enablePan=true;controls.minDistance=80;controls.maxDistance=1500;controls.minPolarAngle=.52;controls.maxPolarAngle=1.22;controls.update();const az=controls.getAzimuthalAngle();controls.minAzimuthAngle=az-Math.PI/2;controls.maxAzimuthAngle=az+Math.PI/2;window.WarMapsMapMotion?.attach(controls,fallback.parentElement,'Hormuz shipping');
   scene.add(new T.HemisphereLight('#c5ddd9','#0b1518',1.25));const sun=new T.DirectionalLight('#ffe0a1',1.35);sun.position.set(-90,180,80);scene.add(sun);
   // Same thin gold IVM and solid pre-dawn field as Living Conditions.
   const vertices=[],spacing=34,h=spacing*Math.sqrt(3)/2,tetra=spacing*Math.sqrt(2/3);

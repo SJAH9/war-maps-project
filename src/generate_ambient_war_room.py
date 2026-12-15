@@ -43,7 +43,7 @@ def opening_conflicts(atlas, places):
 def build():
     source = ROOT / 'ambient-war-room'
     dest = ROOT / 'outputs/ambient-war-room'
-    shell_files = ['index.html', 'room.css', 'room.js', 'native.css', 'native.js', 'shared-map.js', 'remote.js', 'reader-settings.js', 'caption-auto.js', 'media-maps.js', 'world-map-geometry.js', 'ambient-media.js', 'transcript.js', 'transcript-worker.js',
+    shell_files = ['index.html', 'room.css', 'room.js', 'native.css', 'native.js', 'shared-map.js', 'remote.js', 'reader-settings.js', 'caption-auto.js', 'media-maps.js', 'world-map-geometry.js', 'ambient-media.js', 'screen-fullscreen.js', 'transcript.js', 'transcript-worker.js',
                    'vendor/mux-6.3.0.min.js', 'vendor/mux-LICENSE.txt']
     files = {name: (source / name).read_bytes() for name in shell_files}
     manifest = {'edition': 'Ambient War Room', 'built': datetime.now(timezone.utc).isoformat(), 'native_root': '../web/', 'sources': {}, 'coverage': 'Bab el-Mandeb has native terrain reference only; vessel positions and crossing counts cover Hormuz.'}
@@ -132,15 +132,17 @@ def build():
             anchor = "  const reset=document.createElement('button');"
             if script.count(anchor) != 1 or script.count('new T.OrbitControls(camera,renderer.domElement)') != 1:
                 raise RuntimeError('Native shipping-camera contract changed')
+            # Ambient retains its own Orbit control rather than two camera owners.
+            script = script.replace("window.WarMapsMapMotion?.attach(controls,fallback.parentElement,'Hormuz shipping');", '')
             orbit = """  const orbitLabel=document.createElement('label'),orbitToggle=document.createElement('input');
-  orbitToggle.type='checkbox';orbitToggle.id='room-orbit';orbitLabel.append(orbitToggle,document.createTextNode(' Orbit'));
+  orbitToggle.type='checkbox';orbitToggle.id='room-orbit';orbitToggle.checked=!matchMedia('(prefers-reduced-motion: reduce)').matches;orbitLabel.append(orbitToggle,document.createTextNode(' Orbit'));
   orbitToggle.addEventListener('change',()=>{
     controls.autoRotate=orbitToggle.checked;controls.autoRotateSpeed=.6;
     const azimuth=controls.getAzimuthalAngle();
     controls.minAzimuthAngle=orbitToggle.checked?-Infinity:azimuth-Math.PI/2;
     controls.maxAzimuthAngle=orbitToggle.checked?Infinity:azimuth+Math.PI/2;
   });
-  document.querySelector('.hormuz-controls').append(orbitLabel);
+  document.querySelector('.hormuz-controls').append(orbitLabel);orbitToggle.dispatchEvent(new Event('change'));
 """
             # Blue-tint the original native colors; retain native lighting/materials.
             for old, new in (("color:'#2c697b'", "color:'#25669a'"),

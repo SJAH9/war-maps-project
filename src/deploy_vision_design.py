@@ -25,7 +25,7 @@ def generate():
     html=html.replace('<span class="edition">Local edition</span>','')
     html=html.replace('</head>','<link rel="manifest" href="../web/manifest.webmanifest"><script defer src="../web/pwa.js"></script></head>')
     html=html.replace('<link rel="stylesheet" href="study.css?v=4">','<link rel="stylesheet" href="../vision/study.css?v=1"><link rel="stylesheet" href="../vision/theme.css?v=1"><script src="../vision/theme.js?v=1"></script>')
-    html=html.replace('src="study.js?v=8"','src="../vision/study.js?v=1"')
+    html=html.replace('src="study.js?v=8"','src="../vision/study.js?v=3d2"')
     html=html.replace('Local design edition. Saved visual previews are illustrative; open a tool for its loaded dates, source records and controls.','Saved visual previews are illustrative; open a tool for its loaded dates, source records and controls.')
     html=html.replace('<a href="../web/">Original local edition ↗</a>','<button type="button" id="vision-setup">Setup</button>')
     # Both entry URLs render the same homepage; no duplicated manuscript/data tree.
@@ -72,9 +72,13 @@ def generate():
         for page in (ROOT/folder).glob('*.html'):
             text=page.read_text()
             if page.name=='index.html':updates[page]=html.encode();continue
+            if page.stem in ['gas-map','civilian-casualties','life-death','hormuz'] and 'src="map-motion.js' not in text:
+                text=text.replace('<head>','<head><script defer src="map-motion.js?v=2026-12-15"></script>')
             # Add once, retaining queries, anchors and native script ordering.
             if 'data-vision-production' not in text:
                 text=text.replace('</head>','<script src="../vision/theme.js?v=1" data-vision-production></script><link rel="stylesheet" href="../vision/reader.css?v=1"><script type="module" src="../vision/site-reader.js?v=1"></script></head>')
+            if page.stem in ['network-3d','gas-map','civilian-casualties','life-death','hormuz']:
+                text=text.replace('site-reader.js?v=1','site-reader.js?v=3d2')
             updates[page]=text.encode()
     for folder in ['web','outputs/web']:
         path=ROOT/folder/'ui-shell.js';s=path.read_text()
