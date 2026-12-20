@@ -1,0 +1,211 @@
+{
+  "reviewed_through": "2026-12-19",
+  "scope": "Selected public reports of tanker impacts in the Strait of Hormuz and immediate approaches. Includes oil, chemical, LPG and LNG tankers. Partial minimum, not a complete daily series.",
+  "sources": {
+    "imo": {
+      "label": "IMO incident register",
+      "url": "https://www.imo.org/en/mediacentre/hottopics/pages/middle-east-highlighted-incidents.aspx"
+    },
+    "jmic79": {
+      "label": "JMIC 2 Aug, p. 17",
+      "url": "https://www.ukmto.org/-/media/ukmto/products/update-079-jmic-advisory-note-02-august.pdf#page=17"
+    },
+    "july7": {
+      "label": "Reuters reporting via CBS, 7 Jul",
+      "url": "https://www.cbsnews.com/live-updates/iran-us-war-strait-of-hormuz-trump-nato/#post-update-84285211"
+    },
+    "operator14": {
+      "label": "ADNOC L&S, 14 Jul",
+      "url": "https://adnocls.ae/en/news-and-media/press-releases/2026/update-on-following-attacks-on-the-al-bahyah-and-mombasa-b-vessels"
+    },
+    "uae14": {
+      "label": "UAE Defence Ministry via Aletihad, 14 Jul",
+      "url": "https://en.aletihad.ae/amp/news/uae/4678590/uae-ministry-of-defence--two-national-tankers--mombasa--and"
+    },
+    "operator8": {
+      "label": "ADNOC, 8 Aug",
+      "url": "https://adnoc.ae/media-center/adnoc-operational-updates"
+    },
+    "uae8": {
+      "label": "Reuters/AP via Al Jazeera, 8 Aug",
+      "url": "https://www.aljazeera.com/news/2026/8/8/uae-says-iran-targeted-adnoc-tanker-in-hormuz-no-casualties-2"
+    },
+    "mine7": {
+      "label": "AP, 7 Dec",
+      "url": "https://apnews.com/article/beb844aaa3dc06103923d0bf7f5aec91"
+    },
+    "mine13": {
+      "label": "Reuters, 13 Dec",
+      "url": "https://www.investing.com/news/commodities-news/iran-says-five-tankers-hit-naval-mines-in-strait-of-hormuz-5084013"
+    },
+    "mine14": {
+      "label": "Reuters, 14 Dec",
+      "url": "https://theprint.in/world/four-tankers-ablaze-in-strait-of-hormuz-iran-says-blaming-mines/3126140/"
+    },
+    "mine17": {
+      "label": "Reuters, 17 Dec",
+      "url": "https://www.tbsnews.net/worldbiz/middle-east/iran-says-two-tankers-hit-mines-during-oil-transfers-part-new-hormuz-management"
+    },
+    "mine19": {
+      "label": "AFP, 19 Dec",
+      "url": "https://www.newarab.com/news/ships-hormuz-hit-strikes-not-mines-sources-afp-analysis"
+    },
+    "jmic122": {
+      "label": "JMIC advisory, 13 Dec",
+      "url": "https://www.ukmto.org/-/media/ukmto/products/update-122-jmic-advisory-13-dec.pdf#page=2"
+    },
+    "skylight_lloyds": {
+      "label": "Lloyd’s List, 3 Mar",
+      "url": "https://www.lloydslist.com/-/media/lloyds-list/daily-pdf/2026/03-march/dailypdf030326.pdf#page=2"
+    },
+    "skylight_airwars": {
+      "label": "Airwars, 1 Mar incident",
+      "url": "https://airwars.org/incidents/memar260301a-march-1-2026"
+    },
+    "jmic123": {
+      "label": "JMIC advisory, 17 Dec",
+      "url": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_123_final_17-dec-2026.pdf#page=3"
+    }
+  },
+  "missile_hits": [
+    {
+      "date": "2026-03-01",
+      "vessel_key": "IMO 9330020",
+      "location": "5 NM north of Khasab, Oman",
+      "coordinates": null,
+      "sources": [
+        "imo",
+        "skylight_lloyds",
+        "skylight_airwars"
+      ],
+      "evidence": "unconfirmed",
+      "boundary": "IMO confirms the impact. Lloyd’s List reports a missile, while other reporting describes an Iranian drone; weapon type remains unresolved."
+    },
+    {
+      "date": "2026-07-06",
+      "vessel_key": "IMO 9397339",
+      "location": "8 NM east of Limah, Oman",
+      "coordinates": null,
+      "sources": [
+        "imo",
+        "july7"
+      ],
+      "boundary": "IMO event date; news dated 7 July describes overnight impact and reports Iranian missile attribution. UKMTO describes projectile. Impact registered by IMO; missile mechanism reported but not independently established.",
+      "evidence": "unconfirmed"
+    },
+    {
+      "date": "2026-07-06",
+      "vessel_key": "IMO 9524970",
+      "location": "16 NM east of Khor Fakkan, UAE",
+      "coordinates": null,
+      "sources": [
+        "imo",
+        "july7"
+      ],
+      "boundary": "IMO event date and location; Reuters reports Iranian missile attribution on 7 July. Other reports give different distances; no exact strike coordinate verified. Impact registered by IMO; missile mechanism reported but not independently established.",
+      "evidence": "unconfirmed"
+    },
+    {
+      "date": "2026-07-14",
+      "vessel_key": "IMO 9937799",
+      "location": "13 NM southeast of Limah, Oman",
+      "coordinates": null,
+      "sources": [
+        "imo",
+        "jmic79",
+        "operator14",
+        "uae14"
+      ],
+      "boundary": "IMO/operator local date 14 July; JMIC lists 13 July and suspected missile. UAE Defence Ministry attributes impact to Iranian cruise missiles. No exact impact position verified.",
+      "evidence": "confirmed"
+    },
+    {
+      "date": "2026-07-14",
+      "vessel_key": "IMO 9739501",
+      "location": "13 NM southeast of Limah, Oman",
+      "coordinates": null,
+      "sources": [
+        "imo",
+        "jmic79",
+        "operator14",
+        "uae14"
+      ],
+      "boundary": "Same date convention as other 14 July tanker; two distinct vessels, not number of projectiles.",
+      "evidence": "confirmed"
+    },
+    {
+      "date": "2026-08-08",
+      "vessel_key": "ADNOC-2026-08-08",
+      "location": "Strait of Hormuz",
+      "coordinates": null,
+      "sources": [
+        "operator8",
+        "uae8"
+      ],
+      "boundary": "Operator confirms missile targeting; UAE says tanker hit by Iranian missile. Identity and precise impact position withheld.",
+      "evidence": "confirmed"
+    }
+  ],
+  "verified_mine_hits": [],
+  "mine_claims": [
+    {
+      "date": "2026-12-07",
+      "count": 3,
+      "location": "Strait of Hormuz",
+      "sources": [
+        "mine7"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "count": 5,
+      "location": "Strait of Hormuz",
+      "sources": [
+        "mine13",
+        "jmic122"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "count": 4,
+      "location": "Eastern Strait of Hormuz",
+      "sources": [
+        "mine14"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "count": 2,
+      "location": "Eastern Strait of Hormuz",
+      "sources": [
+        "mine17"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "count": 2,
+      "location": "Strait of Hormuz",
+      "sources": [
+        "mine19"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "count": 2,
+      "location": "Strait of Hormuz and approaches",
+      "sources": [
+        "jmic123"
+      ]
+    }
+  ],
+  "mine_review_sources": [
+    "jmic122",
+    "mine19",
+    "jmic123"
+  ],
+  "notes": "Mine claim rows are selected statement dates and may overlap previous claims or unidentified projectile reports. They are not additive. No confirmed collision with a naval mine was identified in the reviewed sources. Limpet charges attached to hulls, identified drone-only hits, near misses, seizures and unknown projectile types without a specific missile claim are excluded. No exact strike coordinates verified for the included missile records; no heatmap. Dates use IMO incident dates where available; operator and press dates may differ across midnight.",
+  "evidence_definition": {
+    "confirmed": "Tanker impact corroborated by operator or maritime register and Iranian missile attribution stated by named authority. Confirmation is report-level, not independent forensic proof.",
+    "unconfirmed": "Missile attribution or weapon type unresolved, or mine impact asserted but not corroborated. Claim dates are not necessarily incident dates."
+  }
+}

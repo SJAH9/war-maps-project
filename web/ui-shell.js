@@ -14,7 +14,7 @@ const specs={
  'life-death.html':['Living conditions','Start with the world comparison. Select a country; Configure switches measures, source years and playback.','.mortality-workspace','.mortality-controls'],
  'gas-map.html':['Fuel prices','Compare the loaded gasoline and diesel observations. Select a tower for its price, unit and source date.','.gas-workspace','.gas-controls,.gas-tax-legend,#gas-refresh-note'],
  'satellites.html':['Satellite distance','Drag the globe to rotate. Use the timeline to compare two retrospective modelled orbits; this is not live telemetry.','.orbit-layout',''],
- 'hormuz.html':['Hormuz shipping','Explore the saved AIS-visible ship field. Select a vessel; Configure changes the filter. Coverage and freshness are shown below.','.hormuz-workspace','.hormuz-controls'],
+ 'hormuz.html':['Hormuz damage','Daily damage and losses.','.hormuz-dashboard','.hormuz-controls'],
  'industrial-traces.html':['Industrial Traces','Choose PM1, PM2.5, PM10, CO or CO₂. Drag the native globe; open its earth menu for dates, units and source details.','#environment-frame',''],
  'fire-map.html':['Fire Map','Explore native satellite fire detections. Open the earth menu to inspect detection times and sources.','#environment-frame',''],
  'newsmedia.html':['NewsMedia','Press START in NewsBoob, then choose a broadcaster. Native scan, sound and fullscreen controls stay with the player.','.newsmedia-player',''],

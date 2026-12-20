@@ -1,33 +1,25 @@
-# Hormuz shipping view
+# Hormuz ship damage
 
-`outputs/web/hormuz.html` uses the Living Conditions Three.js scene grammar: floating flat geographic map, perspective camera, drag-to-orbit and scroll-to-zoom controls, hemisphere/directional lighting, solid pre-dawn star field and gold IVM lattice. Natural Earth 1:10m country polygons are clipped to 52–61°E, 22–30°N by `python3 -m src.generate_hormuz_geometry`. Land is raised visually; marker sizes are not vessel dimensions. A static isometric canvas remains the fallback if WebGL or its libraries cannot start. Reset 3D view restores the initial camera. Data changes do not reset the reader's camera.
+The Hormuz reader presents dated damage and loss records for the Persian Gulf, Strait of Hormuz and Gulf of Oman. The historical public data are anonymous in the interface. Live vessel selection, AIS tracks and crossing totals have been retired from this view.
 
-The browser requests public hormuz.now endpoints: compact snapshot every 20 seconds, status and daily series every five minutes, counting-gate GeoJSON on load, and a selected vessel's sampled track on selection. Requests stop refreshing while the tab is hidden. There is no paid API dependency or server-side archive.
+## Evidence and coverage
 
-Snapshots supply report age rather than original report timestamps. Their estimated time is explicitly approximate. Selected-vessel detail may supply `posAt`, displayed as a provider timestamp. Tracks connect observed samples without extrapolating ship movement. These are AIS-reported coordinates, not independently established exact locations. The counting gate is the provider's gate, not an inferred legal boundary. Cached positions remain visibly dated after refresh failure.
+The 20 December 2026 audit reconciles the IMO highlighted incidents register with UKMTO, JMIC, Indian Navy IFC-IOR and navigational warnings. The IMO source through 17 December had 170 visible rows, 165 explicitly documented damage records and three explicit sinking outcomes. Additional independent reports establish 176 dated ship damage records, seven confirmed sinkings and 28 seafarer fatalities as documented minima. The same vessel can appear on distinct damage dates. The current week includes eight documented damage records through 17 December. Sinking outcomes use the originating incident date.
 
-Daily AIS crossing totals and IMF PortWatch figures are separate series. Daily resolution does not guarantee daily publication. Partial latest days and coverage gaps should not be interpreted as complete traffic. Source attribution and limitations appear beside the view. Natural Earth geometry is public domain; hormuz.now data is CC BY 4.0; IMF-derived series retains IMF provenance.
+UKMTO independently reported 173 damage reports, 210 maritime events and 131 combined injuries and fatalities through 16 December. From 17 August, it reported six total losses and 39 vessels requiring assistance. These aggregate categories overlap and differ from the reconciled records. One disabled and later repaired vessel is separately documented. Further cargo-loss totals and weapon-specific absence remain unquantified; unknown values are omitted from the dashboard and explained under Sources and coverage. Unconfirmed missile and mine reports and an additional unconfirmed sinking can be included or hidden by the reader. Mine claims use statement dates. No strike-density overlay is produced without adequate verified impact coordinates.
 
-Build: `python3 -m src.generate_web_atlas`. Entry card is on the War Maps landing page. Existing maps and their data are unchanged.
+Sources and dated reconciliations are stored in `data/curated/hormuz_damage_daily.json` and `data/curated/hormuz_tanker_incidents.json`. The January–December figures are reported minima. Day gaps indicate missing damage records, not certified absence or safety. The 90-day pattern derives from recorded all-cause damage. The reader opens with three headline figures, a weekly calendar and selectable monthly calendars on small screens; additional tables and evidence are expandable.
 
-## Land elevations
+## US administration position
 
-Mapzen Terrain Tiles on AWS supplies regional DEM data, sampled from zoom-7 Terrarium tiles to a 0.05° grid. `python3 -m src.generate_hormuz_terrain` records tile URLs, hashes, retrieval time, and actual heights in metres. Terrarium decoding follows the provider's documented RGB formula. Land triangles are subdivided and bilinearly sampled from this grid; the detailed Natural Earth coastline remains the geographic clipping boundary. Negative elevations are clamped to the sea-level reference for this land-only display. No bathymetry is displayed. Heights are exaggerated 20× relative to the regional latitude-distance scale, prominently labelled and switchable; elevations are not live measurements or navigational data.
+The [White House, 28 August](https://www.whitehouse.gov/releases/2026/08/president-trump-was-right-america-controls-the-strait-of-hormuz/) described the strait as open. [CENTCOM's 13 July notice](https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4542098/us-forces-to-resume-naval-blockade-against-iran/) defines the blockade for traffic entering or leaving Iranian ports and coastal areas. US State Department remarks on 9 December reaffirmed this position. [JMIC update 124, 20 December](https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_124_final_20-dec-2026.pdf#page=1) independently reports restricted traffic and severe threat, twelve officially confirmed strikes since 1 December and no newly confirmed attacks in its latest 72-hour reporting period. The status card attributes each perspective and dates the underlying sources. This is a dated review, not real-time transit guidance.
 
-Attribution: Mapzen Terrain Tiles; SRTM and GMTED2010 data courtesy of the U.S. Geological Survey; global ETOPO1 terrain data courtesy of NOAA. [Complete provider attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+## Reference terrain
 
-## Seabed and vessel blocks
+The native Three.js map retains its Natural Earth 1:10m coastline and continuous geographic window including Hormuz, Oman, Yemen and Bab el-Mandeb (40–61° E, 10–30° N). Mapzen Terrain Tiles on AWS supplies signed regional elevation and seabed values on a 0.05° grid; vertical exaggeration is 20× and the translucent sea-level surface exposes seabed relief. The terrain is a reference, not a navigation chart. Orbit, reset, pan and zoom use native controls; reduced-motion preferences are respected. Classic and Ambient War Rooms adapt the same source. No live vessel locations are displayed.
 
-The same signed DEM now supplies seabed depths below the regional sea-level plane; a translucent water surface exposes the relief. Land and seabed share the labelled 20× vertical exaggeration. Bathymetry is a coarse reference, not a current survey or navigational chart. This supersedes the land-only display described above.
+Attribution: Mapzen Terrain Tiles; SRTM and GMTED2010 courtesy of the U.S. Geological Survey; ETOPO1 courtesy of NOAA. [Provider credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 
-Each ship is a constant-size block with its bottom at sea level. Overlapping horizontal marker footprints are assigned successively higher levels in provider-ID order, retaining their reported horizontal coordinates. Stack height encodes visual separation only, not ship altitude or dimensions. Blocks use reported flag-state colours, with a below-map legend of currently visible flag counts. Unknown flags remain grey; flag state is not ownership or crew nationality.
+## Build
 
-## Yemen and Bab el-Mandeb extension
-
-The continuous geographic window is 40–61° E, 10–30° N. It includes Yemen,
-Bab el-Mandeb, the southern Red Sea and Gulf of Aden. Natural Earth 1:10m
-coastlines and zoom-7 Mapzen terrain retain the same 0.05° sampling and 20×
-vertical exaggeration as the Hormuz map. Focus controls move the camera;
-they do not change data resolution. Land and seabed are reference terrain,
-not navigation charts. Vessel positions and daily crossing counts remain
-Hormuz-only. No Bab el-Mandeb live vessel coverage is claimed.
+Run `python3 -m src.generate_hormuz_incidents` to render the curated snapshot into the source reader. The full atlas builder `python3 -m src.generate_web_atlas` generates public output and the Vision presentation. `python3 -m src.generate_hormuz_terrain` regenerates signed elevations only when explicitly updating terrain sources. The 20 December revision preserves the existing terrain bytes.

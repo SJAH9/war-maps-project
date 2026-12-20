@@ -1,0 +1,811 @@
+{
+  "source": "https://www.imo.org/en/mediacentre/hottopics/pages/middle-east-highlighted-incidents.aspx",
+  "retrieved_at": "2026-12-20T14:00:37.239243+00:00",
+  "source_sha256": "3ca6946b1b61babcd11ac772b803d062cc42e0e9ff431eaa862896817195a3f0",
+  "coverage_start": "2026-02-28",
+  "coverage_end": "2026-12-17",
+  "coverage": "IMO highlighted register augmented with separately reconciled UKMTO, JMIC and Indian Navy IFC-IOR regional records. Dated vessel damage records include repeated damage on distinct days; anonymous additional cases are conservative minimums. Coverage incomplete.",
+  "headline_confirmed_incidents": 171,
+  "visible_incident_rows": 170,
+  "rows_without_explicit_damage": 5,
+  "days": [
+    {
+      "date": "2026-03-01",
+      "damaged": 4,
+      "sunk": 0
+    },
+    {
+      "date": "2026-03-03",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-03-04",
+      "damaged": 1,
+      "sunk": 1
+    },
+    {
+      "date": "2026-03-05",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-03-06",
+      "damaged": 1,
+      "sunk": 1
+    },
+    {
+      "date": "2026-03-07",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-03-11",
+      "damaged": 5,
+      "sunk": 0
+    },
+    {
+      "date": "2026-03-12",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-03-16",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-03-19",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-03-28",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-03-30",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-04-01",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-04-07",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-04-18",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-04-19",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-04-22",
+      "damaged": 3,
+      "sunk": 0
+    },
+    {
+      "date": "2026-05-02",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-05-03",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-05-04",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-05-05",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-05-06",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-05-08",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-05-10",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-05-13",
+      "damaged": 1,
+      "sunk": 1
+    },
+    {
+      "date": "2026-05-26",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-05-29",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-06-01",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-06-02",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-06-08",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-06-09",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-06-10",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-06-12",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-06-25",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-06-27",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-07-06",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-07-07",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-07-11",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-07-13",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-07-14",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-07-15",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-07-16",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-07-19",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-07-20",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-07-24",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-07-31",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-08-03",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-08-09",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-08-11",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-08-13",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-08-14",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-08-15",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-08-17",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-08-24",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-08-25",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-08-28",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-08-29",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-08-31",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-09-07",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-09-08",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-09-09",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-09-10",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-09-12",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-09-17",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-09-18",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-09-21",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-09-23",
+      "damaged": 1,
+      "sunk": 1
+    },
+    {
+      "date": "2026-09-28",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-09-29",
+      "damaged": 3,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-01",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-02",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-03",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-04",
+      "damaged": 3,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-05",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-06",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-07",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-09",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-10",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-11",
+      "damaged": 6,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-13",
+      "damaged": 3,
+      "sunk": 1
+    },
+    {
+      "date": "2026-10-16",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-18",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-19",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-20",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-23",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-28",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-10-29",
+      "damaged": 3,
+      "sunk": 1
+    },
+    {
+      "date": "2026-10-30",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-01",
+      "damaged": 3,
+      "sunk": 1
+    },
+    {
+      "date": "2026-11-03",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-04",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-05",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-07",
+      "damaged": 3,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-10",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-11",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-13",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-15",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-16",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-17",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-18",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-20",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-21",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-22",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-23",
+      "damaged": 3,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-25",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-26",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-27",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-11-28",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-02",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-04",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-05",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-06",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-07",
+      "damaged": 2,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-11",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-13",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-14",
+      "damaged": 4,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-15",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-16",
+      "damaged": 3,
+      "sunk": 0
+    }
+  ],
+  "confirmed_seafarer_fatalities": 28,
+  "ships_sunk_in_list": 7,
+  "repairable_immobilized": 1,
+  "oil_barrels_lost": null,
+  "containers_lost": null,
+  "assistance_context": {
+    "count": 39,
+    "from": "2026-08-17",
+    "through": "2026-12-16",
+    "source": "https://www.ukmto.org/-/media/ukmto/products/20261218-ukmto_vra_overview_u.pdf#page=3",
+    "note": "Required assistance category, not a count of repairable immobilized vessels."
+  },
+  "metric_boundary": "Reported minima; silence does not establish absence. Dates are original damage incident dates, including eventual sinking outcomes. Source aggregates have different scopes and must not be added to reconciled dated records. Cargo quantities and total repairable immobilizations remain unknown; one disabled and subsequently repaired vessel is documented.",
+  "crew_deaths_by_day": {
+    "2026-03-01": 3,
+    "2026-03-06": 4,
+    "2026-03-11": 4,
+    "2026-05-02": 1,
+    "2026-06-09": 3,
+    "2026-07-11": 1,
+    "2026-07-14": 1,
+    "2026-08-15": 1,
+    "2026-08-17": 1,
+    "2026-08-31": 2,
+    "2026-09-09": 2,
+    "2026-09-23": 1,
+    "2026-11-02": 1,
+    "2026-11-04": 1,
+    "2026-11-16": 1,
+    "2026-12-05": 1
+  },
+  "imo_explicit_damage_records": 165,
+  "imo_explicit_sinkings": 3,
+  "imo_confirmed_seafarer_fatalities": 27,
+  "source_audit_date": "2026-12-20",
+  "supplement": [
+    {
+      "date": "2026-03-01",
+      "additional_damaged": 3,
+      "additional_sunk": 0,
+      "additional_crew": 0,
+      "basis": "Three IMO casualty-only entries corroborated as damaged by fire/impact (004, 007, 008).",
+      "source": "https://www.ukmto.org/-/media/ukmto/products/update-017---jmic-advisory-note-17-mar_final.pdf#page=10"
+    },
+    {
+      "date": "2026-03-06",
+      "additional_damaged": 1,
+      "additional_sunk": 1,
+      "additional_crew": 0,
+      "basis": "Tug already listed for casualties only; Indian Navy IFC-IOR records sinking.",
+      "source": "https://ifcior.indiannavy.gov.in/sites/default/files/2026-03/IFC_IOR_WMSU_05%20-11%20MAR%20_26.pdf#page=21"
+    },
+    {
+      "date": "2026-05-13",
+      "additional_damaged": 1,
+      "additional_sunk": 1,
+      "additional_crew": 0,
+      "basis": "Indian cargo dhow omitted from IMO table; Oman authorities report sinking after fire.",
+      "source": "https://ifcior.indiannavy.gov.in/sites/default/files/2026-05/IFC_IOR_WMSU_14%20-%2020_May_26.pdf#page=21"
+    },
+    {
+      "date": "2026-10-11",
+      "additional_damaged": 1,
+      "additional_sunk": 0,
+      "additional_crew": 0,
+      "basis": "IMO casualty-only tanker record corroborated by navigational warning 366/26 and incident reporting as shipboard fire.",
+      "source": "https://www.sealagom.com/navarea/9/message/23615/366-26-northeast-suhar-port-mariners-cautioned/"
+    },
+    {
+      "date": "2026-10-29",
+      "additional_damaged": 1,
+      "additional_sunk": 1,
+      "additional_crew": 0,
+      "basis": "Cargo dhow sinking, separate from two IMO-listed tankers on same date (185-26).",
+      "source": "https://www.ukmto.org/-/media/ukmto/products/20261029-ukmto_warning-185-26-update_001.pdf#page=1"
+    },
+    {
+      "date": "2026-11-01",
+      "additional_damaged": 0,
+      "additional_sunk": 1,
+      "additional_crew": 0,
+      "basis": "191-26 tug already counted for damage; NAVAREA IX confirms sinking.",
+      "source": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_111_05-nov.pdf#page=1"
+    },
+    {
+      "date": "2026-11-01",
+      "additional_damaged": 1,
+      "additional_sunk": 0,
+      "additional_crew": 0,
+      "basis": "193-26 vessel hull puncture near Lima, distinct from the listed tug and tanker in central Arabian Gulf.",
+      "source": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_111_05-nov.pdf#page=1"
+    },
+    {
+      "date": "2026-11-02",
+      "additional_damaged": 0,
+      "additional_sunk": 0,
+      "additional_crew": 1,
+      "basis": "194-26 cargo dhow absent in IMO list; Indian authorities report one fatality, vessel condition unresolved in JMIC.",
+      "source": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_111_05-nov.pdf#page=2"
+    },
+    {
+      "date": "2026-12-15",
+      "additional_damaged": 1,
+      "additional_sunk": 0,
+      "additional_crew": 0,
+      "basis": "253-26 bow damage at Basra; no corresponding IMO entry on date.",
+      "source": "https://www.ukmto.org/-/media/ukmto/products/20261218-ukmto_vra_overview_u.pdf#page=7"
+    },
+    {
+      "date": "2026-12-16",
+      "additional_damaged": 1,
+      "additional_sunk": 0,
+      "additional_crew": 0,
+      "basis": "248-26 tanker engine room fire east of Ras Al Khafji, distinct from IMO Fujairah vessel.",
+      "source": "https://www.ukmto.org/-/media/ukmto/products/20261218-ukmto_vra_overview_u.pdf#page=7"
+    },
+    {
+      "date": "2026-12-16",
+      "additional_damaged": 1,
+      "additional_sunk": 0,
+      "additional_crew": 0,
+      "basis": "249-26 debris damaged several ships at Fujairah, including one in IMO. Conservative minimum of one additional ship.",
+      "source": "https://www.ukmto.org/-/media/ukmto/products/20261218-ukmto_vra_overview_u.pdf#page=7"
+    }
+  ],
+  "unconfirmed_sinkings": [
+    {
+      "date": "2026-11-02",
+      "count": 1,
+      "source": "https://www.shipuniverse.com/news/indian-seafarer-killed-13-rescued-after-cargo-dhow-struck-off-oman-owner-reports-vessel-sank/",
+      "basis": "Owner-reported sinking; JMIC states vessel status unknown."
+    }
+  ],
+  "ukmto_context": {
+    "source": "https://www.ukmto.org/-/media/ukmto/products/20261218-ukmto_vra_overview_u.pdf#page=3",
+    "report_date": "2026-12-18",
+    "from": "2026-02-28",
+    "through": "2026-12-16",
+    "damage_reports": 173,
+    "all_events": 210,
+    "injury_or_fatalities": 131,
+    "near_miss_reports": 16,
+    "outcomes_since": "2026-08-17",
+    "total_loss": 6,
+    "required_assistance": 39,
+    "continued_voyage": 50,
+    "unknown_outcome": 30,
+    "earlier_total_loss": {
+      "count": 10,
+      "report_date": "2026-11-06",
+      "source": "https://www.ukmto.org/-/media/ukmto/products/20261106-ukmto_vra_overview_u.pdf#page=3",
+      "note": "Earlier report uses a different outcome reporting interval; revisions and coverage differ."
+    }
+  },
+  "additional_outcomes": [
+    {
+      "date": "2026-05-04",
+      "immobilized": 1,
+      "missile_unconfirmed": 1,
+      "basis": "Disabled cargo vessel towed to Dubai for repairs, completed in July. Government technical assessment found likely anti-ship missile involvement. Already counted for damage.",
+      "source": "https://news.sbs.co.kr/english/endPagePrintPopup.do?news_id=N1008655469",
+      "related_sources": [
+        "https://world.kbs.co.kr/service/news_view.htm?Seq_Code=201289&lang=e",
+        "https://en.yna.co.kr/view/AEN20260527007153315"
+      ]
+    },
+    {
+      "date": "2026-03-06",
+      "missile_confirmed": 1,
+      "basis": "IFC-IOR identifies two missile impacts on a tug; one vessel counted, already included in the damage and sinking reconciliation.",
+      "source": "https://ifcior.indiannavy.gov.in/sites/default/files/2026-03/IFC_IOR_WMSU_05%20-11%20MAR%20_26.pdf#page=21"
+    }
+  ],
+  "cargo_evidence_review": {
+    "reviewed": "2026-12-20",
+    "findings": [
+      {
+        "metric": "containers_lost",
+        "source": "https://www.seawise.co.uk/casualties/772/gfs-pride",
+        "finding": "The cargo claims specialist reported roughly 2,500 containers aboard an October sinking, but had not established cargo loss or recovery quantities."
+      },
+      {
+        "metric": "oil_barrels_lost",
+        "source": "https://www.tradewindsnews.com/tankers/uae-offers-to-sell-saudi-crude-from-oil-spill-tanker-damaged-in-iranian-attack/2-1-2072087",
+        "finding": "The November sale tender covered 1.87 million barrels remaining aboard a damaged tanker. Original loaded volume and oil lost were not established."
+      },
+      {
+        "metric": "oil_barrels_lost",
+        "source": "https://maritimescrimes.com/2026/10/31/hormuz-oil-spill-tanker/",
+        "finding": "October satellite observations documented slick extent without establishing released oil volume."
+      }
+    ]
+  },
+  "us_status": {
+    "reviewed": "2026-12-20",
+    "position": "Open to non-Iranian port traffic",
+    "white_house_date": "2026-08-28",
+    "white_house": "https://www.whitehouse.gov/releases/2026/08/president-trump-was-right-america-controls-the-strait-of-hormuz/",
+    "policy": "https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4542098/us-forces-to-resume-naval-blockade-against-iran/",
+    "policy_date": "2026-07-13",
+    "recent_us_statement": "https://www.publicnow.com/view/F38B6F7A6F2F4CDAF5ADB5082AE283E0DE832A02",
+    "recent_us_date": "2026-12-09",
+    "independent": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_124_final_20-dec-2026.pdf#page=1",
+    "independent_date": "2026-12-20",
+    "threat": "Severe",
+    "conditions": "Restricted traffic and ongoing security threats. JMIC reported no newly confirmed attacks in its latest 72-hour reporting period; twelve vessel strikes in the Strait since 1 December were confirmed by official sources. Mine-strike claims remain unconfirmed.",
+    "blockade": "US blockade of traffic entering or leaving Iranian ports and coastal areas. US forces say they support other maritime traffic."
+  }
+}

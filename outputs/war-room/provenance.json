@@ -44,10 +44,24 @@
     "views/life-death.html": "24699fe2220142313d6dbba1071a88ae32f5644622d6807588d345bfce4f96c9",
     "adapted-gas-map.js": "f57cbf8c4f2cf44e89b8a2dee37a81f50015f2f0b0128661d2e810ce39ae7ddd",
     "views/gas-map.html": "c5781b4f7b5c7165c7a941823579964eb887b37c4f4a569941fcf98b399ea378",
-    "adapted-hormuz-3d.js": "69c71fccce0840f0b3ab88bf897f24a7ac58b50acc2bea54ac19cec1ac95d4d8",
-    "views/hormuz.html": "475b1b47e6f097018e56b1407caeed22beb92de9a373d05deffb3fd934d9dce0",
-    "views/bab.html": "91ebccdd0886ee0693c4e9361eb5519d743a59e7d226c80060626c715e26e2b9",
+    "adapted-hormuz-3d.js": "b41eb0beb5ff028c707499b14c0a59b414574db8571182c1f18dc2adad1eb4b6",
+    "views/hormuz.html": "e018a97f15ef829a0fd5c588d48135072204af1842c11c1ce23d9332e4bb7c0a",
+    "views/bab.html": "5bc8c2d273799a81ea5a8d4b57d35732d11fd748af772a137fcad0299241646d",
     "news-player.js": "d12343b91035ca43ed4b233330d85aececa1ff6733d097a8c8cfbbc1cf722ca1",
     "views/newsboob.html": "6eeb7e9077d4a65fbc467e69998f93990043a6d35639ab716254be5e7cf46239"
+  },
+  "tanker_incidents_source": {
+    "path": "data/curated/hormuz_tanker_incidents.json",
+    "sha256": "32539231bb886064bfedf1a9f70ba937104717fb571bd09154c9d8b2f41115a9",
+    "scope": "Hormuz reader historical tanker count section"
+  },
+  "damage_daily_source": {
+    "path": "data/curated/hormuz_damage_daily.json",
+    "sha256": "1115ebb7f07b0e9673cfc4926086983fb2e586ec5c4ef810493aece4eb9ad6c9",
+    "scope": "Reconciled anonymous daily damage, calendar and attributed status"
+  },
+  "damage_calendar_script": {
+    "path": "outputs/web/hormuz-calendar.js",
+    "sha256": "c575df482fcdf80bbfc1241a73115a04b4d747b8b12e57fb70e447abacba9d45"
   }
 }

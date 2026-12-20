@@ -22,7 +22,7 @@ window.createHormuz3D=(fallback,onSelect)=>{
   let oldLand,oldGeo,lastShips,lastTrack,lastSelected,shipMeshes=[],theme='';
   let dem=null,terrainEnabled=true;
   const terrainLabel=document.createElement('label'),terrainToggle=document.createElement('input');terrainToggle.type='checkbox';terrainToggle.checked=true;terrainLabel.append(terrainToggle,document.createTextNode(' Land + seabed relief · 20× vertical'));document.querySelector('.hormuz-controls').append(terrainLabel);
-  const key=document.querySelector('.hormuz-key');key.textContent='Ship blocks: reported flag state · stacked height separates overlapping markers, not actual altitude · water surface marks sea level';
+  const key=document.querySelector('.hormuz-key');key.textContent='Land and seabed relief · water surface marks sea level';
   const legend=document.createElement('div');legend.className='ship-nationality-legend';legend.style.cssText='display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 18px;color:#e8e5da;font-size:12px';key.after(legend);
   const flag=s=>/^[A-Z]{2}$/.test(String(s.flag||'').toUpperCase())?String(s.flag).toUpperCase():'Unknown';
   const flagColor=f=>{if(f==='Unknown')return '#b7bcc2';const n=(f.charCodeAt(0)-65)*26+f.charCodeAt(1)-65;return new T.Color().setHSL((n*.61803398875)%1,.67,.58).getStyle();};
@@ -46,7 +46,7 @@ window.createHormuz3D=(fallback,onSelect)=>{
     if(track!==lastTrack){clear(trail);const pts=[];for(let i=1;i<track.length;i++){const a=track[i-1],b=track[i];pts.push(...position(a.lon,a.lat,Y+.4).toArray(),...position(b.lon,b.lat,Y+.4).toArray());}trail.add(segments(pts,'#ffffff',.65));lastTrack=track;}
   }
   const ray=new T.Raycaster(),pointer=new T.Vector2();let down;renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);renderer.domElement.addEventListener('click',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(shipMeshes)[0];if(hit)onSelect(hit.object.userData.ship);});
-  fallback.hidden=true;fallback.style.display='none';fallback.parentElement.insertBefore(renderer.domElement,fallback);renderer.domElement.setAttribute('aria-label','3D Hormuz map. Drag to rotate, scroll to zoom; select vessels using the adjacent list.');renderer.domElement.setAttribute('role','img');
+  fallback.hidden=true;fallback.style.display='none';fallback.parentElement.insertBefore(renderer.domElement,fallback);renderer.domElement.setAttribute('aria-label','3D Hormuz terrain and seabed map. Drag to rotate, scroll to zoom.');renderer.domElement.setAttribute('role','img');
   const resize=()=>{const w=fallback.parentElement.clientWidth,h=innerWidth<750?440:650;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(fallback.parentElement);resize();
   let last=0;function frame(t){requestAnimationFrame(frame);if(document.hidden||t-last<1000/30)return;last=t;const current=dark()?'dark':'light';if(current!==theme){theme=current;scene.background.set(dark()?'#06131a':'#9db0ad');sea.material.color.set(dark()?'#181d16':'#858a6b').multiply(new T.Color(.85,.97,1.25));coast.children.forEach(o=>{if(o.isMesh)o.material.color.set(dark()?'#6d7442':'#b9ad7d');});}controls.update();renderer.render(scene,camera);}requestAnimationFrame(frame);
   const orbitLabel=document.createElement('label'),orbitToggle=document.createElement('input');

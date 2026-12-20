@@ -34,10 +34,12 @@ def generate() -> Path:
     OUTPUT.mkdir(parents=True, exist_ok=True)
     if RAW.exists():
         shutil.copy2(HEALTH_OUTPUT, OUTPUT / "opt-health-dashboard.json")
+    from src.generate_hormuz_incidents import generate as hormuz_incidents
+    hormuz_incidents()
     pages = sorted(path.name for path in SOURCE.glob("*.html"))
     for name in (*pages, "styles.css", "gas-map.css", "gas-map-layers.css", "civilian-casualties.css", "atlas-ui.js", "ui-shell.js", "ui-shell.css", "relationships-model.js", "relationships.css", "environment-maps.js", "environment-maps.css", "environment-map-catalog.json", "human-cost-clock.js", "app.js", "nation.js", "network-model.js", "network.js", "network-3d.js", "graph.js", "life-death.js", "life-death-data.js", "life-expectancy-data.js", "crude-birth-rate-data.js", "population-data.js", "information.js", "gas-map.js", "gas-price-model.js", "gas-price-data.js", "civilian-casualties.js", "civilian-casualty-data.js"):
         shutil.copy2(SOURCE / name, OUTPUT / name)
-    for name in ("map-motion.js", "hormuz.js", "hormuz-3d.js", "hormuz.css", "drone-event-layer.js", "graphml.js"):
+    for name in ("map-motion.js", "hormuz.js", "hormuz-calendar.js", "hormuz-3d.js", "hormuz.css", "drone-event-layer.js", "graphml.js"):
         shutil.copy2(SOURCE / name, OUTPUT / name)
     for name in ('brand.css','human-cost-theme.css','pwa.js','sw.js','manifest.webmanifest'):
         shutil.copy2(SOURCE / name, OUTPUT / name)

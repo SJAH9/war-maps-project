@@ -65,7 +65,7 @@
     },
     {
       "id": "shipping",
-      "label": "Hormuz shipping",
+      "label": "Hormuz ship damage",
       "path": "hormuz.html",
       "group": "The wider world",
       "profile": "tool"
