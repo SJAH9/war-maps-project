@@ -83,8 +83,9 @@ def generate():
     page = ROOT / 'web/hormuz.html'
     from src.hormuz_damage_dashboard import render as render_dashboard, render_daily, START as DASH_START, END as DASH_END
     damage = json.loads((ROOT / 'data/curated/hormuz_damage_daily.json').read_text())
+    extension = json.loads((ROOT / 'data/curated/hormuz_land_ownership.json').read_text())
     text = apply_page(page.read_text(), render(data))
-    text = re.sub(re.escape(DASH_START) + r'.*?' + re.escape(DASH_END), lambda _: render_dashboard(damage, data), text, flags=re.S)
+    text = re.sub(re.escape(DASH_START) + r'.*?' + re.escape(DASH_END), lambda _: render_dashboard(damage, data, extension), text, flags=re.S)
     text = re.sub(r'<section class="hormuz-history" id="hormuz-daily-damage">.*?</section>', lambda _: render_daily(damage), text, flags=re.S)
     page.write_text(text, encoding='utf-8')
 

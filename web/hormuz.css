@@ -161,3 +161,42 @@ body.vision-reader .hormuz-pattern h2 { font: 600 clamp(25px,3vw,38px)/1.15 var(
 .hormuz-status p { font-size:14px; line-height:1.4; margin:8px 0; }
 .hormuz-status small { display:block; font-size:11px; line-height:1.5; color:var(--muted); }
 @media(max-width:600px){.hormuz-status{grid-template-columns:1fr;border-radius:14px}.hormuz-status>div{padding:13px}.hormuz-status-conditions{border-left:0;border-top:1px solid var(--line)}}
+
+/* Dated civilian impacts and sourced ownership shares. */
+.hormuz-land-section, .hormuz-owner-section { margin:32px 0; }
+.hormuz-country-list { display:grid; gap:8px; }
+.hormuz-country { margin:0; }
+.hormuz-country summary { display:list-item; }
+.hormuz-country summary strong { float:right; margin-left:10px; color:var(--ink); font-size:13px; }
+.hormuz-land-list { list-style:none; padding:0; margin:0; }
+.hormuz-land-list li { display:grid; grid-template-columns:95px minmax(0,1fr); gap:12px; padding:10px 0; border-top:1px solid var(--line); }
+.hormuz-land-list time,.hormuz-land-weapon { color:var(--muted); font-size:12px; display:block; }
+.hormuz-land-list li p { margin:4px 0; }
+.hormuz-land-list [data-evidence="unconfirmed"] .hormuz-land-weapon { color:var(--amber); }
+.hormuz-calendar-event.land { color:var(--teal); }
+.hormuz-owner-chart {
+  --owner-color-0:var(--teal); --owner-color-1:var(--accent); --owner-color-2:color-mix(in srgb,var(--accent) 55%,var(--paper));
+  --owner-color-3:var(--muted); --owner-color-4:color-mix(in srgb,var(--teal) 55%,var(--ink));
+  --owner-color-5:color-mix(in srgb,var(--accent) 55%,var(--ink));
+  --owner-color-6:color-mix(in srgb,var(--amber) 55%,var(--ink));
+  --owner-color-7:color-mix(in srgb,var(--teal) 55%,var(--paper));
+  --owner-color-8:var(--amber);
+  --owner-color-9:color-mix(in srgb,var(--amber) 55%,var(--paper));
+  --owner-color-10:var(--strong);
+  display:grid; grid-template-columns:minmax(160px, 270px) minmax(0,440px); justify-content:center; align-items:center; gap:32px;
+  background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:18px;
+}
+.hormuz-owner-chart svg { width:100%; height:auto; display:block; }
+.hormuz-owner-number { fill:var(--ink); font-size:34px; font-weight:750; }
+.hormuz-owner-unit { fill:var(--muted); font-size:10px; }
+.hormuz-owner-legend { list-style:none; padding:0; margin:0; display:grid; gap:6px; }
+.hormuz-owner-legend li { display:grid; grid-template-columns:12px minmax(0,1fr) auto; align-items:center; gap:8px; font-size:13px; line-height:1.25; }
+.hormuz-owner-swatch { width:10px; height:10px; border-radius:50%; border:1px solid var(--line); }
+.hormuz-owner-legend strong { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.hormuz-owner-section > h3 { margin:24px 0 7px; }
+@media(max-width:600px) {
+  .hormuz-owner-chart { grid-template-columns:minmax(0,1fr); gap:12px; padding:14px; border-radius:14px; }
+  .hormuz-owner-chart svg { max-width:190px; margin:auto; }
+  .hormuz-land-list li { grid-template-columns:minmax(0,1fr); gap:3px; }
+  .hormuz-country summary strong { font-size:12px; }
+}

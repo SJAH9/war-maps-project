@@ -40,8 +40,8 @@
     const events = make('div', 'hormuz-calendar-events');
     if (row.damaged) events.append(marker('●', row.damaged, 'Documented ships damaged (minimum)', 'damage'));
     else if (key > today || key > data.coverage_end || key < data.coverage_start) {
-      events.append(marker('?', '', key > today ? 'Future date' : 'Damage coverage unavailable', 'unknown'));
-    } else events.append(marker('–', '', 'No listed damage record', 'no-record'));
+      events.append(marker('?', '', key > today ? 'Future date' : 'Ship damage coverage unavailable', 'unknown'));
+    } else events.append(marker('–', '', 'No listed ship damage record', 'no-record'));
     if (row.sunk) events.append(marker('×', row.sunk, 'Confirmed sinking outcome (incident date)', 'sunk'));
     if (row.sunk_unconfirmed) events.append(marker('×', row.sunk_unconfirmed, 'Unconfirmed sinking outcome', 'claim', true));
     if (row.crew) events.append(marker('✦', row.crew, 'Crew fatalities recorded', 'crew'));
@@ -52,6 +52,9 @@
     if (row.immobilized) events.append(marker('■', row.immobilized, 'Immobilized with repairable damage', 'damage'));
     if (row.oil_barrels) events.append(marker('◉', row.oil_barrels, 'Oil barrels lost', 'damage'));
     if (row.containers) events.append(marker('▤', row.containers, 'Containers lost', 'damage'));
+    if (row.land_strike) events.append(marker('▣', row.land_strike, 'Documented land strike incidents', 'land'));
+    if (row.land_debris) events.append(marker('▧', row.land_debris, 'Documented land debris incidents', 'land'));
+    if (row.land_unconfirmed) events.append(marker('▣', row.land_unconfirmed, 'Unresolved land reports', 'claim', true));
     box.append(events);
     return box;
   }
@@ -79,7 +82,7 @@
     const total = observed.reduce((sum, day) => sum + (days.get(day)?.damaged || 0), 0);
     const summary = make('p', 'hormuz-week-summary');
     if (observed.length) {
-      summary.append(make('strong', '', total), document.createTextNode(' damage records this week · through ' + fmt.format(new Date(observed[observed.length - 1] + 'T00:00:00Z'))));
+      summary.append(make('strong', '', total), document.createTextNode(' ship damage records this week · through ' + fmt.format(new Date(observed[observed.length - 1] + 'T00:00:00Z'))));
     } else {
       summary.textContent = 'Current week is outside the available reporting period.';
     }

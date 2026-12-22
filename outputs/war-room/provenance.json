@@ -15,7 +15,7 @@
     "life-death.js": "371f129127cb459d5dc4d0a2968c095f66bcd948c282a9881fb3350e41e5f826",
     "gas-map.html": "d5a55f899f4754dc3a0c6b6e3d6a288ac1b95ea2511164a24974722feaf569da",
     "gas-map.js": "aa293bb0aa8270bed18442781b057cc6fbc97c8c7d46b1369b0069a904f7658c",
-    "hormuz.html": "8c0c86a53a5b1b750873ad0369b3c559349d780805d86be3729c67fa0f7f1d1b",
+    "hormuz.html": "3e1d9e5b3452e52e5d1368940cf4aaff023ef06a4af9662ac0dee5a078b11275",
     "hormuz-3d.js": "9821fd3310648c8f59214e40552ef70d8daca38221f75fa3cedc190cb623d676",
     "newsmedia-player/newsboob.html": "b12954d955043b2c1f311563ca3532a5729b4ff007b4307a33cc37e51e838b86",
     "newsmedia-player/player.js": "4988bdd3ce74f82f74e65fa2565b7bcfff2cadc0291e8f3b632d9d385468e6f3",
@@ -45,8 +45,8 @@
     "adapted-gas-map.js": "f57cbf8c4f2cf44e89b8a2dee37a81f50015f2f0b0128661d2e810ce39ae7ddd",
     "views/gas-map.html": "c5781b4f7b5c7165c7a941823579964eb887b37c4f4a569941fcf98b399ea378",
     "adapted-hormuz-3d.js": "b41eb0beb5ff028c707499b14c0a59b414574db8571182c1f18dc2adad1eb4b6",
-    "views/hormuz.html": "e018a97f15ef829a0fd5c588d48135072204af1842c11c1ce23d9332e4bb7c0a",
-    "views/bab.html": "5bc8c2d273799a81ea5a8d4b57d35732d11fd748af772a137fcad0299241646d",
+    "views/hormuz.html": "2a7fa81e23084e36cd3ba8579683cfbad18a1595da538a57da1fd52cdb749731",
+    "views/bab.html": "7ca532c846c0dfb95237b3820224083a88add379080710826c9dc625bf7cc706",
     "news-player.js": "d12343b91035ca43ed4b233330d85aececa1ff6733d097a8c8cfbbc1cf722ca1",
     "views/newsboob.html": "6eeb7e9077d4a65fbc467e69998f93990043a6d35639ab716254be5e7cf46239"
   },
@@ -62,6 +62,10 @@
   },
   "damage_calendar_script": {
     "path": "outputs/web/hormuz-calendar.js",
-    "sha256": "c575df482fcdf80bbfc1241a73115a04b4d747b8b12e57fb70e447abacba9d45"
+    "sha256": "4f33f5b71303f34f0a3e8940809fa60bf28e8652a4551c82a03bafffd7e31dd8"
+  },
+  "land_ownership_source": {
+    "path": "data/curated/hormuz_land_ownership.json",
+    "sha256": "1032df234829777b51c15008aab01eefcf74bd73c5eb0bbdc90550f2357a1044"
   }
 }

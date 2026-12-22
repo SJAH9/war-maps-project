@@ -27,18 +27,20 @@ def generate():
         else:soup.head.append(soup.new_tag('meta',attrs={'name':'theme-color','content':'#080f18'}))
         if not soup.find('script',src='pwa.js'):
             script=soup.new_tag('script',src='pwa.js');script['defer']='';soup.head.append(script)
-        if not soup.find('script',src='human-cost-clock.js'):
-            script=soup.new_tag('script',src='human-cost-clock.js');script['defer']='';soup.head.append(script)
         header=soup.select_one('.site-header')
         navigator=soup.select_one('#navigator')
         if navigator:
             classes=list(soup.body.get('class',[]));soup.body['class']=[*classes,'network-3d-page'] if 'network-3d-page' not in classes else classes
-        if header or navigator:
+            for old in soup.select('.human-cost-clock,.human-cost-page-flash,.human-cost-disclosure,script[src="human-cost-clock.js"]'):
+                old.decompose()
+        elif not soup.find('script',src='human-cost-clock.js'):
+            script=soup.new_tag('script',src='human-cost-clock.js');script['defer']='';soup.head.append(script)
+        if header and not navigator:
             clock=BeautifulSoup('''<div class="human-cost-clock" tabindex="0" role="button" aria-label="Open the global human cost memorial" aria-describedby="human-cost-clock-tip"><span class="human-cost-clock-label">GLOBAL HUMAN COST / 2026</span><span class="human-cost-clock-marks" aria-hidden="true"></span><output class="human-cost-clock-count" aria-label="Estimated count since 1 January 2026">0</output><span class="human-cost-clock-tip" id="human-cost-clock-tip" role="tooltip">One mark per elapsed second, at the evenly distributed rate represented by the source estimate of 140,009 deaths across the loaded 2026 observation period. Click this band to open the memorial.</span></div>''','html.parser').div
             existing_clock=soup.select_one('.human-cost-clock')
             if existing_clock:existing_clock.replace_with(clock)
-            else:header.insert_after(clock) if header else navigator.insert_before(clock)
-        if header or navigator:
+            else:header.insert_after(clock)
+        if header and not navigator:
             experience=BeautifulSoup('''<div class="human-cost-page-flash" aria-hidden="true"></div><section class="human-cost-disclosure" hidden role="dialog" aria-modal="true" aria-labelledby="human-cost-disclosure-title"><div class="human-cost-disclosure-panel"><p class="eyebrow">GLOBAL HUMAN COST</p><h2 id="human-cost-disclosure-title" tabindex="-1">That flash was to honor the dead.</h2><p class="human-cost-disclosure-copy">This clock represents an estimated <strong data-human-cost-total>0</strong> people killed thus far this year. Spread evenly over the year, that is roughly one person every <strong><span data-human-cost-rate>250</span> seconds</strong>.</p><p class="human-cost-disclosure-clock-line">The band counts at that rate. Click the band to open this memorial and honor the dead with a moment.</p><p class="human-cost-disclosure-source">Source basis: 140,009 recorded estimates in the loaded January-September candidate releases. The cadence distributes that partial-year source snapshot evenly through 2026; a flash does not report an individually observed death.</p><div class="human-cost-disclosure-actions"><label><input type="checkbox" data-human-cost-disable> Turn off flashes when I open this memorial.</label><button type="button" data-human-cost-dismiss>Dismiss</button></div></div></section>''','html.parser')
             for old in soup.select('.human-cost-page-flash,.human-cost-disclosure'):old.decompose()
             soup.body.append(experience)

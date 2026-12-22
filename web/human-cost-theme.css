@@ -187,10 +187,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .human-cost-disclosure-actions label{display:flex;align-items:center;gap:9px;color:var(--human-dim);font-size:.7rem}
 .human-cost-disclosure-actions button{min-width:110px;padding:8px 15px;border:1px solid var(--human-teal);color:var(--human-teal)}
 body.human-cost-intro-open .human-cost-clock{z-index:2601;box-shadow:0 0 0 2px var(--human-gold),0 0 42px color-mix(in srgb,var(--human-gold) 65%,transparent)}
-.network-3d-page .human-cost-clock{position:fixed;inset:0 290px auto 0;z-index:5}
-.network-3d-page .navigator-hud{top:46px}
-.network-3d-page .navigator-controls{top:122px}
-.network-3d-page .navigator-register{top:30px}
 
 /* The 2026 map opens in the Human Cost feature's event field. */
 .human-cost-map-summary{
@@ -316,9 +312,6 @@ footer{border-top:1px solid var(--line);background:var(--paper);font-size:.66rem
   .human-cost-clock{grid-template-columns:minmax(120px,1fr) auto;gap:8px;padding-inline:9px}
   .human-cost-clock-label{display:none}
   .human-cost-clock-marks{grid-template-columns:repeat(50,1fr)}
-  .network-3d-page .human-cost-clock{right:0}
-  .network-3d-page .navigator-hud{top:44px}
-  .network-3d-page .navigator-controls{top:114px}
   .human-cost-disclosure-actions{align-items:stretch;flex-direction:column}
   .human-cost-disclosure-actions button{width:100%}
   .human-cost-map-summary{right:8px;top:8px;left:8px;display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}

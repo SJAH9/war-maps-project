@@ -23,3 +23,10 @@ Attribution: Mapzen Terrain Tiles; SRTM and GMTED2010 courtesy of the U.S. Geolo
 ## Build
 
 Run `python3 -m src.generate_hormuz_incidents` to render the curated snapshot into the source reader. The full atlas builder `python3 -m src.generate_web_atlas` generates public output and the Vision presentation. `python3 -m src.generate_hormuz_terrain` regenerates signed elevations only when explicitly updating terrain sources. The 20 December revision preserves the existing terrain bytes.
+
+
+## Civilian infrastructure and ship ownership
+
+The December 20 extension uses `data/curated/hormuz_land_ownership.json` for selected dated reports in Iran, Oman and the UAE coastal approaches. Each report records the affected infrastructure category, general area, weapon evidence, confidence and source. The calendar marks documented land impacts and interception debris separately from maritime damage. Unresolved reports, including unknown weapon or impact status, follow the existing evidence filter. These are incident records rather than exhaustive site or attack totals.
+
+Ship ownership is presented anonymously in two independently sourced distributions. The corporate-owner sample uses reported ownership links, including joint ownership, with sources for each. IFC-IOR monthly registered-owner distributions use the published October incident counts and November rounded percentages. Registration domicile, flags and ultimate ownership can differ. These distributions are not estimates of economic loss or comprehensive ownership attribution for all 176 dated damage records.

@@ -16,7 +16,8 @@ def longest_run(values, target):
     return longest
 
 
-def render(data, weapons):
+def render(data, weapons, extension):
+    from src.hormuz_civilian_ownership import render as render_extension
     end = date.fromisoformat(data['coverage_end'])
     start = end - timedelta(days=89)
     daily = {date.fromisoformat(row['date']): row['damaged'] for row in data['days']}
@@ -76,6 +77,9 @@ def render(data, weapons):
                 events[row['date']][field] = events[row['date']].get(field, 0) + row[field]
     for claim in weapons['mine_claims']:
         events[claim['date']]['mine_claimed'] = claim['count']
+    for row in extension['land_incidents']:
+        field = 'land_unconfirmed' if row['evidence'] == 'unconfirmed' else 'land_debris' if row['weapon'] == 'Interception debris' else 'land_strike'
+        events[row['date']][field] = events[row['date']].get(field, 0) + 1
     calendar_data = json.dumps({'coverage_start': data['coverage_start'], 'coverage_end': data['coverage_end'],
                                 'days': [{'date': day, **values} for day, values in sorted(events.items())]},
                                separators=(',', ':')).replace('<', '\\u003c')
@@ -86,7 +90,7 @@ def render(data, weapons):
     <div class="hormuz-status-position"><span class="hormuz-status-label">US administration position</span><strong>{escape(status['position'])}</strong><p>{escape(status['blockade'])}</p><small>Position reviewed 20 Dec 2026 · <a href="{escape(status['white_house'], quote=True)}">White House, 28 Aug</a> · <a href="{escape(status['policy'], quote=True)}">CENTCOM blockade</a> · <a href="{escape(status['recent_us_statement'], quote=True)}">State Department, 9 Dec</a></small></div>
     <div class="hormuz-status-conditions"><span class="hormuz-status-label">Maritime conditions</span><strong>{escape(status['threat'])} threat</strong><p>Traffic remains restricted; vessel strikes and harassment continue.</p><small><a href="{escape(status['independent'], quote=True)}">JMIC, 20 Dec</a> · status does not certify safe transit.</small></div>
   </section>'''
-    legend = ['● Damage', '× Sunk', '✦ Crew lost', '▲ Missile', '◇ Mine claim', '■ Disabled / repaired', '– No record', '? Outside coverage']
+    legend = ['● Ship damage', '× Sunk', '✦ Crew lost', '▲ Missile', '◇ Mine claim', '■ Disabled / repaired', '▣ Land strike', '▧ Land debris', '– No ship record', '? Outside ship coverage']
     if any(values.get('mine_confirmed') for values in events.values()):
         legend.insert(4, '◆ Mine')
     if data['oil_barrels_lost'] is not None:
@@ -95,18 +99,19 @@ def render(data, weapons):
         legend.append('▤ Containers lost')
     legend_html = ''.join(f'<span>{escape(label)}</span>' for label in legend)
     return f'''{START}
-<section class="hormuz-dashboard" aria-label="Hormuz damage statistics" id="hormuz-dashboard">
-  <h1>Hormuz · Ship damage</h1>
-  <p class="hormuz-intro">Persian Gulf, Strait of Hormuz and Gulf of Oman · Records through {end:%d %b %Y}</p>
+<section class="hormuz-dashboard" aria-label="Strait of Hormuz drone and missile strikes and maritime damage" id="hormuz-dashboard">
+  <h1>The Strait of Hormuz • Drone and Missile Strikes</h1>
+  <p class="hormuz-intro">Maritime damage of all recorded causes · Persian Gulf, Strait of Hormuz and Gulf of Oman · Ship records through {end:%d %b %Y}</p>
   <div class="hormuz-metric-grid hormuz-overview" aria-label="Documented damage and losses">{overview}</div>
   {status_box}
   <section class="hormuz-calendar-section" aria-labelledby="hormuz-calendar-title">
     <div class="hormuz-section-heading"><h2 id="hormuz-calendar-title">Damage calendar</h2><label><input type="checkbox" id="hormuz-include-unconfirmed" checked> Include unconfirmed</label></div>
     <div class="hormuz-calendar-legend" aria-label="Calendar symbols">{legend_html}</div>
-    <p class="hormuz-coverage-caption">Dashed amber = unconfirmed · Gaps in reporting do not establish safe passage.</p>
+    <p class="hormuz-coverage-caption">Dashed amber = unresolved reports · Land symbols show selected incident dates · Gaps in ship reporting do not establish safe passage.</p>
     <div id="hormuz-calendar" aria-label="Current week and three calendar months"></div>
     <script id="hormuz-calendar-data" type="application/json">{calendar_data}</script>
   </section>
+  {render_extension(extension)}
   <section class="hormuz-pattern" aria-labelledby="hormuz-pattern-title">
     <h2 id="hormuz-pattern-title">90-day pattern</h2>
     <p class="hormuz-coverage-caption">{start:%d %b} – {end:%d %b %Y} · All recorded causes.</p>

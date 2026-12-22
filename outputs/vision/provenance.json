@@ -16,7 +16,7 @@
     "theme.js": "b740e2e48dda89b1db2b7806d0db004901ae5fbcb50411b2e7f49fe5e0431ccd",
     "theme.css": "3f6737f23cedb7d4e91e49fe76a257ba8f1cbb338a5be8b50beb57790d3bd6ba",
     "site-reader.js": "ed407e2a0ac4e1545760723dd1ec2a659960fdd0eff90f88b8789e2921470ca5",
-    "routes.json": "46a4b855fa84444976455eeaf02126c74f5df7735f14aad35ca29d0936201e47"
+    "routes.json": "b9f3ddfe94c23733ab2f8ca00ec40bbb75686842e927f10692715569e3f9c80c"
   },
   "boundary": "Presentation adapts native reader nodes. Dataset bytes, calculations, SVG geometry and external provider attribution are retained. Classic and Ambient retain their own playback interfaces."
 }

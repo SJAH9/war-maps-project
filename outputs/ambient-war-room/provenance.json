@@ -15,7 +15,7 @@
     "life-death.js": "d100c88b9b3b05084a7c83d57567d763f6a4cae8b8eefa2a4736455fe4fc0cf7",
     "gas-map.html": "9287b9481e064f3a6f4a396b99dc6603300c8aae0c8341d28a9dff3ef92b1f42",
     "gas-map.js": "bc433fccc7bca05c834c3db87f8e78804a2b8323079a42f8e2ae29b2faa6c3b5",
-    "hormuz.html": "355db9d4b808cd5303c3ae5e2e23368ad21e8d562e4d6a7af0cf133ff851bc67",
+    "hormuz.html": "3e1d9e5b3452e52e5d1368940cf4aaff023ef06a4af9662ac0dee5a078b11275",
     "hormuz-3d.js": "4977f07f2373055ec8b69d9f18fd22d4b68b6f967dc8451220dff50dff27ec68",
     "newsmedia-player/player.js": "4988bdd3ce74f82f74e65fa2565b7bcfff2cadc0291e8f3b632d9d385468e6f3",
     "newsmedia-player/hls.min.js": "484054e8cd03d3f6d1781fb7f402bdc318d8a4c527f933a95c624e27cc9a9470"
@@ -52,8 +52,8 @@
     "adapted-gas-map.js": "f57cbf8c4f2cf44e89b8a2dee37a81f50015f2f0b0128661d2e810ce39ae7ddd",
     "views/gas-map.html": "e35e652e64ccf9a50d4121b040dbfad84dc29e66cdbfad47fc5e11ccf06b14b6",
     "adapted-hormuz-3d.js": "19925c0fefcfba7de5dbef01299534f4f7842979274522cb07184a84cd3bc528",
-    "views/hormuz.html": "408410bce3c967c8102b67b9de9826310e4b3bc2b9a043f69b54771d0f68ffdc",
-    "views/bab.html": "5dd34ea98874b6b268da35f16d995d3ab1c6678eb359a3b4e492fa42eb62ce21",
+    "views/hormuz.html": "47b16fae327a465ce5e0b757e6e1a15fdee635ee752a5bf2637141fdff70fb4a",
+    "views/bab.html": "3ef1e3fa4350bc1aec987dbfbd96c3ac06e5479f5ecd7077e34e1a89b302345b",
     "ambient-catalog.js": "ac3f1409088977caf530332009ef52f274a95c24d6ad2df731916bd02ee0fe87",
     "views/environment.html": "d29988e3e7b3d39e3520bc943e1937d288166f7201d4f4dd3336b8fd7dca1a05"
   },
@@ -69,6 +69,10 @@
   },
   "damage_calendar_script": {
     "path": "outputs/web/hormuz-calendar.js",
-    "sha256": "c575df482fcdf80bbfc1241a73115a04b4d747b8b12e57fb70e447abacba9d45"
+    "sha256": "4f33f5b71303f34f0a3e8940809fa60bf28e8652a4551c82a03bafffd7e31dd8"
+  },
+  "land_ownership_source": {
+    "path": "data/curated/hormuz_land_ownership.json",
+    "sha256": "1032df234829777b51c15008aab01eefcf74bd73c5eb0bbdc90550f2357a1044"
   }
 }

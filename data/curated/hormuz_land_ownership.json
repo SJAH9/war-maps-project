@@ -1,0 +1,305 @@
+{
+  "reviewed_through": "2026-12-20",
+  "countries": [
+    "Iran",
+    "Oman",
+    "United Arab Emirates"
+  ],
+  "land_incidents": [
+    {
+      "date": "2026-02-28",
+      "country": "Iran",
+      "area": "Minab",
+      "category": "School",
+      "weapon": "Missile",
+      "evidence": "confirmed",
+      "note": "Primary school destroyed. UN fact-finding mission found reasonable grounds for a US missile strike.",
+      "source": "https://digitallibrary.un.org/record/4132476/files/A_HRC_63_61-EN.pdf#page=14"
+    },
+    {
+      "date": "2026-02-28",
+      "country": "Iran",
+      "area": "Lamerd",
+      "category": "Sports centre and neighbourhood",
+      "weapon": "Missile",
+      "evidence": "confirmed",
+      "note": "Missile fragmentation affected a sports centre and surrounding residential area, documented by the UN mission.",
+      "source": "https://digitallibrary.un.org/record/4132476/files/A_HRC_63_61-EN.pdf#page=14"
+    },
+    {
+      "date": "2026-02-28",
+      "country": "United Arab Emirates",
+      "area": "Dubai",
+      "category": "Civil aviation",
+      "weapon": "Drone",
+      "evidence": "confirmed",
+      "note": "Airport authority reported damage to a terminal concourse in an apparent drone attack.",
+      "source": "https://www.hrw.org/news/2026/03/17/iran-unlawful-strikes-across-gulf-endanger-civilians"
+    },
+    {
+      "date": "2026-02-28",
+      "country": "United Arab Emirates",
+      "area": "Abu Dhabi",
+      "category": "Civil aviation",
+      "weapon": "Drone",
+      "evidence": "confirmed",
+      "note": "Airport authority reported a drone strike that killed a security guard and injured others.",
+      "source": "https://www.hrw.org/news/2026/03/17/iran-unlawful-strikes-across-gulf-endanger-civilians"
+    },
+    {
+      "date": "2026-02-28",
+      "country": "United Arab Emirates",
+      "area": "Dubai",
+      "category": "Hotel",
+      "weapon": "Missile or drone",
+      "evidence": "unconfirmed",
+      "note": "A hotel sustained damage during an attack investigated by Human Rights Watch.",
+      "source": "https://www.hrw.org/news/2026/03/17/iran-unlawful-strikes-across-gulf-endanger-civilians"
+    },
+    {
+      "date": "2026-03-01",
+      "country": "Oman",
+      "area": "Duqm",
+      "category": "Port accommodation",
+      "weapon": "Drone",
+      "evidence": "confirmed",
+      "note": "Worker housing at the port struck; one worker injured.",
+      "source": "https://timesofoman.com/article/168892-drone-strike-at-duqm-port-injures-worker"
+    },
+    {
+      "date": "2026-03-03",
+      "country": "Oman",
+      "area": "Duqm",
+      "category": "Fuel storage",
+      "weapon": "Drone",
+      "evidence": "confirmed",
+      "note": "Drones struck a fuel storage tank at the port.",
+      "source": "https://qna.org.qa/en/news/news-details?date=3%2F03%2F2026&id=multiple-drones-strike-fuel-tank-at-duqm-port-in-oman"
+    },
+    {
+      "date": "2026-03-03",
+      "country": "United Arab Emirates",
+      "area": "Dubai",
+      "category": "Diplomatic premises",
+      "weapon": "Drone",
+      "evidence": "confirmed",
+      "note": "Verified footage showed a fire following a drone impact at a consulate.",
+      "source": "https://www.hrw.org/news/2026/03/17/iran-unlawful-strikes-across-gulf-endanger-civilians"
+    },
+    {
+      "date": "2026-03-07",
+      "country": "Iran",
+      "area": "Tehran region",
+      "category": "Energy storage",
+      "weapon": "Weapon unverified",
+      "evidence": "unconfirmed",
+      "note": "Four oil storage sites hit by airstrikes; specific delivery weapon unresolved.",
+      "source": "https://www.hrw.org/news/2026/04/14/iran-israels-oil-depot-strikes-endanger-environment-health"
+    },
+    {
+      "date": "2026-03-07",
+      "country": "Iran",
+      "area": "Qeshm",
+      "category": "Water supply",
+      "weapon": "Weapon unverified",
+      "evidence": "unconfirmed",
+      "note": "Desalination facility damage alleged by Iranian authorities.",
+      "source": "https://www.iiss.org/globalassets/media-library---content--migration/files/publications---free-files/strategic-dossier/md-dossier-2026/iiss_the-gulf-at-war_chapter-five_30102026.pdf#page=5"
+    },
+    {
+      "date": "2026-03-07",
+      "country": "United Arab Emirates",
+      "area": "Dubai",
+      "category": "Residential tower",
+      "weapon": "Interception debris",
+      "evidence": "confirmed",
+      "note": "Debris following interception damaged a residential tower.",
+      "source": "https://gulfnews.com/amp/story/uae%2Fgovernment%2Firan-conflict-debris-from-air-interception-hits-dubai-marina-tower-1.500466973"
+    },
+    {
+      "date": "2026-03-11",
+      "country": "Oman",
+      "area": "Salalah",
+      "category": "Fuel storage",
+      "weapon": "Drone",
+      "evidence": "confirmed",
+      "note": "Fuel tanks struck and port operations suspended.",
+      "source": "https://timesofoman.com/article/169364-oman-drones-strike-fuel-tanks-at-salalah-port"
+    },
+    {
+      "date": "2026-03-13",
+      "country": "United Arab Emirates",
+      "area": "Dubai",
+      "category": "Office and residential towers",
+      "weapon": "Drone",
+      "evidence": "confirmed",
+      "note": "Three buildings in the financial district sustained damage, reported in the UAE submission to the UN.",
+      "source": "https://static.un.org/en/ga/sixth/81/protection_of_diplomats/uae_e.pdf#page=3"
+    },
+    {
+      "date": "2026-03-16",
+      "country": "United Arab Emirates",
+      "area": "Dubai",
+      "category": "Civil aviation",
+      "weapon": "Drone",
+      "evidence": "confirmed",
+      "note": "Drone strike near the airport sparked a fire and disrupted flight operations.",
+      "source": "https://www.aljazeera.com/amp/news/2026/3/16/drone-strike-disrupts-dubai-flights-as-iran-continues-gulf-attacks"
+    },
+    {
+      "date": "2026-03-18",
+      "country": "Iran",
+      "area": "Asaluyeh",
+      "category": "Energy infrastructure",
+      "weapon": "Weapon unverified",
+      "evidence": "unconfirmed",
+      "note": "Gas infrastructure was struck; weapon type unresolved in reviewed evidence.",
+      "source": "https://www.hrw.org/news/2026/04/22/israel-iran-unlawful-march-attacks-on-energy-infrastructure"
+    },
+    {
+      "date": "2026-03-28",
+      "country": "Oman",
+      "area": "Salalah",
+      "category": "Port facilities",
+      "weapon": "Drone",
+      "evidence": "confirmed",
+      "note": "Drone attack damaged port infrastructure and injured a worker.",
+      "source": "https://cdn-2.timesofoman.com/article/169963-drone-attack-targets-port-of-salalah-expat-worker-injured"
+    },
+    {
+      "date": "2026-04-02",
+      "country": "Iran",
+      "area": "Karaj",
+      "category": "Bridge",
+      "weapon": "Missile reported",
+      "evidence": "unconfirmed",
+      "note": "Bridge under construction hit. US officials acknowledged the attack; weapon type is reported by HRANA.",
+      "source": "https://www.en-hrana.org/day-34-of-u-s-and-israeli-attacks-on-iran-from-the-strike-on-bridge-b-1-to-the-pasteur-institute/"
+    },
+    {
+      "date": "2026-04-06",
+      "country": "United Arab Emirates",
+      "area": "Fujairah",
+      "category": "Oil infrastructure",
+      "weapon": "Missile or drone",
+      "evidence": "confirmed",
+      "note": "Energy infrastructure damage documented in Reuters satellite imagery investigation.",
+      "source": "https://www.tbsnews.net/worldbiz/middle-east/irans-precision-strikes-picked-apart-gulf-infrastructure-blunting-us-war-plans"
+    },
+    {
+      "date": "2026-05-04",
+      "country": "United Arab Emirates",
+      "area": "Fujairah",
+      "category": "Oil infrastructure",
+      "weapon": "Missile or drone",
+      "evidence": "confirmed",
+      "note": "Fire at an oil facility during a missile and drone attack, reported by the UN.",
+      "source": "https://www.un.org/sg/en/content/highlight/2026-05-05.html"
+    },
+    {
+      "date": "2026-05-17",
+      "country": "United Arab Emirates",
+      "area": "Abu Dhabi emirate",
+      "category": "Civil power generation",
+      "weapon": "Drone",
+      "evidence": "confirmed",
+      "note": "IAEA reported a fire at a generator serving the nuclear power plant.",
+      "source": "https://webtv.un.org/en/asset/k15/k159gw0tce"
+    },
+    {
+      "date": "2026-12-13",
+      "country": "Iran",
+      "area": "Hengam Island",
+      "category": "Telecommunications tower",
+      "weapon": "Weapon and hit unverified",
+      "evidence": "unconfirmed",
+      "note": "Iranian authorities reported an unsuccessful airstrike; impact damage and civilian use remain unverified.",
+      "source": "https://apnews.com/article/503f63be3b61d5ce0845a099ab278d81"
+    }
+  ],
+  "ownership_examples": [
+    {
+      "country": "Greece",
+      "count": 1,
+      "note": "Beneficial owner of an attacked tanker.",
+      "source": "https://www.lloydslist.com/LL1156613/Data-shows-attacks-on-ships-in-the-Middle-East-do-not-follow-a-pattern-but-aim-to-disrupt-commercial-shipping"
+    },
+    {
+      "country": "United States",
+      "count": 1,
+      "note": "Beneficial owner of a second attacked tanker.",
+      "source": "https://www.lloydslist.com/LL1156613/Data-shows-attacks-on-ships-in-the-Middle-East-do-not-follow-a-pattern-but-aim-to-disrupt-commercial-shipping"
+    },
+    {
+      "country": "Greece",
+      "count": 1,
+      "note": "Owner of an attacked bulk carrier.",
+      "source": "https://www.rivieramm.com/news-content-hub/escalating-attacks-on-commercial-vessels-leave-three-seafarers-missing-88091"
+    },
+    {
+      "country": "Japan",
+      "count": 1,
+      "note": "Owner of an attacked container vessel.",
+      "source": "https://www.rivieramm.com/news-content-hub/escalating-attacks-on-commercial-vessels-leave-three-seafarers-missing-88091"
+    },
+    {
+      "country": "Thailand",
+      "count": 1,
+      "note": "Owner of an attacked bulk carrier.",
+      "source": "https://www.thaipbs.th/verify/en/content/10094"
+    },
+    {
+      "country": "Kuwait",
+      "count": 1,
+      "note": "State-owned company identified as owner of a damaged chemical tanker.",
+      "source": "https://www.rivieramm.com/news-content-hub/vessel-on-fire-and-abandoned-as-tanker-attacks-continue-off-oman-89430"
+    },
+    {
+      "country": "Qatar",
+      "count": 1,
+      "note": "Documented joint owner of a damaged LNG carrier.",
+      "source": "https://apnews.com/article/eb82c77adf0e1bda46ce251a1779ed60"
+    }
+  ],
+  "registered_owner": [
+    {
+      "period": "October 2026",
+      "unit": "records",
+      "total": 37,
+      "scope": "37 hybrid maritime security incidents in the IFC-IOR monthly reporting region, including 36 vessels struck. The source includes incidents outside the Strait.",
+      "source": "https://ifcior.indiannavy.gov.in/sites/default/files/2026-11/MMSU%20OCT%2026.pdf#page=16",
+      "values": {
+        "Unknown": 10,
+        "Marshall Islands": 6,
+        "Liberia": 5,
+        "Panama": 4,
+        "China": 4,
+        "Singapore": 2,
+        "Kuwait": 2,
+        "United Arab Emirates": 1,
+        "Netherlands": 1,
+        "India": 1,
+        "Antigua and Barbuda": 1
+      }
+    },
+    {
+      "period": "November 2026",
+      "unit": "percent",
+      "total": 100,
+      "scope": "33 hybrid maritime security incidents in the IFC-IOR monthly reporting region, including 32 vessels hit. Published rounded ownership shares; some incidents occurred outside the Strait.",
+      "source": "https://ifcior.indiannavy.gov.in/sites/default/files/2026-12/MMSU%20Nov%2026_0.pdf#page=16",
+      "values": {
+        "Liberia": 28,
+        "China": 21,
+        "Marshall Islands": 21,
+        "Kuwait": 6,
+        "Saudi Arabia": 6,
+        "Unknown": 6,
+        "Panama": 3,
+        "United Arab Emirates": 3,
+        "Belize": 3,
+        "Singapore": 3
+      }
+    }
+  ]
+}
