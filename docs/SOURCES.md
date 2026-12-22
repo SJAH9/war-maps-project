@@ -66,7 +66,7 @@ Implementation reference: Graphology standard library, <https://graphology.githu
 
 ## Public satellite geometry
 
-The optional satellite layer uses a frozen 2026-11-19 subset of CelesTrak's active public general-perturbations catalog containing 52 ICEYE objects and COSMOS 2612. The browser propagates the selected orbital elements to one shared reference instant to draw approximate ground tracks and snapshot positions. The layer is a cartographic reference, not a live operational feed, pass alert, or claim about tasking.
+The optional satellite layer uses a frozen 2026-12-22 subset of CelesTrak's active public general-perturbations catalog containing 58 ICEYE objects and COSMOS 2612. The browser propagates the selected orbital elements to one shared reference instant to draw approximate ground tracks and snapshot positions. The layer is a cartographic reference, not a live operational feed, pass alert, or claim about tasking.
 
 The initial relationship is supported by ICEYE's statement that it expanded the Ukrainian Ministry of Defence's access to the ICEYE SAR satellite constellation. That is a constellation-level relationship. It does not establish that every publicly catalogued ICEYE spacecraft supplied imagery to a particular operation. The generated atlas preserves that boundary in `individual_asset_boundary` and keeps the orbit records free of conflict identifiers.
 

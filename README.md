@@ -167,7 +167,7 @@ Every mapped nation opens a nation-centred record with three views. **Date** com
 
 The world map accepts a movable 1, 10, 25, 50, or all-time window. Its government-type selector uses V-Dem's `v2x_regime` vocabulary: Closed Autocracy, Electoral Autocracy, Electoral Democracy, and Liberal Democracy. "Totalitarian dictatorship" is not substituted for an official V-Dem category.
 
-The World map offers an optional **Satellite paths** control. Its paired view compares ICEYE-X36 and COSMOS 2612 at one shared UTC reference instant, while the constellation view retains all 52 active ICEYE objects in the frozen 2026-11-19 CelesTrak snapshot. These are propagated estimates from archived public elements, not live telemetry. Orbit records remain separate from conflict relationships; constellation access does not establish individual satellite tasking. The toolbar links to CelesTrak, and [the source notes](docs/SOURCES.md#public-satellite-geometry) explain the snapshot and relationship boundaries.
+The World map offers an optional **Satellite paths** control. Its paired view compares ICEYE-X36 and COSMOS 2612 at one shared UTC reference instant, while the constellation view retains all 58 catalogued ICEYE objects in the frozen 2026-12-22 CelesTrak snapshot. These are propagated estimates from archived public elements, not live telemetry. Orbit records remain separate from conflict relationships; constellation access does not establish individual satellite tasking. The toolbar links to CelesTrak, and [the source notes](docs/SOURCES.md#public-satellite-geometry) explain the snapshot and relationship boundaries.
 
 ## Conflict network exploration
 

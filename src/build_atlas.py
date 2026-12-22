@@ -21,7 +21,6 @@ LATEST_CANDIDATE_SOURCE = "ucdp-candidate-ged-2026-09"
 VDEM = ROOT / "data/raw/V-Dem-CY-Core-v16.csv"
 VDEM_REGIMES = ROOT / "data/raw/V-Dem-CY-Regime-v16.csv"
 GEOMETRY = ROOT / "data/raw/ne_110m_admin_0_countries.geojson"
-SATELLITE_ORBITS = ROOT / "data/raw/CelesTrak-ICEYE-SAR-COSMOS-2612-2026-11-19.json"
 SATELLITE_RELATIONS = ROOT / "data/curated/satellite_relations.json"
 CLAIMS = ROOT / "data/curated/claims.json"
 PROJECTIONS = ROOT / "data/curated/projections.json"
@@ -640,8 +639,13 @@ def nation_profiles(conflicts: list[dict], years: list[dict], states: list[dict]
 
 def satellite_constellations() -> list[dict]:
     """Join public orbit geometry to separately sourced constellation-level conflict relations."""
-    objects = json.loads(SATELLITE_ORBITS.read_text(encoding="utf-8"))
     relations = json.loads(SATELLITE_RELATIONS.read_text(encoding="utf-8"))["constellations"]
+    snapshots = {row["orbit_snapshot"] for row in relations}
+    if len(snapshots) != 1:
+        raise ValueError("Satellite relations must identify one validated orbit snapshot")
+    snapshot = snapshots.pop()
+    archive = ROOT / "data/raw" / f"CelesTrak-ICEYE-SAR-COSMOS-2612-{snapshot}.json"
+    objects = json.loads(archive.read_text(encoding="utf-8"))
     fields = (
         "OBJECT_NAME", "OBJECT_ID", "NORAD_CAT_ID", "EPOCH", "MEAN_MOTION",
         "ECCENTRICITY", "INCLINATION", "RA_OF_ASC_NODE", "ARG_OF_PERICENTER",
