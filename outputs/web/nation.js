@@ -3,7 +3,8 @@
   if (!data) return;
   const $ = selector => document.querySelector(selector);
   const esc = value => String(value ?? '').replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
-  const requested = new URLSearchParams(location.search).get('country') || '';
+  const cubaFeature = document.body.hasAttribute('data-cuba-feature');
+  const requested = cubaFeature ? 'Cuba' : (new URLSearchParams(location.search).get('country') || '');
   const nation = data.nations.find(item => item.country === requested || item.map_name === requested);
   if (!nation) {
     $('#nation-name').textContent = 'Nation not found';
@@ -21,8 +22,8 @@
   const selectedYear = Math.max(...nation.years_active, 2026);
   const state = {year: Math.min(2026, selectedYear), tab:'date'};
 
-  document.title = `${nation.country} · The War Maps Project`;
-  $('#nation-name').textContent = nation.country;
+  document.title = `${cubaFeature ? "Cuba 2026" : nation.country} · The War Maps Project`;
+  $('#nation-name').textContent = cubaFeature ? 'Cuba 2026' : nation.country;
   $('#raw-title').textContent = `${nation.country} source rows`;
   $('#nation-summary').innerHTML = [
     ['Conflicts', nation.conflict_count],
@@ -99,6 +100,7 @@
     if (points.length) traces.push({type:'scattergeo',mode:'markers',lat:points.map(e=>e.plot_latitude),lon:points.map(e=>e.plot_longitude),text:points.map(e=>`${e.date_start} · ${e.place || e.country}`),hovertemplate:'%{text}<extra>candidate event</extra>',marker:{size:5,color:'#d52222',opacity:.86,line:{color:'#ffd500',width:.7}}});
     const centroid = nation.centroid || [0,20];
     const geo = baseGeo({type:'natural earth',scale:3.1});
+    if (cubaFeature) geo.projection.scale = 5;
     geo.center = {lon:centroid[0],lat:centroid[1]};
     Plotly.react('nation-date-map',traces,mapLayout(geo),{responsive:true,displayModeBar:false,scrollZoom:true});
     attachMapLinks('nation-date-map');
@@ -192,6 +194,7 @@
   });
   $('#theme-toggle').addEventListener('click',()=>{const theme=currentTheme()?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('war-maps-theme',theme);}catch(error){ /* Theme still applies for this page. */ }if(state.tab==='date')drawDateMap();if(state.tab==='all-time')drawAllTimeMap();});
 
+  window.WarMapsGeoOrbit?.attach($('#nation-date-map'));
   renderTimeline();renderRaw();
   const initial=['date','all-time','raw'].includes(location.hash.slice(1))?location.hash.slice(1):'date';
   setTab(initial);

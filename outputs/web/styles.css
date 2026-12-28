@@ -152,3 +152,22 @@ body.landing-page{background:var(--paper)}body.landing-page:before{display:none}
 
 /* Explore owns primary navigation at every viewport width. */
 .site-header .primary-nav{display:none}.site-header .nav-toggle{display:block;margin-left:auto}.site-header .primary-nav[data-open="true"]{display:flex;position:absolute;top:100%;left:0;right:0;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);padding:14px;max-height:70vh;overflow:auto;z-index:85}
+
+/* Nation record tabs remain at the top of the document and scroll with it. */
+body.nation-page .tab-bar,
+body.nation-page.vision-reader .tab-bar {
+    position: static;
+    top: auto;
+    z-index: auto;
+    gap: 6px;
+    padding: 4px clamp(12px, 4vw, 24px);
+    backdrop-filter: none;
+}
+body.nation-page .tab-bar button,
+body.nation-page.vision-reader .tab-bar button {
+    flex: 0 1 auto;
+    min-width: 0;
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+}

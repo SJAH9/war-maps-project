@@ -1,12 +1,12 @@
 {
   "source": "https://www.imo.org/en/mediacentre/hottopics/pages/middle-east-highlighted-incidents.aspx",
-  "retrieved_at": "2026-12-20T14:00:37.239243+00:00",
-  "source_sha256": "3ca6946b1b61babcd11ac772b803d062cc42e0e9ff431eaa862896817195a3f0",
+  "retrieved_at": "2026-12-25T14:47:32.482621+00:00",
+  "source_sha256": "b4d382f9af7fac93b18bad33c123c242cbbbca37819eef01cde1e2789c437438",
   "coverage_start": "2026-02-28",
-  "coverage_end": "2026-12-17",
+  "coverage_end": "2026-12-24",
   "coverage": "IMO highlighted register augmented with separately reconciled UKMTO, JMIC and Indian Navy IFC-IOR regional records. Dated vessel damage records include repeated damage on distinct days; anonymous additional cases are conservative minimums. Coverage incomplete.",
-  "headline_confirmed_incidents": 171,
-  "visible_incident_rows": 170,
+  "headline_confirmed_incidents": 183,
+  "visible_incident_rows": 183,
   "rows_without_explicit_damage": 5,
   "days": [
     {
@@ -596,11 +596,41 @@
     },
     {
       "date": "2026-12-16",
+      "damaged": 4,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-17",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-20",
       "damaged": 3,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-21",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-22",
+      "damaged": 4,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-23",
+      "damaged": 1,
+      "sunk": 0
+    },
+    {
+      "date": "2026-12-24",
+      "damaged": 2,
       "sunk": 0
     }
   ],
-  "confirmed_seafarer_fatalities": 28,
+  "confirmed_seafarer_fatalities": 31,
   "ships_sunk_in_list": 7,
   "repairable_immobilized": 1,
   "oil_barrels_lost": null,
@@ -629,12 +659,13 @@
     "2026-11-02": 1,
     "2026-11-04": 1,
     "2026-11-16": 1,
-    "2026-12-05": 1
+    "2026-12-05": 1,
+    "2026-12-16": 3
   },
-  "imo_explicit_damage_records": 165,
+  "imo_explicit_damage_records": 178,
   "imo_explicit_sinkings": 3,
-  "imo_confirmed_seafarer_fatalities": 27,
-  "source_audit_date": "2026-12-20",
+  "imo_confirmed_seafarer_fatalities": 30,
+  "source_audit_date": "2026-12-25",
   "supplement": [
     {
       "date": "2026-03-01",
@@ -713,16 +744,19 @@
       "additional_damaged": 1,
       "additional_sunk": 0,
       "additional_crew": 0,
-      "basis": "248-26 tanker engine room fire east of Ras Al Khafji, distinct from IMO Fujairah vessel.",
+      "basis": "249-26 debris damaged several ships at Fujairah, including one in IMO. Conservative minimum of one additional ship.",
       "source": "https://www.ukmto.org/-/media/ukmto/products/20261218-ukmto_vra_overview_u.pdf#page=7"
     },
     {
-      "date": "2026-12-16",
+      "date": "2026-12-24",
       "additional_damaged": 1,
       "additional_sunk": 0,
       "additional_crew": 0,
-      "basis": "249-26 debris damaged several ships at Fujairah, including one in IMO. Conservative minimum of one additional ship.",
-      "source": "https://www.ukmto.org/-/media/ukmto/products/20261218-ukmto_vra_overview_u.pdf#page=7"
+      "basis": "UKMTO corrected warning 267-26: an attached tug sustained the impact, rather than the tanker. Separate from the casualty-bearing tanker in the IMO register. AP independently reports tug damage.",
+      "source": "https://www.ukmto.org/-/media/ukmto/products/20261224-ukmto_warning_267-26-update_001.pdf#page=1",
+      "related_sources": [
+        "https://apnews.com/article/780e3e25049a96d957d37eeb27333e64"
+      ]
     }
   ],
   "unconfirmed_sinkings": [
@@ -805,7 +839,7 @@
     "independent": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_124_final_20-dec-2026.pdf#page=1",
     "independent_date": "2026-12-20",
     "threat": "Severe",
-    "conditions": "Restricted traffic and ongoing security threats. JMIC reported no newly confirmed attacks in its latest 72-hour reporting period; twelve vessel strikes in the Strait since 1 December were confirmed by official sources. Mine-strike claims remain unconfirmed.",
+    "conditions": "JMIC assessed severe regional threat on 20 December. The 24 December IMO register records further vessel damage, three injuries and two people unaccounted for in the latest listed incident. Mine-strike claims remain unverified.",
     "blockade": "US blockade of traffic entering or leaving Iranian ports and coastal areas. US forces say they support other maritime traffic."
   }
 }

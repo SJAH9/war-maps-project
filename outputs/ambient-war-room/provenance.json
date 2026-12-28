@@ -15,7 +15,7 @@
     "life-death.js": "d100c88b9b3b05084a7c83d57567d763f6a4cae8b8eefa2a4736455fe4fc0cf7",
     "gas-map.html": "9287b9481e064f3a6f4a396b99dc6603300c8aae0c8341d28a9dff3ef92b1f42",
     "gas-map.js": "bc433fccc7bca05c834c3db87f8e78804a2b8323079a42f8e2ae29b2faa6c3b5",
-    "hormuz.html": "3e1d9e5b3452e52e5d1368940cf4aaff023ef06a4af9662ac0dee5a078b11275",
+    "hormuz.html": "a062cc8587b70ffe2a418544dc1e25132d9f3bf6c63167e5771eaf07cf3b5682",
     "hormuz-3d.js": "4977f07f2373055ec8b69d9f18fd22d4b68b6f967dc8451220dff50dff27ec68",
     "newsmedia-player/player.js": "4988bdd3ce74f82f74e65fa2565b7bcfff2cadc0291e8f3b632d9d385468e6f3",
     "newsmedia-player/hls.min.js": "484054e8cd03d3f6d1781fb7f402bdc318d8a4c527f933a95c624e27cc9a9470"
@@ -52,19 +52,19 @@
     "adapted-gas-map.js": "f57cbf8c4f2cf44e89b8a2dee37a81f50015f2f0b0128661d2e810ce39ae7ddd",
     "views/gas-map.html": "e35e652e64ccf9a50d4121b040dbfad84dc29e66cdbfad47fc5e11ccf06b14b6",
     "adapted-hormuz-3d.js": "19925c0fefcfba7de5dbef01299534f4f7842979274522cb07184a84cd3bc528",
-    "views/hormuz.html": "47b16fae327a465ce5e0b757e6e1a15fdee635ee752a5bf2637141fdff70fb4a",
-    "views/bab.html": "3ef1e3fa4350bc1aec987dbfbd96c3ac06e5479f5ecd7077e34e1a89b302345b",
+    "views/hormuz.html": "3ce796a7eaf2e9cac763e9f48077da0c08f369f627cb312bc70d26164f9805df",
+    "views/bab.html": "b41cd7a29815533c5f15675c1efe2940f426deb5bcc209caeac948a7b0d11352",
     "ambient-catalog.js": "ac3f1409088977caf530332009ef52f274a95c24d6ad2df731916bd02ee0fe87",
     "views/environment.html": "d29988e3e7b3d39e3520bc943e1937d288166f7201d4f4dd3336b8fd7dca1a05"
   },
   "tanker_incidents_source": {
     "path": "data/curated/hormuz_tanker_incidents.json",
-    "sha256": "32539231bb886064bfedf1a9f70ba937104717fb571bd09154c9d8b2f41115a9",
+    "sha256": "7357596fba00e7173f2c5dc95ccbfdfdee7c2213b650ccf6bebc3d0d5ebe9dcc",
     "scope": "Hormuz reader historical tanker count section"
   },
   "damage_daily_source": {
     "path": "data/curated/hormuz_damage_daily.json",
-    "sha256": "1115ebb7f07b0e9673cfc4926086983fb2e586ec5c4ef810493aece4eb9ad6c9",
+    "sha256": "64c156df4c9186d665d887ab4303bd36ab6923adb3ac11a14f95ff66d06a3788",
     "scope": "Reconciled anonymous daily damage, calendar and attributed status"
   },
   "damage_calendar_script": {

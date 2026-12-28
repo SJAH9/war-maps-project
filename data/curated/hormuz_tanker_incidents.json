@@ -1,5 +1,5 @@
 {
-  "reviewed_through": "2026-12-19",
+  "reviewed_through": "2026-12-25",
   "scope": "Selected public reports of tanker impacts in the Strait of Hormuz and immediate approaches. Includes oil, chemical, LPG and LNG tankers. Partial minimum, not a complete daily series.",
   "sources": {
     "imo": {
@@ -65,6 +65,10 @@
     "jmic123": {
       "label": "JMIC advisory, 17 Dec",
       "url": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_123_final_17-dec-2026.pdf#page=3"
+    },
+    "mine24": {
+      "label": "The National, 24 December, IRGC claim",
+      "url": "https://www.thenationalnews.com/news/mena/2026/12/25/live-iran-war-tanker-strikes-iraq-damage-shipping/"
     }
   },
   "missile_hits": [
@@ -148,6 +152,14 @@
   ],
   "verified_mine_hits": [],
   "mine_claims": [
+    {
+      "date": "2026-12-24",
+      "count": 3,
+      "location": "Strait of Hormuz and approaches",
+      "sources": [
+        "mine24"
+      ]
+    },
     {
       "date": "2026-12-07",
       "count": 3,

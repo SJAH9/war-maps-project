@@ -71,6 +71,13 @@
       "profile": "tool"
     },
     {
+      "id": "cuba-2026",
+      "label": "Cuba 2026",
+      "path": "cuba.html",
+      "group": "The wider world",
+      "profile": "tool"
+    },
+    {
       "id": "satellites",
       "label": "Satellite distance",
       "path": "satellites.html",
